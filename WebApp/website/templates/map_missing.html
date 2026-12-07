@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Maps{% endblock %}
+{% block content %}
+
+<div id="main" class="wrapper style1">
+  <div class="container">
+    <header class="major">
+      <h1>Map data missing</h1>
+    </header>
+    <p>The Malaysia GeoJSON file (<code>malaysia-with-regions_.geojson</code>) was not found, so the map cannot be drawn.</p>
+    <p>Place the file in the <code>DATA</code> folder, or set <code>GEOJSON_PATH</code> in <code>WebApp/.env</code> to its location.</p>
+  </div>
+</div>
+
+{% endblock %}

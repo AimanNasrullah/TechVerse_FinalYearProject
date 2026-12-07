@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+{% block title %}Keyword Details{% endblock %}
+{% block content %}
+<!-- Include Bootstrap Icons (for sorting icons) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.8.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+    .modal-content .modal-body {
+        color: black;  
+    }
+    .modal-content .modal-title {
+        color: black;  
+    }
+    .confidence-color {
+        color: white;  
+    }
+    .support-color {
+        color: white;  
+    }
+
+    table {
+        table-layout: fixed;
+        width: 100%; 
+    }
+
+    th {
+        width: 25%;
+        padding: 0.5em 0.75em;
+        color: white;
+    }
+
+    .sort-menu-container {
+        display: flex;
+        justify-content: flex-end; /* Align to the right end */
+        margin-bottom: 1em;
+    }
+
+    .sort-menu {
+        display: flex;
+        align-items: center;
+    }
+
+    .sort-menu select, .sort-menu button {
+        margin-left: 0.5em;
+        background-color: #4a4a4a; /* Background color for dropdown and button */
+        color: white; /* Text color */
+        border: none; /* Remove border */
+    }
+
+    .sort-menu button {
+        border: none;
+        background: none;
+        cursor: pointer;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .sort-menu-container {
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .sort-menu select, .sort-menu button {
+            margin-left: 0;
+            margin-top: 0.5em;
+        }
+    }
+</style>
+<div id="main" class="wrapper style1">
+    <div class="container">
+        <header class="major">
+            <h2>Keyword Details</h2>
+        </header>
+        <section id="content">
+            <h3>Details for Keyword: {{ keyword }}</h3>
+            <div class="sort-menu-container">
+                <div class="sort-menu">
+                    <label for="sort-by">Sort by:</label>
+                    <select id="sort-by" onchange="debounceSortTable()">
+                        <option value="support">Support</option>
+                        <option value="confidence">Likelihood</option>
+                    </select>
+                    <button onclick="toggleSortOrder()">
+                        <i id="sort-icon" class="bi bi-arrow-up"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table id="keywords-table" class="table">
+                    <thead>
+                        <tr>
+                            <th>Your Skill</th>
+                            <th>Associated Skill</i></th>
+                            <th>Likelihood</th>
+                            <th>Support <i class="fas fa-info-circle" data-toggle="modal" data-target="#supportModal"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in details %}
+                        <tr>
+                            <td>
+                                {% for item in row.formatted_antecedents %}
+                                <span class="{{ item.freq|badge_class }}">{{ item.keyword }} ({{ item.freq }})</span>
+                                {% endfor %}
+                            </td>
+                            <td>
+                                {% for item in row.formatted_consequents %}
+                                <span class="{{ item.freq|badge_class }}">{{ item.keyword }} ({{ item.freq }})</span>
+                                {% endfor %}
+                            </td>
+                            <td class="confidence-color">{{ row.confidence }}</td>
+                            <td class="support-color">{{ row.support }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Antecedents Modal -->
+<div class="modal fade" id="antecedentsModal" tabindex="-1" role="dialog" aria-labelledby="antecedentsModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Antecedents Explained</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Antecedents are conditions that lead to the occurrence of a consequent. They are the 'if' part in an 'if-then' scenario.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Consequents Modal -->
+<div class="modal fade" id="consequentsModal" tabindex="-1" role="dialog" aria-labelledby="consequentsModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Consequents Explained</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Consequents are outcomes that occur as a result of antecedents. They are the 'then' part in an 'if-then' scenario.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confidence Modal -->
+<div class="modal fade" id="confidenceModal" tabindex="-1" role="dialog" aria-labelledby="confidenceModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confidence Explained</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Confidence is a measure of how often the consequents are true when the antecedents occur. It indicates the reliability of the rule.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Support Modal -->
+<div class="modal fade" id="supportModal" tabindex="-1" role="dialog" aria-labelledby="supportModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Support Explained</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Support is a measure of how often a particular set of items appears together in the dataset. It indicates the prevalence of the rule.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+  let sortOrder = 'ascending';
+  let debounceTimeout;
+
+  function debounceSortTable() {
+    clearTimeout(debounceTimeout);
+    debounceTimeout = setTimeout(sortTable, 300);
+  }
+
+  function sortTable() {
+    const table = document.getElementById('keywords-table').getElementsByTagName('tbody')[0];
+    const rows = Array.from(table.getElementsByTagName('tr'));
+    const sortBy = document.getElementById('sort-by').value;
+
+    rows.sort((a, b) => {
+      const aValue = parseFloat(a.getElementsByTagName('td')[sortBy === 'support' ? 3 : 2].innerText.replace('%', ''));
+      const bValue = parseFloat(b.getElementsByTagName('td')[sortBy === 'support' ? 3 : 2].innerText.replace('%', ''));
+
+      return sortOrder === 'ascending' ? aValue - bValue : bValue - aValue;
+    });
+
+    const newTbody = document.createElement('tbody');
+    rows.forEach(row => newTbody.appendChild(row));
+    table.parentNode.replaceChild(newTbody, table);
+  }
+
+  function toggleSortOrder() {
+    const sortIcon = document.getElementById('sort-icon');
+    if (sortOrder === 'ascending') {
+      sortOrder = 'descending';
+      sortIcon.classList.remove('bi-arrow-up');
+      sortIcon.classList.add('bi-arrow-down');
+    } else {
+      sortOrder = 'ascending';
+      sortIcon.classList.remove('bi-arrow-down');
+      sortIcon.classList.add('bi-arrow-up');
+    }
+    sortTable();
+  }
+
+  // Initial sorting
+  sortTable();
+</script>
+{% endblock %}

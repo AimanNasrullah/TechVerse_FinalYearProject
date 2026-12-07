@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Maps{% endblock %}
+{% block content %}
+
+<!-- Main -->
+<div id="main" class="wrapper style1">
+  <div class="container">
+    <header class="major">
+      <h1>Interactive Map</h1>
+    </header>
+
+    <div class="card">
+      <div style='height: 50px'class="card-header">
+        <h2 style="color: black;">State Counts Visualization</h2>
+      </div>
+      <div class="card-body">
+        <div class="map-container" style="position: relative; height: 300px;">
+          <iframe src="{{ url_for('static', filename=map_filename) }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

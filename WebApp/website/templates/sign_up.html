@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HADIR</title>
+    <style>
+        /* Existing CSS */
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('../static/images/bg.jpg');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            padding-top: 30px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            max-width: 400px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            text-align: left;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.show .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            box-shadow: 0 8px 14px 0 rgba(0, 0, 0, 0.2);
+            position: absolute;
+            width: 100%;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .flip-card-front {
+            color: #333;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+            color: #333;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 12px 12px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            color: #666;
+            transform: translateY(-50%);
+            transition: all 0.2s ease-out;
+            pointer-events: none;
+            font-size: 16px;
+        }
+
+        .form-group input:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group select:focus + label,
+        .form-group select:not(:placeholder-shown) + label,
+        .form-group textarea:focus + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 12px;
+            font-size: 12px;
+            color: #007bff;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0 5px;
+        }
+
+        .flip-button {
+            background: none;
+            border: none;
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: inherit;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .flip-button:hover {
+            color: #0056b3;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        /* inspired from gumroad website */
+        .button {
+            --bg: #000;
+            --hover-bg: #fff;
+            --hover-text: #000;
+            color: #fff;
+            cursor: pointer;
+            border: 1px solid var(--bg);
+            border-radius: 4px;
+            padding: 0.8em 2em;
+            background: var(--bg);
+            transition: 0.2s;
+        }
+        
+        .button:hover {
+            color: var(--hover-text);
+            transform: translate(-0.25rem, -0.25rem);
+            background: var(--hover-bg);
+            box-shadow: 0.25rem 0.25rem var(--bg);
+        }
+        
+        .button:active {
+            transform: translate(0);
+            box-shadow: none;
+        }
+
+        .ui-btn {
+            --btn-default-bg: #000;
+            --btn-padding: 15px 20px;
+            --btn-hover-bg: rgb(51, 51, 51);
+            --btn-transition: .3s;
+            --btn-letter-spacing: .1rem;
+            --btn-animation-duration: 1.2s;
+            --btn-shadow-color: rgba(0, 0, 0, 0.137);
+            --btn-shadow: 0 2px 10px 0 var(--btn-shadow-color);
+            --hover-btn-color: #FAC921;
+            --default-btn-color: #fff;
+            --font-size: 16px;
+            --font-weight: 600;
+            --font-family: Menlo,Roboto Mono,monospace;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .ui-btn {
+            box-sizing: border-box;
+            padding: var(--btn-padding);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--default-btn-color);
+            font: var(--font-weight) var(--font-size) var(--font-family);
+            background: var(--btn-default-bg);
+            border: none;
+            cursor: pointer;
+            transition: var(--btn-transition);
+            overflow: hidden;
+            box-shadow: var(--btn-shadow);
+        }
+        
+        .ui-btn span {
+            letter-spacing: var(--btn-letter-spacing);
+            transition: var(--btn-transition);
+            box-sizing: border-box;
+            position: relative;
+            background: inherit;
+        }
+        
+        .ui-btn span::before {
+            box-sizing: border-box;
+            position: absolute;
+            content: "";
+            background: inherit;
+        }
+        
+        .ui-btn:hover, .ui-btn:focus {
+            background: var(--btn-hover-bg);
+        }
+        
+        .ui-btn:hover span, .ui-btn:focus span {
+            color: var(--hover-btn-color);
+        }
+        
+        .ui-btn:hover span::before, .ui-btn:focus span::before {
+            animation: chitchat linear both var(--btn-animation-duration);
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        @keyframes chitchat {
+            0% {
+                content: "#";
+            }
+        
+            5% {
+                content: ".";
+            }
+        
+            10% {
+                content: '^';
+            }
+        
+            15% {
+                content: "-!";
+            }
+        
+            20% {
+                content: "#$_";
+            }
+        
+            25% {
+                content: "№:0";
+            }
+        
+            30% {
+                content: "#+.";
+            }
+        
+            35% {
+                content: "@-?";
+            }
+        
+            40% {
+                content: "?4@%";
+            }
+        
+            45% {
+                content: "=.,^!";
+            }
+        
+            50% {
+                content: "?2@%";
+            }
+        
+            55% {
+                content: "1";
+            }
+        
+            60% {
+                content: "?%:%";
+                right: 0;
+            }
+        
+            65% {
+                content: "|f[4";
+                right: 0;
+            }
+        
+            70% {
+                content: "4%0%";
+                right: 0;
+            }
+        
+            75% {
+                content: "1??";
+                right: 0;
+            }
+        
+            80% {
+                content: "0%";
+                right: 0;
+            }
+        
+            85% {
+                content: "]'";
+                right: 0;
+            }
+        
+            90% {
+                content: "4";
+                right: 0;
+            }
+        
+            95% {
+                content: "2";
+                right: 0;
+            }
+        
+            100% {
+                content: "";
+                right: 0;
+            }
+        }
+        a {
+            text-decoration: none;
+        }
+        .btn-link {
+            color: #000;
+            display: block;
+            font-size: .75em;
+            transition: color .3s ease-out;
+            style:
+        }
+        .btn-link:hover {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <a href="/login" class="btn-link">Back to login</a>
+                    <h2>SIGN-UP FORM</h2>
+                    <form id="form-front" onsubmit="return validateFrontForm()">
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="email" name="email" placeholder=" " required>
+                            <label for="email">Email Address</label>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="firstName" name="firstName" placeholder=" " required>
+                            <label for="firstName">First Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="lastName" name="lastName" placeholder=" " required>
+                            <label for="lastName">Last Name</label>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="phoneNum" name="phoneNum" placeholder=" " required>
+                            <label for="phoneNum">Phone Number</label>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="password" id="password1" name="password1" placeholder=" " required>
+                            <label for="password1">Password</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" onclick="togglePassword('password1')"> Show Password
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="password" id="password2" name="password2" placeholder=" " required>
+                            <label for="password2">Confirm Password</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" onclick="togglePassword('password2')"> Show Password
+                        </div>                        
+                    </form>
+                    <div class="flip-button">
+                    <button id="next-button" class="button">Next</button></div>
+                </div>
+                <div class="flip-card-back">
+                    <h2>Additional Information</h2>
+                    <form id="form-back" onsubmit="return validateBackForm()">
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="address" name="address" placeholder=" " >
+                            <label for="address">Your Address</label>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="github" name="github" placeholder=" " >
+                            <label for="github">Github (Enter your link)</label>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="instagram" name="instagram" placeholder=" " >
+                            <label for="instagram">Instagram (Enter your link)</label>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="facebook" name="facebook" placeholder=" " >
+                            <label for="facebook">Facebook (Enter your link)</label>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="x" name="x" placeholder=" " >
+                            <label for="x">X (Enter your link)</label>
+                        </div>
+                        <div class="form-group">
+                            <input class="form-control" type="text" id="linkedin" name="linkedin" placeholder=" " >
+                            <label for="linkedin">LinkedIn (Enter your link)</label>
+                        </div>
+                    </br>
+                        <div class="form-group">
+                            <input class="form-control" type="file" id="image" name="image" placeholder=" " >
+                            <label for="image">Profile Image</label>
+                        </div>
+                        
+                        <div class="flip-button">
+                            <button id="back-button" class="button">Back</button></div>
+                        <br>
+                          <button id="submit-button" type="submit" class="ui-btn">
+                            <span>
+                              Submit 
+                            </span>
+                          </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const flipCard = document.querySelector('.flip-card');
+            const nextButton = document.getElementById('next-button');
+            const backButton = document.getElementById('back-button');
+            const formFront = document.getElementById('form-front');
+            const formBack = document.getElementById('form-back');
+
+            nextButton.addEventListener('click', function(event) {
+                event.preventDefault();
+                if (validateFrontForm()) {
+                    flipCard.classList.add('show');
+                }
+            });
+
+            backButton.addEventListener('click', function(event) {
+                event.preventDefault();
+                flipCard.classList.remove('show');
+            });
+
+            formBack.addEventListener('submit', function(event) {
+                event.preventDefault();
+                if (validateBackForm()) {
+                    // Create a FormData object to gather all the data
+                    const formData = new FormData();
+                    new FormData(formFront).forEach((value, key) => formData.append(key, value));
+                    new FormData(formBack).forEach((value, key) => formData.append(key, value));
+
+                    // Log the FormData to ensure it's correct
+                    for (let [key, value] of formData.entries()) {
+                        console.log(key, value);
+                    }
+
+                    // Send the data using fetch or XMLHttpRequest
+                    fetch('/sign-up', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => {
+                        // Check if response is JSON
+                        const contentType = response.headers.get('content-type');
+                        if (contentType && contentType.indexOf('application/json') !== -1) {
+                            return response.json();
+                        } else {
+                            return response.text().then(text => { throw new Error(text); });
+                        }
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            window.location.href = '/';
+                        } else {
+                            alert('Error: ' + data.message);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('An error occurred: ' + error.message);
+                    });
+                }
+            });
+        });
+
+        function togglePassword(inputId) {
+            var input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+            } else {
+                input.type = "password";
+            }
+        }
+
+        function validateFrontForm() {
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('firstName').value;
+            const phoneNum = document.getElementById('phoneNum').value;
+            const password1 = document.getElementById('password1').value;
+            const password2 = document.getElementById('password2').value;
+
+            if (email.length < 4) {
+                alert('Email must be greater than 3 characters.');
+                return false;
+            }
+            if (name.length < 2) {
+                alert('Name must be greater than 1 character.');
+                return false;
+            }
+            if (password1 !== password2) {
+                alert('Passwords don\'t match.');
+                return false;
+            }
+            if (password1.length < 7) {
+                alert('Password must be at least 7 characters.');
+                return false;
+            }
+            return true;
+        }
+
+        function validateBackForm() {
+            return true;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}TABLE{% endblock %}
+{% block content %}
+<style>
+  .programming-table-container {
+    margin: auto;
+    width: 80%;
+    margin-top: 20px;
+    max-width: 800px; /* Set a maximum width */
+  }
+  .programming-table-container th, .programming-table-container td {
+    padding: 12px;
+    border-bottom: 1px solid #444; /* Slightly lighter than black */
+    color: #FFF;
+    text-align: center; /* Center-align all text in table */
+  }
+</style>
+<!-- Main -->
+<div id="main" class="wrapper style1">
+  <div class="container">
+    <header class="major">
+      <section id="content">
+        <div class="programming-table-container">
+          <h2 style="text-align:center;">Latest Skillset Demands in IT</h2>
+          <table class="table">
+              <thead>
+                  <tr>
+                      <th>#</th>
+                      <th>Set of Skills</th>
+                      <th>#Jobs</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  {% for keyword,count in table_dict %}
+                  <tr>
+                      <td>{{ loop.index }}</td>
+                      <td>{{ keyword }}</td>
+                      <td>{{ count }}</td>
+                  </tr>
+                  {% endfor %}
+              </tbody>
+          </table>
+        </div>
+      </section>
+    </header>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+<script>
+</script>
+{% endblock %}

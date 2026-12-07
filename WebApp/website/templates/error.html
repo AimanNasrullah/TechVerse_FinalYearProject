@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title%}ERROR{% endblock %}
+
+{% block content %}
+
+<!-- Main -->
+<div id="main" class="wrapper style1">
+  <div class="container">
+    <header class="major">
+      <h2>Error</h2>
+    </header>
+
+<div class="error">
+    <h3>Error</h3>
+    <p>{{ message }}</p>
+    <!-- Optionally display flashed messages -->
+    {% with messages = get_flashed_messages(category_filter=["error"]) %}
+      {% if messages %}
+        {% for message in messages %}
+          <p>{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+</div>
+{% endblock %}

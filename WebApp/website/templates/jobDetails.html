@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}JOB DETAILS{% endblock %}
+{% block content %}
+
+<style>
+  .flip-card {
+    background-color: transparent;
+    width: 300px;
+    height: 300px;
+    perspective: 1000px;
+    font-family: sans-serif;
+    margin: 0 auto; /* Center the card horizontally */
+  }
+
+  .title {
+    font-size: 1.5em;
+    font-weight: 900;
+    text-align: center;
+    margin: 0;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+  }
+
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    box-shadow: 0 8px 14px 0 rgba(0, 0, 0, 0.2);
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border: 1px solid #444;
+    border-radius: 1rem;
+  }
+
+  .flip-card-front {
+    background: linear-gradient(120deg, #444 60%, #555 88%, #666 40%, #777 48%);
+    color: #fff;
+  }
+
+  .flip-card-back {
+    background: linear-gradient(120deg, #333 30%, #444 88%, #555 40%, #666 78%);
+    color: #fff;
+    transform: rotateY(180deg);
+  }
+  .header {
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .body {
+    padding: 20px;
+    color: #ccc;
+  }
+</style>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+</head>
+<body class="is-preload">
+  <div id="page-wrapper">
+
+    <!-- Main -->
+    <div id="main" class="wrapper style1">
+      <div class="container">
+        <header class="major">
+          <h2>{{ job.job_title }}</h2>
+          <p>{{ job.company_name }}</p>
+        </header>
+        <div class="row gtr-150">
+          <div class="col-4 col-12-medium">
+
+            <!-- Sidebar -->
+            <section id="sidebar">
+              <section>
+                <div class="flip-card">
+                  <div class="flip-card-inner">
+                      <div class="flip-card-front">
+                          <p class="title">Skill Recommendations</p>
+                          <p>(Hover Me)</p>
+                      </div>
+                      <div class="flip-card-back">
+                          <p class="title">{{skillRecommendations}}</p>
+                      </div>
+                  </div>
+              </div>
+              </section>
+              <hr />
+              <section>
+                <a href="#" class="image fit"><img src="images/pic06.jpg" alt="" /></a>
+                <h3>Location: {{job.states}}</h3>
+                <ul>
+                  <li>{{ job.subclass_description}}</li>
+                  {% if job.company_rating %}
+                  <li>Company Rating: {{job.company_rating}}</li>
+                  {% endif %}
+                  {% if job.registration_no %}
+                  <li>{{ job.registration_no }}</li>
+                  {% endif %}
+                </ul>
+                <footer>
+                  <ul class="actions">
+                  <!-- <li><a href="#" class="button">Learn More</a></li> --> 
+                  </ul>
+                </footer>
+              </section>
+            </section>
+
+          </div>
+          <div class="col-8 col-12-medium imp-medium">
+
+            <!-- Content -->
+            <section id="content">
+              <a href="#" class="image fit"><img src="images/pic05.jpg" alt="" /></a>
+              {% if job.low_salary %}
+              <h3>Salary Range : From RM{{ job.low_salary }} to RM{{ job.high_salary }}</h3>
+              {% endif %}
+              <h3>Job Details</h3>
+              <p>{{ job.job_details }}</p>
+              <!--
+              <p>Vestibulum diam quam, mollis at consectetur non, malesuada quis augue. Morbi tincidunt pretium interdum. Morbi mattis elementum orci, nec dictum porta cursus justo. Quisque ultricies lorem in ligula condimentum, et egestas turpis sagittis. Cras ac nunc urna. Nullam eget lobortis purus. Phasellus vitae tortor non est placerat tristique.</p>
+              <h3>Sed Magna Ornare</h3>
+              <p>In vestibulum massa quis arcu lobortis tempus. Nam pretium arcu in odio vulputate luctus. Suspendisse euismod lorem eget lacinia fringilla. Sed sed felis justo. Nunc sodales elit in laoreet aliquam. Nam gravida, nisl sit amet iaculis porttitor, risus nisi rutrum metus.</p>
+              <ul>
+                <li>Faucibus orci lobortis ac adipiscing integer.</li>
+                <li>Col accumsan arcu mi aliquet placerat.</li>
+                <li>Lobortis vestibulum ut magna tempor massa nascetur.</li>
+                <li>Blandit massa non blandit tempor interdum.</li>
+                <li>Lacinia mattis arcu nascetur lobortis.</li>
+              </ul>
+              -->
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

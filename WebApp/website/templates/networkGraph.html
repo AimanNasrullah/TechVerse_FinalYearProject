@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Network Graph</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <h1>Relationships Between Items in Frequent Itemsets</h1>
+    <button onclick="resetGraph()">Reset</button>
+    <div id="graph"></div>
+    <script>
+        var graphJSON = {{ graph_data.graphJSON|safe }};
+        var edges = {{ graph_data.edges|tojson }};
+        Plotly.react('graph', graphJSON.data, graphJSON.layout);
+
+        function resetGraph() {
+            Plotly.react('graph', graphJSON.data, graphJSON.layout);
+        }
+
+        document.getElementById('graph').on('plotly_click', function(data) {
+            var clickedNode = data.points[0].text;
+            var connectedEdges = edges.filter(edge => edge[0] === clickedNode || edge[1] === clickedNode);
+            var newEdges = [];
+            var connectedNodes = new Set();
+
+            connectedEdges.forEach(edge => {
+                connectedNodes.add(edge[0]);
+                connectedNodes.add(edge[1]);
+                var x0 = graphJSON.data[1].x[graphJSON.data[1].text.indexOf(edge[0])];
+                var y0 = graphJSON.data[1].y[graphJSON.data[1].text.indexOf(edge[0])];
+                var x1 = graphJSON.data[1].x[graphJSON.data[1].text.indexOf(edge[1])];
+                var y1 = graphJSON.data[1].y[graphJSON.data[1].text.indexOf(edge[1])];
+                newEdges.push({x: [x0, x1, null], y: [y0, y1, null]});
+            });
+
+            var edgeTrace = {
+                x: [].concat(...newEdges.map(edge => edge.x)),
+                y: [].concat(...newEdges.map(edge => edge.y)),
+                line: {width: 0.5, color: 'red'},
+                hoverinfo: 'none',
+                mode: 'lines',
+                name: 'edges'
+            };
+
+            var nodeTrace = {
+                x: [],
+                y: [],
+                mode: 'markers+text',
+                text: [],
+                textposition: "top center",
+                hoverinfo: 'text',
+                marker: {
+                    showscale: true,
+                    colorscale: 'YlGnBu',
+                    size: 10,
+                    colorbar: {
+                        thickness: 15,
+                        title: 'Node Connections',
+                        xanchor: 'left',
+                        titleside: 'right'
+                    },
+                    line_width: 2,
+                    color: graphJSON.data[1].marker.color
+                },
+                name: 'nodes'
+            };
+
+            connectedNodes.forEach(node => {
+                var index = graphJSON.data[1].text.indexOf(node);
+                nodeTrace.x.push(graphJSON.data[1].x[index]);
+                nodeTrace.y.push(graphJSON.data[1].y[index]);
+                nodeTrace.text.push(graphJSON.data[1].text[index]);
+            });
+
+            // Update graph with highlighted edges and nodes
+            Plotly.react('graph', [edgeTrace, nodeTrace], graphJSON.layout);
+        });
+    </script>
+</body>
+</html>

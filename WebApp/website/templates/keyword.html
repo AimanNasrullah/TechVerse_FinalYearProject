@@ -1,0 +1,171 @@
+{% extends "base.html" %} 
+{% block title %}KEYWORD{% endblock %} 
+{% block content %}
+
+<!-- Main -->
+<div id="main" class="wrapper style1">
+  <div class="container">
+    <header class="major">
+      <h2>KEYWORD</h2>
+      <p>List of skills with no of jobs</p>
+    </header>
+
+   <!-- Content -->
+   <section id="content">
+    <h3>KEYWORDS</h3>
+    
+    <!-- Search Bar with Dropdown -->
+    <input type="text" id="searchInput" placeholder="Search for keywords.." onkeyup="showDropdown()">
+    <ul id="dropdown" class="dropdown-content" style="display: none;"></ul>
+
+    <div class="table-wrapper">
+      <table id="keywordTable">
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>No Of Jobs</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for index, row in data.iterrows() %}
+            <tr>
+              <td><a href="{{ url_for('views.keyword_details', keyword=row.Keyword) }}">{{ row.Keyword }}</a></td>
+              <td>{{ row.Count }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  sortTableByJobsDescending();
+  populateDropdown();
+});
+
+function showDropdown() {
+  var input = document.getElementById("searchInput");
+  var filter = input.value.toUpperCase();
+  var dropdown = document.getElementById("dropdown");
+
+  if (filter === "") {
+    dropdown.style.display = "none";
+    filterAndSortTable(); // Reset table to original state
+    return;
+  }
+
+  dropdown.innerHTML = "";
+  dropdown.style.display = "block";
+  var allKeywords = {{ all_keyword | tojson }};
+  var filteredKeywords = allKeywords.filter(keyword => keyword.toUpperCase().startsWith(filter));
+  
+  filteredKeywords.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+
+  filteredKeywords.forEach(function(keyword) {
+    var option = document.createElement('li');
+    option.textContent = keyword;
+    option.onclick = function() {
+      document.getElementById('searchInput').value = keyword;
+      filterAndSortTable();
+      dropdown.style.display = "none";
+    };
+    dropdown.appendChild(option);
+  });
+}
+
+function filterAndSortTable() {
+  var input, filter, table, tr, td, i, txtValue;
+  input = document.getElementById("searchInput");
+  filter = input.value.toUpperCase();
+  table = document.getElementById("keywordTable");
+  tr = table.getElementsByTagName("tr");
+
+  // Filter table rows
+  for (i = 1; i < tr.length; i++) {
+    tr[i].style.display = "none";
+    td = tr[i].getElementsByTagName("td")[0];
+    if (td) {
+      txtValue = td.textContent || td.innerText;
+      if (txtValue.toUpperCase().indexOf(filter) > -1 || filter === "") {
+        tr[i].style.display = "";
+      }
+    }
+  }
+
+  // Sort the table by jobs after filtering
+  sortTableByJobsDescending();
+}
+
+function populateDropdown() {
+  var allKeywords = {{ all_keyword | tojson }};
+  var dropdown = document.getElementById('dropdown');
+  dropdown.innerHTML = '';
+
+  allKeywords.forEach(function(keyword) {
+    var option = document.createElement('li');
+    option.textContent = keyword;
+    option.onclick = function() {
+      document.getElementById('searchInput').value = keyword;
+      filterAndSortTable();
+    };
+    dropdown.appendChild(option);
+  });
+}
+
+function sortTableByJobsDescending() {
+  var table, rows, switching, i, x, y, shouldSwitch;
+  table = document.getElementById("keywordTable");
+  switching = true;
+
+  while (switching) {
+    switching = false;
+    rows = table.rows;
+
+    for (i = 1; i < (rows.length - 1); i++) {
+      shouldSwitch = false;
+      x = rows[i].getElementsByTagName("TD")[1];
+      y = rows[i + 1].getElementsByTagName("TD")[1];
+
+      if (parseInt(x.innerHTML) < parseInt(y.innerHTML)) {
+        shouldSwitch = true;
+        break;
+      }
+    }
+
+    if (shouldSwitch) {
+      rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+      switching = true;
+    }
+  }
+}
+</script>
+
+<style>
+  .dropdown-content {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #ccc;
+    max-height: 150px;
+    overflow-y: auto;
+    background-color: #fff;
+    position: absolute;
+    z-index: 1000;
+    width: 100%;
+  }
+
+  .dropdown-content li {
+    padding: 8px;
+    cursor: pointer;
+    color: #000; /* Set text color to black */
+  }
+
+  .dropdown-content li:hover {
+    background-color: #fff;
+  }
+</style>
+
+{% endblock %}

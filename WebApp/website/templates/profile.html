@@ -1,0 +1,418 @@
+{% extends "base.html" %}
+{% block title %}PROFILE{% endblock %}
+{% block content %}
+<style>
+  /* Profile Section Specific Styles */
+  .profile-section {
+    background-color: #1c1d26;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .profile-section .card {
+    background-color: #272833;
+    color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    border-radius: .25rem;
+  }
+
+  .profile-section .card-body, .profile-section .list-group-item {
+    background-color: #272833; /* Ensure a darker background for card content */
+    color: rgba(255, 255, 255, 0.75); /* Ensure text is light */
+  }
+
+  .profile-section .list-group-item {
+    border-color: rgba(255, 255, 255, 0.3); /* Border for list items */
+  }
+
+  .profile-section .breadcrumb-item, .profile-section .breadcrumb-item a {
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .profile-section .breadcrumb-item.active {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .profile-section h4, .profile-section p, .profile-section span, .profile-section a {
+    color: rgba(255, 255, 255, 0.75) !important;
+  }
+
+  .profile-section .text-secondary, .profile-section .text-muted {
+    color: rgba(255, 255, 255, 0.5) !important;
+  }
+
+  .profile-section .progress-bar {
+    background-color: #007bff; /* Ensure progress bar visibility */
+  }
+
+  .profile-section .btn-primary, .profile-section .btn-outline-primary {
+    color: #fff;
+    background-color: #007bff;
+    border-color: #007bff;
+  }
+
+  .profile-section .btn-outline-primary {
+    color: #007bff;
+    background-color: transparent;
+    border-color: #007bff;
+  }
+
+  /* Ensure the two bottom boxes have the same width as the top box and space between them */
+  .profile-section .row.gutters-sm {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -8px;
+    margin-left: -8px;
+  }
+
+  .profile-section .row.gutters-sm > .col-md-4,
+  .profile-section .row.gutters-sm > .col-md-8,
+  .profile-section .row.gutters-sm > .col-sm-6 {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .profile-section .row.gutters-sm > .col-sm-6 {
+    flex: 1 1 50%;
+    max-width: calc(50% - 16px); /* Adjust for space between columns */
+  }
+
+  .profile-section .row.gutters-sm > .col-sm-6:not(:last-child) {
+    margin-right: 16px; /* Space between columns */
+  }
+
+  .edit-personal-details-btn {
+    margin-bottom: 20px;
+  }
+
+  .profile-section .card-body .row {
+    display: flex;
+    align-items: center;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0, 0, 0);
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+
+  .modal-content {
+    background-color: #272833;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+  }
+
+  .close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  .close:hover,
+  .close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+  }
+</style>
+
+<div id="main" class="wrapper style1 profile-section">
+  <div class="container">
+    <header class="major">
+      <h2>PROFILE</h2>
+      <p></p>
+    </header>
+    <section id="content">
+      <div class="container">
+        <div class="main-body">
+          <div class="row gutters-sm">
+            <div class="col-md-4 mb-3">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex flex-column align-items-center text-center">
+                    {% if user_PersonalDetails.image_path %}
+                      <img src="{{ url_for('static', filename=user_PersonalDetails.image_path) }}" alt="Profile Image" class="rounded-circle" width="150">
+                    {% else %}
+                      <img src="{{ url_for('static', filename='images/default.png') }}" alt="Default Profile Image" class="rounded-circle" width="150">
+                    {% endif %}
+                    <div class="mt-3">
+                      <h4>{{ user_PersonalDetails.firstName }} {{ user_PersonalDetails.lastName }}</h4>
+                      <button id="editProfilePicBtn" class="btn btn-info">Update Profile Picture</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="card mt-3">
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                    <h6 class="mb-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github mr-2 icon-inline"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>Github</h6>
+                    <span class="text-secondary">{{user_PersonalDetails.github}}</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                    <h6 class="mb-0">
+                        <img src="../static/images/twitter.png" alt="X Icon" width="24" height="24" class="mr-2 icon-inline text-info">
+                        X
+                    </h6>
+                    <span class="text-secondary">{{user_PersonalDetails.x}}</span>
+                </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                    <h6 class="mb-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram mr-2 icon-inline text-danger"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>Instagram</h6>
+                    <span class="text-secondary">{{user_PersonalDetails.instagram}}</span>
+                  </li>
+                  <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                    <h6 class="mb-0"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook mr-2 icon-inline text-primary"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>Facebook</h6>
+                    <span class="text-secondary">{{user_PersonalDetails.facebook}}</span>
+                  </li>
+                  
+                  <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                    <h6 class="mb-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin mr-2 icon-inline text-primary">
+                        <path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-4 0v6h-4v-6a6 6 0 0 1 6-6zM2 9h4v12H2z"></path>
+                        <circle cx="4" cy="4" r="2"></circle>
+                      </svg>
+                      LinkedIn
+                    </h6>
+                    <span class="text-secondary">{{user_PersonalDetails.linkedin}}</span>
+                  </li>
+                </ul>
+                <button id="editLinksBtn" class="btn btn-info mt-3">Edit Social Media Links</button>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <form id="profileForm" method="post" action="{{ url_for('views.update_profile') }}">
+                <input type="hidden" name="user_id" value="{{ user_PersonalDetails.id }}">
+                <div class="card mb-3">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <h4 class="mb-0">First Name</h4>
+                      </div>
+                      <div class="col-sm-9 text-secondary">
+                        <input type="text" name="firstName" class="form-control-plaintext" readonly value="{{ user_PersonalDetails.firstName }}">
+                      </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <h4 class="mb-0">Last Name</h4>
+                      </div>
+                      <div class="col-sm-9 text-secondary">
+                        <input type="text" name="lastName" class="form-control-plaintext" readonly value="{{ user_PersonalDetails.lastName }}">
+                      </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <h4 class="mb-0">Email</h4>
+                      </div>
+                      <div class="col-sm-9 text-secondary">
+                        <input type="email" name="email" class="form-control-plaintext" readonly value="{{ user_PersonalDetails.email }}">
+                      </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <h4 class="mb-0">Phone</h4>
+                      </div>
+                      <div class="col-sm-9 text-secondary">
+                        <input type="text" name="phoneNum" class="form-control-plaintext" readonly value="{{ user_PersonalDetails.phoneNum }}">
+                      </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <h4 class="mb-0">Address</h4>
+                      </div>
+                      <div class="col-sm-9 text-secondary">
+                        <input type="text" name="address" class="form-control-plaintext" readonly value="{{ user_PersonalDetails.address }}">
+                      </div>
+                    </div>
+                    <hr>
+                    <div class="col-sm-12 edit-personal-details-btn">
+                      <button id="editButton" class="btn btn-info" type="button" onclick="toggleEdit()">Edit Personal Details</button>
+                      <button id="saveButton" class="btn btn-success d-none" type="submit">Save Personal Details</button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+
+              <div class="card mb-3">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h4 class="d-flex align-items-center mb-3"><i class="material-icons text-info mr-2">SKILLS</i></h4>
+                    </div>
+                    {% for data in user_preferences %}
+                    <div class="col-sm-9 text-secondary">
+                      {{ data['skills'] }}
+                    </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+
+              <div class="row gutters-sm">
+                <div class="col-sm-6 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h4 class="d-flex align-items-center mb-3"><i class="material-icons text-info mr-2">ROLE</i></h4>
+                      {% for role in role_list %}
+                      <small>{{role}}</small>
+                      <div style="height: 5px"></div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h4 class="d-flex align-items-center mb-3"><i class="material-icons text-info mr-2">CATEGORY</i></h4>
+                      {% for category in category_list %}
+                      <small>{{category}}</small>
+                      <div style="height: 5px"></div>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <form action="/updateDetails" method="GET">
+                  <button type="submit" class="btn btn-info">Edit Job Preferences</button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Modal for Editing Social Media Links -->
+<div id="editLinksModal" class="modal">
+  <div class="modal-content">
+    <span id="closeLinksModal" class="close">&times;</span>
+    <form action="{{ url_for('views.update_social_links') }}" method="POST">
+      <div class="form-group">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-github mr-2 icon-inline"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        <label for="github">Github</label>
+        <input type="text" name="github" id="github" class="form-control" value="{{ user_PersonalDetails.github }}">
+      </div>
+      <div class="form-group">
+        <img src="../static/images/twitter.png" alt="X Icon" width="24" height="24" class="mr-2 icon-inline text-info">
+        <label for="x">X</label>
+        <input type="text" name="x" id="x" class="form-control" value="{{ user_PersonalDetails.x }}">
+      </div>
+      <div class="form-group">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-instagram mr-2 icon-inline text-danger"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        <label for="instagram">Instagram</label>
+        <input type="text" name="instagram" id="instagram" class="form-control" value="{{ user_PersonalDetails.instagram }}">
+      </div>
+      <div class="form-group">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-facebook mr-2 icon-inline text-primary"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+        <label for="facebook">Facebook</label>
+        <input type="text" name="facebook" id="facebook" class="form-control" value="{{ user_PersonalDetails.facebook }}">
+      </div>
+      <div class="form-group">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-linkedin mr-2 icon-inline text-primary">
+          <path d="M16 8a6 6 0 0 1 6 6v6h-4v-6a2 2 0 0 0-4 0v6h-4v-6a6 6 0 0 1 6-6zM2 9h4v12H2z"></path>
+          <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+        <label for="linkedin">LinkedIn</label>
+        <input type="text" name="linkedin" id="linkedin" class="form-control" value="{{ user_PersonalDetails.linkedin }}">
+      </div>
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal for Updating Profile Picture -->
+<div id="editProfilePicModal" class="modal">
+  <div class="modal-content">
+    <span id="closeProfilePicModal" class="close">&times;</span>
+    <form action="{{ url_for('auth.update_profile_pic') }}" method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="profile_pic">Choose a new profile picture</label>
+        <input type="file" name="profile_pic" id="profile_pic" class="form-control mb-2">
+      </div>
+      <button type="submit" class="btn btn-primary">Update Profile Picture</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function toggleEdit() {
+    const elements = document.querySelectorAll('.form-control-plaintext');
+    const editButton = document.getElementById('editButton');
+    const saveButton = document.getElementById('saveButton');
+    elements.forEach(element => {
+      if (element.hasAttribute('readonly')) {
+        element.removeAttribute('readonly');
+        element.classList.remove('form-control-plaintext');
+        element.classList.add('form-control');
+        editButton.classList.add('d-none');
+        saveButton.classList.remove('d-none');
+      } else {
+        element.setAttribute('readonly', true);
+        element.classList.remove('form-control');
+        element.classList.add('form-control-plaintext');
+        editButton.classList.remove('d-none');
+        saveButton.classList.add('d-none');
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var editLinksModal = document.getElementById("editLinksModal");
+    var editLinksBtn = document.getElementById("editLinksBtn");
+    var closeLinksModal = document.getElementById("closeLinksModal");
+
+    editLinksBtn.onclick = function() {
+      editLinksModal.style.display = "block";
+    }
+
+    closeLinksModal.onclick = function() {
+      editLinksModal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target == editLinksModal) {
+        editLinksModal.style.display = "none";
+      }
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var profilePicModal = document.getElementById("editProfilePicModal");
+    var profilePicBtn = document.getElementById("editProfilePicBtn");
+    var closeProfilePicModal = document.getElementById("closeProfilePicModal");
+
+    profilePicBtn.onclick = function() {
+      profilePicModal.style.display = "block";
+    }
+
+    closeProfilePicModal.onclick = function() {
+      profilePicModal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target == profilePicModal) {
+        profilePicModal.style.display = "none";
+      }
+    }
+  });
+</script>
+{% endblock %}

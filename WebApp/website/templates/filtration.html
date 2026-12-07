@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtered Job Details and Keywords</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="mb-4">Filtered Job Details</h1>
+        <h2 class="mt-5">Filtered Keywords</h2>
+        <ul class="list-group">
+          {% for index, row in filtered_keywords.iterrows() %}
+          <li class="list-group-item">
+              <strong>ID {{ row.id }}:</strong> {{ row.filtered_keywords }}
+          </li>
+          {% endfor %}
+      </ul>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Job Title</th>
+                    <th>Company Name</th>
+                    <th>Company Rating</th>
+                    <th>Teaser</th>
+                    <th>Role</th>
+                    <th>Location</th>
+                    <th>Bullet Points</th>
+                    <th>Subclass Description</th>
+                    <th>Employment Type</th>
+                    <th>Low Salary</th>
+                    <th>High Salary</th>
+                    <th>Average Salary</th>
+                    <th>Extra Salary Description</th>
+                    <th>Formatted Date</th>
+                    <th>States</th>
+                    <th>Job Details</th>
+                    <th>Registration No</th>
+                    <th>Advertisers Description</th>
+                    <th>Country Code</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Keyword</th>
+                    <th>filtered_keywords</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in job_details %}
+                <tr>
+                    <td>{{ job.id }}</td>
+                    <td>{{ job.job_title }}</td>
+                    <td>{{ job.company_name }}</td>
+                    <td>{{ job.company_rating }}</td>
+                    <td>{{ job.teaser }}</td>
+                    <td>{{ job.role }}</td>
+                    <td>{{ job.location }}</td>
+                    <td>{{ job.bullet_points }}</td>
+                    <td>{{ job.subclass_description }}</td>
+                    <td>{{ job.employment_type }}</td>
+                    <td>{{ job.low_salary }}</td>
+                    <td>{{ job.high_salary }}</td>
+                    <td>{{ job.ave_salary }}</td>
+                    <td>{{ job.extra_salarydesc }}</td>
+                    <td>{{ job.formatted_date }}</td>
+                    <td>{{ job.states }}</td>
+                    <td>{{ job.job_details }}</td>
+                    <td>{{ job.registration_no }}</td>
+                    <td>{{ job.advertisers_description }}</td>
+                    <td>{{ job.country_code }}</td>
+                    <td>{{ job.date }}</td>
+                    <td>{{ job.time }}</td>
+                    <td>{{ job.keyword }}</td>
+                    <td>{{ job.filtered_keywords }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+{% block title %}Update Details{% endblock %}
+{% block content %}
+
+<!-- Main -->
+<div id="main" class="wrapper style1">
+  <div class="container">
+    <header class="major">
+      <h2>Update Job Preferences</h2>
+    </header>
+    <div class="row gtr-150">
+      <div class="col-8 col-12-medium">
+
+        <!-- Content -->
+        <!-- Form -->
+        <section>
+          <h3>Update Details Form</h3>
+          <form method="POST">
+            <div class="row gtr-uniform gtr-50">
+
+              <!-- Personal Details Group -->
+              <div class="col-12">
+                <h4>Details</h4>
+              </div>
+              <div class="col-6 col-12-xsmall">
+                <input type="text" name="fieldOfStudy" id="fieldOfStudy" value="{{ user_details.fieldOfStudy }}" placeholder="Field Of Study" />
+              </div>
+              <div class="col-6 col-12-xsmall">
+                <select name="quali" id="qualiDropdown">
+                  <option value="diploma" {% if user_details.qualification == 'diploma' %}selected{% endif %}>Diploma</option>
+                  <option value="degree" {% if user_details.qualification == 'degree' %}selected{% endif %}>Degree</option>
+                  <option value="master" {% if user_details.qualification == 'master' %}selected{% endif %}>Master</option>
+                  <option value="phd" {% if user_details.qualification == 'phd' %}selected{% endif %}>PHD</option>
+                  <option value="other" {% if user_details.qualification not in ['diploma', 'degree', 'master', 'phd'] %}selected{% endif %}>Other</option>
+                </select>
+                <input type="text" name="other-quali" id="other-quali" style="display: {% if user_details.qualification not in ['diploma', 'degree', 'master', 'phd'] %}block{% else %}none{% endif %};" placeholder="Enter your qualification" value="{{ user_details.qualification if user_details.qualification not in ['diploma', 'degree', 'master', 'phd'] else '' }}">
+              </div>
+              <div class="col-6 col-12-xsmall">
+                <select name="location" id="location">
+                  <option value="">All Location</option>
+                  <option value="johor" {% if user_details.location == 'johor' %}selected{% endif %}>Johor</option>
+                  <option value="kedah" {% if user_details.location == 'kedah' %}selected{% endif %}>Kedah</option>
+                  <option value="kelantan" {% if user_details.location == 'kelantan' %}selected{% endif %}>Kelantan</option>
+                  <option value="melaka" {% if user_details.location == 'melaka' %}selected{% endif %}>Melaka</option>
+                  <option value="negeri sembilan" {% if user_details.location == 'negeri sembilan' %}selected{% endif %}>Negeri Sembilan</option>
+                  <option value="pahang" {% if user_details.location == 'pahang' %}selected{% endif %}>Pahang</option>
+                  <option value="penang" {% if user_details.location == 'penang' %}selected{% endif %}>Pulau Pinang</option>
+                  <option value="perak" {% if user_details.location == 'perak' %}selected{% endif %}>Perak</option>
+                  <option value="perlis" {% if user_details.location == 'perlis' %}selected{% endif %}>Perlis</option>
+                  <option value="sabah" {% if user_details.location == 'sabah' %}selected{% endif %}>Sabah</option>
+                  <option value="sarawak" {% if user_details.location == 'sarawak' %}selected{% endif %}>Sarawak</option>
+                  <option value="selangor" {% if user_details.location == 'selangor' %}selected{% endif %}>Selangor</option>
+                  <option value="terengganu" {% if user_details.location == 'terengganu' %}selected{% endif %}>Terengganu</option>
+                  <option value="kuala lumpur" {% if user_details.location == 'kuala lumpur' %}selected{% endif %}>Kuala Lumpur</option>
+                  <option value="labuan" {% if user_details.location == 'labuan' %}selected{% endif %}>Labuan</option>
+                  <option value="putrajaya" {% if user_details.location == 'putrajaya' %}selected{% endif %}>Putrajaya</option>
+                </select>
+              </div>
+              <div class="col-6 col-12-xsmall">
+                <input type="number" name="yearsOfExp" id="yearsOfExp" value="{{ user_details.yearsOfExp }}" placeholder="Years Of Experience" min="0" />
+              </div>
+
+              <div class="col-4 col-12-medium">
+                <label>Employment Type</label>
+                <input type="radio" id="option1" name="employmentType" value="Full time" {% if user_details.employmentType == 'Full time' %}checked{% endif %}>
+                <label for="option1">Full time (Preferred)</label><br>
+                
+                <input type="radio" id="option2" name="employmentType" value="Contract/Temp" {% if user_details.employmentType == 'Contract/Temp' %}checked{% endif %}>
+                <label for="option2">Contract/Temp</label><br>
+
+                <input type="radio" id="option3" name="employmentType" value="Casual/Vacation" {% if user_details.employmentType == 'Casual/Vacation' %}checked{% endif %}>
+                <label for="option3">Casual/Vacation</label><br>
+
+                <input type="radio" id="option4" name="employmentType" value="Part time" {% if user_details.employmentType == 'Part time' %}checked{% endif %}>
+                <label for="option4">Part time</label><br>
+              </div>
+
+              <div class="col-12">
+                <label for="skills">Skills:</label>
+                <div class="dropdown-container" id="skills-dropdown-container">
+                  {% for skill in user_details.skills.split(', ') %}
+                  <div class="dropdown-wrapper">
+                    <select class="special" name="skills">
+                      <option style="background-color: #2B2B3A; color: #FFF;" value="">No Preference Skill</option>
+                      {% for keyword in keywords %}
+                      <option style="background-color: #2B2B3A; color: #FFF;" value="{{ keyword }}" {% if skill == keyword %}selected{% endif %}>{{ keyword }}</option>
+                      {% endfor %}
+                    </select>
+                    <button type="button" class="remove-btn" onclick="removeDropdown(this, 'skills-dropdown-container')">-</button>
+                  </div>
+                  {% endfor %}
+                </div>
+                <button type="button" class="add-btn" onclick="addSkillsDropdown()">+</button>
+              </div>
+
+              <div class="col-12">
+                <label for="dataSubclass">Preferred Category:</label>
+                <div class="dropdown-container" id="subclass-dropdown-container">
+                  {% for subclass in user_details.category.split(', ') %}
+                  <div class="dropdown-wrapper">
+                    <select class="special" name="dataSubclass">
+                      <option style="background-color: #2B2B3A; color: #FFF;" value="">All Category</option>
+                      {% for subclass_option in dataSubclass %}
+                      <option style="background-color: #2B2B3A; color: #FFF;" value="{{ subclass_option }}" {% if subclass == subclass_option %}selected{% endif %}>{{ subclass_option }}</option>
+                      {% endfor %}
+                    </select>
+                    <button type="button" class="remove-btn" onclick="removeDropdown(this, 'subclass-dropdown-container')">-</button>
+                  </div>
+                  {% endfor %}
+                </div>
+                <button type="button" class="add-btn" onclick="addSubclassDropdown()">+</button>
+              </div>
+
+              <div class="col-12">
+                <label for="dataRole">Preferred Role:</label>
+                <div class="dropdown-container" id="role-dropdown-container">
+                  {% for role in user_details.role.split(', ') %}
+                  <div class="dropdown-wrapper">
+                    <select class="special" name="dataRole">
+                      <optgroup style="background-color: #2B2B3A; color: #FFF;" label="General">
+                        <option value="">All Role</option>
+                        <option value="engineer" {% if role == 'engineer' %}selected{% endif %}>engineer</option>
+                        <option value="manager" {% if role == 'manager' %}selected{% endif %}>manager</option>
+                        <option value="analyst" {% if role == 'analyst' %}selected{% endif %}>analyst</option>
+                        <option value="developer" {% if role == 'developer' %}selected{% endif %}>developer</option>
+                        <option value="executive" {% if role == 'executive' %}selected{% endif %}>executive</option>
+                        <option value="consultant" {% if role == 'consultant' %}selected{% endif %}>consultant</option>
+                      </optgroup>
+                      <optgroup style="background-color: #2B2B3A; color: #FFF;" label="More Specific">
+                        {% for role_option in dataRole %}
+                        <option style="background-color: #2B2B3A; color: #FFF;" value="{{ role_option }}" {% if role == role_option %}selected{% endif %}>{{ role_option }}</option>
+                        {% endfor %}
+                      </optgroup>
+                    </select>
+                    <button type="button" class="remove-btn" onclick="removeDropdown(this, 'role-dropdown-container')">-</button>
+                  </div>
+                  {% endfor %}
+                </div>
+                <button type="button" class="add-btn" onclick="addRoleDropdown()">+</button>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="col-12">
+                <ul class="actions">
+                  <li><input type="submit" value="Update" class="primary" /></li>
+                  <li><input type="reset" value="Reset" /></li>
+                </ul>
+              </div>
+            </div>
+          </form>
+        </section>
+
+      </div>
+      <div class="col-4 col-12-medium">
+
+        <!-- Sidebar -->
+        <section id="sidebar">
+          <section>
+            <h3>Recommendation System</h3>
+            <p>My recommendation system leverages the power of content-based filtering combined with the FP-Growth algorithm to provide personalized suggestions. By analyzing user interactions and preferences, we ensure that the recommendations are both relevant and useful.</p>
+            <footer>
+               <!--
+              <ul class="actions">
+                <li><a href="#" class="button">Learn More</a></li>
+              </ul>
+              -->
+            </footer>
+          </section>
+          <hr />
+          <section>
+            <a href="#" class="image fit"><img src="../static/images/pic07.jpg" alt="" /></a>
+            <h3>Understanding FP-Growth</h3>
+            <p>FP-Growth is a powerful algorithm used in frequent pattern mining. It helps in identifying frequent itemsets in a transaction database without generating candidate sets, making it highly efficient for large datasets. By incorporating FP-Growth, our system can quickly identify common user preferences and patterns.</p>
+            <footer>
+              <!--
+              <ul class="actions">
+                <li><a href="#" class="button">Learn More</a></li>
+              </ul>
+              -->
+            </footer>
+          </section>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .dropdown-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dropdown-wrapper {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  select.special {
+    background-color: #2B2B3A;
+    color: #FFF;
+    border: 1px solid #444;
+    padding: 10px;
+    font-size: 16px;
+    width: calc(100% - 40px);
+    margin-right: 10px;
+  }
+
+  option {
+    background-color: #2B2B3A;
+    color: #FFF;
+  }
+
+  optgroup {
+    color: #FFF;
+    font-weight: bold;
+    background-color: #1E1E2F;
+  }
+
+  option:focus {
+    background-color: #444;
+    color: #FFF;
+  }
+
+  .dropdown-wrapper .remove-btn {
+    background-color: #FF4D4D;
+    color: #FFF;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    height: 46px;
+  }
+
+  .add-btn {
+    background-color: #FF4D4D;
+    color: #FFF;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .remove-btn{
+    background-color: #FF4D4D;
+    color: #FFF;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+</style>
+
+<script>
+  function addSkillsDropdown() {
+    var container = document.getElementById('skills-dropdown-container');
+    var newWrapper = document.createElement('div');
+    newWrapper.className = 'dropdown-wrapper';
+    newWrapper.innerHTML = `
+      <select class="special" name="skills">
+        <option style="background-color: #2B2B3A; color: #FFF;" value="">No Preference Skill</option>
+        {% for keyword in keywords %}
+        <option style="background-color: #2B2B3A; color: #FFF;" value="{{ keyword }}">{{ keyword }}</option>
+        {% endfor %}
+      </select>
+      <button type="button" class="remove-btn" onclick="removeDropdown(this, 'skills-dropdown-container')">-</button>
+    `;
+    container.appendChild(newWrapper);
+  }
+
+  function addSubclassDropdown() {
+    var container = document.getElementById('subclass-dropdown-container');
+    var newWrapper = document.createElement('div');
+    newWrapper.className = 'dropdown-wrapper';
+    newWrapper.innerHTML = `
+      <select class="special" name="dataSubclass">
+        <option style="background-color: #2B2B3A; color: #FFF;" value="">All Category</option>
+        {% for subclass_option in dataSubclass %}
+        <option style="background-color: #2B2B3A; color: #FFF;" value="{{ subclass_option }}">{{ subclass_option }}</option>
+        {% endfor %}
+      </select>
+      <button type="button" class="remove-btn" onclick="removeDropdown(this, 'subclass-dropdown-container')">-</button>
+    `;
+    container.appendChild(newWrapper);
+  }
+
+  function addRoleDropdown() {
+    var container = document.getElementById('role-dropdown-container');
+    var newWrapper = document.createElement('div');
+    newWrapper.className = 'dropdown-wrapper';
+    newWrapper.innerHTML = `
+      <select class="special" name="dataRole">
+        <optgroup style="background-color: #2B2B3A; color: #FFF;" label="General">
+          <option value="">All Role</option>
+          <option value="engineer">engineer</option>
+          <option value="manager">manager</option>
+          <option value="analyst">analyst</option>
+          <option value="developer">developer</option>
+          <option value="executive">executive</option>
+          <option value="consultant">consultant</option>
+        </optgroup>
+        <optgroup style="background-color: #2B2B3A; color: #FFF;" label="More Specific">
+          {% for role_option in dataRole %}
+          <option style="background-color: #2B2B3A; color: #FFF;" value="{{ role_option }}">{{ role_option }}</option>
+          {% endfor %}
+        </optgroup>
+      </select>
+      <button type="button" class="remove-btn" onclick="removeDropdown(this, 'role-dropdown-container')">-</button>
+    `;
+    container.appendChild(newWrapper);
+  }
+
+  function removeDropdown(button, containerId) {
+    var wrapper = button.parentNode;
+    var container = document.getElementById(containerId);
+    container.removeChild(wrapper);
+  }
+</script>
+
+{% endblock %}

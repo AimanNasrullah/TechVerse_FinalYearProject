@@ -1,0 +1,371 @@
+{% extends "base.html" %}
+{% block title %}Recommendation{% endblock %}
+{% block content %}
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+}
+
+header.major {
+  margin: 0; /* Remove the margin from the header */
+  padding: 0; /* Remove any padding if needed */
+}
+
+.card {
+  --font-color: #ffffff;
+  --font-color-sub: #c0c0c0;
+  --bg-color: #1a1a40;
+  --main-color: #2d8cf0;
+  width: 100%;
+  max-width: 300px;
+  background: var(--bg-color);
+  border: 2px solid var(--main-color);
+  box-shadow: 4px 4px var(--main-color);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  gap: 10px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: var(--font-color);
+  margin: 0 auto; /* Center the card horizontally */
+  height: 400px; /* Set a fixed height for all cards */
+  box-sizing: border-box; /* Include padding in height calculation */
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--font-color);
+}
+
+.card-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--font-color-sub);
+}
+
+button, .learn-more {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  outline: none;
+  border: 0;
+  vertical-align: middle;
+  text-decoration: none;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+button.learn-more, .learn-more {
+  width: 12rem;
+  height: auto;
+  align-self: center; /* Center the button */
+}
+
+button.learn-more:focus, .learn-more:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+button.learn-more .circle, .learn-more .circle {
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+  box-shadow: 0 0 5px 1px white;
+  position: relative;
+  display: block;
+  margin: 0;
+  width: 3rem;
+  height: 3rem;
+  background: #282936;
+  border-radius: 1.625rem;
+}
+
+button.learn-more .circle .icon, .learn-more .circle .icon {
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  background: #fff;
+}
+
+button.learn-more .circle .icon.arrow, .learn-more .circle .icon.arrow {
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+  left: 0.625rem;
+  width: 1.125rem;
+  height: 0.125rem;
+  background: none;
+}
+
+button.learn-more .circle .icon.arrow::before, .learn-more .circle .icon.arrow::before {
+  position: absolute;
+  content: "";
+  top: -0.29rem;
+  right: 0.0625rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-top: 0.125rem solid #fff;
+  border-right: 0.125rem solid #fff;
+  transform: rotate(45deg);
+}
+
+button.learn-more .button-text, .learn-more .button-text {
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.75rem 0;
+  margin: 0 0 0 1.85rem;
+  color: rgba(255, 255, 255, 0.493);
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+button.learn-more:hover .circle, .learn-more:hover .circle {
+  width: 100%;
+  box-shadow: 0 0 10px 2px white;
+}
+
+button.learn-more:hover .button-text, .learn-more:hover .button-text {
+  transform: translate(-1.7rem, 0);
+}
+
+button.learn-more:hover .circle .icon.arrow, .learn-more:hover .circle .icon.arrow {
+  background: #fff;
+  transform: translate(8.7rem, 0);
+}
+
+button.learn-more:active .circle .icon.arrow, .learn-more:active .circle .icon.arrow {
+  transform: translate(9.5rem, 0);
+  transition: all 0.3s;
+}
+
+button.learn-more:active .circle, .learn-more:active .circle {
+  transform: scale(0.9);
+  transition: all 0.3s;
+  box-shadow: 0 0 5px 0.5px white;
+}
+
+button.learn-more:hover .button-text, .learn-more:hover .button-text {
+  color: #fff;
+}
+
+button.learn-more:active .button-text, .learn-more:active .button-text {
+  color: rgba(255, 255, 255, 0.459);
+}
+
+.scores {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #282936;
+  border-radius: 5px;
+}
+
+.score {
+  text-align: center;
+  color: #ffffff;
+}
+
+.score .label {
+  font-size: 14px;
+  color: #c0c0c0;
+}
+
+.score .value {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.notification-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px; /* Add margin to the bottom for spacing */
+}
+
+.notification {
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  position: relative;
+  width: 30rem; /* Increase the width */
+  height: auto; /* Adjust the height automatically */
+  background: #29292c;
+  border-radius: 1rem;
+  overflow: hidden;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 16px;
+  --gradient: linear-gradient(to bottom, #2eadff, #3d83ff, #7e61ff);
+  --color: #32a6ff;
+  margin: 0 auto; /* Center the notification horizontally */
+  padding: 20px; /* Add padding */
+}
+
+.notification:before {
+  position: absolute;
+  content: "";
+  inset: 0.0625rem;
+  border-radius: 0.9375rem;
+  background: #18181b;
+  z-index: 2;
+}
+
+.notification:after {
+  position: absolute;
+  content: "";
+  width: 0.25rem;
+  inset: 0.65rem auto 0.65rem 0.5rem;
+  border-radius: 0.125rem;
+  background: var(--gradient);
+  transition: transform 300ms ease;
+  z-index: 4;
+}
+
+.notification:hover:after {
+  transform: translateX(0.15rem);
+}
+
+.notititle {
+  color: var(--color);
+  padding: 0.65rem 0.25rem 0.4rem 1.25rem;
+  font-weight: 500;
+  font-size: 1.1rem;
+  transition: transform 300ms ease;
+  z-index: 5;
+}
+
+.notification:hover .notititle {
+  transform: translateX(0.15rem);
+}
+
+.notibody {
+  color: #99999d;
+  padding: 0 1.25rem;
+  transition: transform 300ms ease;
+  z-index: 5;
+}
+
+.notification:hover .notibody {
+  transform: translateX(0.25rem);
+}
+
+.notiglow,
+.notiborderglow {
+  position: absolute;
+  width: 20rem;
+  height: 20rem;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle closest-side at center, white, transparent);
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.notiglow {
+  z-index: 3;
+}
+
+.notiborderglow {
+  z-index: 1;
+}
+
+.notification:hover .notiglow {
+  opacity: 0.1;
+}
+
+.notification:hover .notiborderglow {
+  opacity: 0.1;
+}
+
+.note {
+  color: var(--color);
+  position: fixed;
+  top: 80%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 0.9rem;
+  width: 75%;
+}
+
+ul.skills-list {
+  list-style-type: disc;
+  padding-left: 20px; /* Add some left padding */
+  margin: 0; /* Remove any default margin */
+}
+</style>
+<!-- Main -->
+<div id="main" class="wrapper style1">
+  <div class="container">
+    <header class="major">
+      <h2>Recommendation</h2>
+      <p>Skills and Jobs Recommendation</p>
+    </header>
+
+    <div class="notification-wrapper">
+      <div class="notification">
+        <div class="notiglow"></div>
+        <div class="notiborderglow"></div>
+        <div class="notititle">Boost your career by upskilling with these recommended skills</div>
+        <div class="notibody">
+          <ul class="skills-list">
+            {% for skill in skillRecommendations %}
+              <li>{{ skill }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+   
+    <section id="content">
+      <div class="row justify-content-center align-items-stretch" style="min-height: 60vh;">
+        {% for result in results %}
+        <div class="col-md-4 col-sm-6 mb-4 d-flex">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">#{{ loop.index }} - {{ result.job_title }}</h5>
+              <h6 class="card-subtitle mb-2">{{ result.company_name }}</h6>
+              <p class="card-text">
+                <strong>Location:</strong> {{ result.states }}<br>
+                <strong>Description:</strong> {{ result.teaser }}<br>
+                <strong>Keywords:</strong> {{ result.keyword }}<br>
+                <strong>Type:</strong> {{ result.employment_type }}<br>
+              </p>
+              <div class="scores">
+                <div class="score">
+                  <div class="label">Similarity Score</div>
+                  <div class="value">{{ result.similarity_score }}%</div>
+                </div>
+                <div class="score">
+                  <div class="label">Match Score</div>
+                  <div class="value">{{ result.match_score }}</div>
+                </div>
+              </div>
+            </div>
+            <button onclick="location.href='{{ url_for('views.jobDetails', id=result.id) }}'" class="learn-more">
+              <span aria-hidden="true" class="circle">
+                <span class="icon arrow"></span>
+              </span>
+              <span class="button-text">Learn More</span>
+            </button>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+{% endblock %}

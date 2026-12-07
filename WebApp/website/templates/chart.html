@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}CHART{% endblock %}
+{% block content %}
+<style>
+  .toggle-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+  }
+  .total-count {
+    display: flex;
+    justify-content: flex-end;
+    margin-left: 10px;
+    color: #FFF;
+    font-size: 18px;
+  }
+</style>
+<!-- Main -->
+<div id="main" class="wrapper style1">
+  <div class="container">
+    <header class="major">
+      <h2>TrenTop Trending IT Skills</h2>
+      <!-- charts-->
+<section id="content">
+    <div class="toggle-button">
+        <button id="toggleView" class="btn btn-primary">Toggle to Job (Count) View</button>
+    </div>
+    <span class="total-count"># ({{ total_cnt }} total jobs)</span>
+    <div class="programming-chart-container">
+        <canvas id="programmingSkillChart"></canvas>
+    </div>
+  </section>
+    </header>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+<script>
+    const percentageData = {{ percentageData | tojson }};
+    const countData = {{ countData | tojson }};
+    const labels = {{ labels | tojson }};
+
+    let viewMode = 'percentage'; // Default view mode
+
+    var programmingCtx = document.getElementById('programmingSkillChart').getContext('2d');
+    var skillChart = new Chart(programmingCtx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Skillset Proficiency (%)',
+                data: percentageData,
+                backgroundColor: '#FF6384',
+                borderColor: '#FF6384',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            indexAxis: 'y', // This makes the bar chart horizontal
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: '#FFF', // Color for the x-axis ticks
+                        callback: function(value) {
+                            return viewMode === 'percentage' ? value + "%" : value; // Adds percentage sign to x-axis in percentage view
+                        }
+                    },
+                    grid: {
+                        color: '#444' // Grid lines color
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: '#FFF' // Color for the y-axis labels
+                    },
+                    grid: {
+                        color: '#444' // Grid lines color
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false,
+                },
+                datalabels: {
+                    align: 'end',
+                    anchor: 'end',
+                    color: '#FFF',
+                    formatter: function(value, context) {
+                        return viewMode === 'percentage' ? value + '%' : value;
+                    }
+                }
+            }
+        },
+        plugins: [ChartDataLabels]
+    });
+
+    document.getElementById('toggleView').addEventListener('click', function() {
+        if (viewMode === 'percentage') {
+            viewMode = 'count';
+            skillChart.data.datasets[0].data = countData;
+            skillChart.data.datasets[0].label = 'Skillset Count';
+            this.textContent = 'Toggle to Percentage View';
+        } else {
+            viewMode = 'percentage';
+            skillChart.data.datasets[0].data = percentageData;
+            skillChart.data.datasets[0].label = 'Skillset Proficiency (%)';
+            this.textContent = 'Toggle to Job (Count) View';
+        }
+        skillChart.update();
+    });
+</script>
+{% endblock %}

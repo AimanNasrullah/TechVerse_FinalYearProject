@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% block title %}ALL KEYWORD (FP-GROWTH){% endblock %}
+{% block content %}
+<!-- Include Bootstrap Icons (for sorting icons) -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.8.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+  table {
+    table-layout: fixed;
+    width: 100%; 
+  }
+  
+  .modal-content .modal-body {
+    color: black;  
+  }
+  .modal-content .modal-title {
+      color: black;  
+  }
+
+  th {
+    width: 25%;
+    padding: 0.5em 0.75em;
+    color: white;
+    white-space: nowrap; /* Prevent text from wrapping */
+  }
+
+  .sort-menu-container {
+    display: flex;
+    justify-content: flex-end; /* Align to the right end */
+    margin-bottom: 1em;
+  }
+
+  .sort-menu {
+    display: flex;
+    align-items: center;
+  }
+  
+  .sort-menu select, .sort-menu button {
+    margin-left: 0.5em;
+    background-color: #4a4a4a; /* Background color for dropdown and button */
+    color: white; /* Text color */
+    border: none; /* Remove border */
+  }
+
+  .sort-menu button {
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+
+  .dropdown-content {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #ccc;
+    max-height: 150px;
+    overflow-y: auto;
+    background-color: #fff;
+    position: absolute;
+    z-index: 1000;
+    width: 100%;
+  }
+
+  .dropdown-content li {
+    padding: 8px;
+    cursor: pointer;
+    color: #000; /* Set text color to black */
+  }
+
+  .dropdown-content li:hover {
+    background-color: #000;
+    color: #fff; /* Ensure text is readable on black background */
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .sort-menu-container {
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .sort-menu select, .sort-menu button {
+      margin-left: 0;
+      margin-top: 0.5em;
+    }
+  }
+</style>
+<!-- Main -->
+<div id="main" class="wrapper style1">
+  <div class="container">
+    <header class="major">
+      <h2>Association Rules for All Keywords</h2>
+      <p>List of related keywords using FP-GROWTH</p>
+    </header>
+  
+    <!-- Content -->
+    <section id="content">
+      <div class="sort-menu-container">
+        <div class="sort-menu">
+          <label for="sort-by">Sort by:</label>
+          <select id="sort-by" onchange="debounceSortTable()">
+            <option value="support">Support</option>
+            <option value="confidence">Likelihood</option>
+          </select>
+          <button onclick="toggleSortOrder()">
+            <i id="sort-icon" class="bi bi-arrow-up"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Search Bar with Dropdown -->
+      <input type="text" id="searchInput" placeholder="Search for keywords.." onkeyup="showDropdown()">
+      <ul id="dropdown" class="dropdown-content" style="display: none;"></ul>
+
+      <div class="table-wrapper">
+        <table id="keywords-table">
+          <thead>
+            <tr>
+              <th>Your Skill</th>
+              <th>Associated Skill</i></th>
+              <th>Likelihood</th>
+              <th>Support <i class="fas fa-info-circle" data-toggle="modal" data-target="#supportModal"></i></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in data %}
+            <tr>
+              <td>{{ row.antecedents }}</td>
+              <td>{{ row.consequents }}</td>
+              <td>{{ row.confidence }}</td>
+              <td>{{ row.support }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Support Modal -->
+<div class="modal fade" id="supportModal" tabindex="-1" role="dialog" aria-labelledby="supportModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title">Support Explained</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+              </button>
+          </div>
+          <div class="modal-body">
+              Support is a measure of how often a particular set of items appears together in the dataset. It indicates the prevalence of the rule.
+          </div>
+      </div>
+  </div>
+</div>
+
+<script>
+  let sortOrder = 'ascending';
+  let debounceTimeout;
+
+  document.addEventListener("DOMContentLoaded", function() {
+    sortTable();
+    populateDropdown();
+  });
+
+  function debounceSortTable() {
+    clearTimeout(debounceTimeout);
+    debounceTimeout = setTimeout(sortTable, 300);
+  }
+
+  function sortTable() {
+    const table = document.getElementById('keywords-table').getElementsByTagName('tbody')[0];
+    const rows = Array.from(table.getElementsByTagName('tr'));
+    const sortBy = document.getElementById('sort-by').value;
+
+    rows.sort((a, b) => {
+      const aValue = parseFloat(a.getElementsByTagName('td')[sortBy === 'support' ? 3 : 2].innerText.replace('%', ''));
+      const bValue = parseFloat(b.getElementsByTagName('td')[sortBy === 'support' ? 3 : 2].innerText.replace('%', ''));
+
+      return sortOrder === 'ascending' ? aValue - bValue : bValue - aValue;
+    });
+
+    const newTbody = document.createElement('tbody');
+    rows.forEach(row => newTbody.appendChild(row));
+    table.parentNode.replaceChild(newTbody, table);
+  }
+
+  function toggleSortOrder() {
+    const sortIcon = document.getElementById('sort-icon');
+    if (sortOrder === 'ascending') {
+      sortOrder = 'descending';
+      sortIcon.classList.remove('bi-arrow-up');
+      sortIcon.classList.add('bi-arrow-down');
+    } else {
+      sortOrder = 'ascending';
+      sortIcon.classList.remove('bi-arrow-down');
+      sortIcon.classList.add('bi-arrow-up');
+    }
+    sortTable();
+  }
+
+  function showDropdown() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toUpperCase();
+    const dropdown = document.getElementById("dropdown");
+
+    if (filter === "") {
+      dropdown.style.display = "none";
+      filterAndSortTable(); // Reset table to original state
+      return;
+    }
+
+    dropdown.innerHTML = "";
+    dropdown.style.display = "block";
+    const allKeywords = {{ all_keyword | tojson }};
+    const filteredKeywords = allKeywords.filter(keyword => keyword.toUpperCase().startsWith(filter));
+    
+    filteredKeywords.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+
+    filteredKeywords.forEach(keyword => {
+      const option = document.createElement('li');
+      option.textContent = keyword;
+      option.onclick = function() {
+        document.getElementById('searchInput').value = keyword;
+        filterAndSortTable();
+        dropdown.style.display = "none";
+      };
+      dropdown.appendChild(option);
+    });
+  }
+
+  function filterAndSortTable() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toUpperCase();
+    const table = document.getElementById("keywords-table").getElementsByTagName("tbody")[0];
+    const tr = table.getElementsByTagName("tr");
+
+    // Filter table rows
+    for (let i = 0; i < tr.length; i++) {
+      tr[i].style.display = "none";
+      const td = tr[i].getElementsByTagName("td")[0];
+      if (td) {
+        const txtValue = td.textContent || td.innerText;
+        if (txtValue.toUpperCase().startsWith(filter) || filter === "") {
+          tr[i].style.display = "";
+        }
+      }
+    }
+
+    // Sort the table by jobs after filtering
+    sortTable();
+  }
+
+  function populateDropdown() {
+    const allKeywords = {{ all_keyword | tojson }};
+    const dropdown = document.getElementById('dropdown');
+    dropdown.innerHTML = '';
+
+    allKeywords.forEach(keyword => {
+      const option = document.createElement('li');
+      option.textContent = keyword;
+      option.onclick = function() {
+        document.getElementById('searchInput').value = keyword;
+        filterAndSortTable();
+      };
+      dropdown.appendChild(option);
+    });
+  }
+</script>
+
+{% endblock %}

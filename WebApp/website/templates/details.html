@@ -1,0 +1,317 @@
+{% extends "base.html" %}
+{% block title %}Details{% endblock %}
+{% block content %}
+
+<!-- Main -->
+<div id="main" class="wrapper style1">
+  <div class="container">
+    <header class="major">
+      <h2>JOB PREFERENCES</h2>
+     <!--<p>Ipsum dolor feugiat aliquam tempus sed magna lorem consequat accumsan</p>--> 
+    </header>
+    <div class="row gtr-150">
+      <div class="col-8 col-12-medium">
+
+        <!-- Content -->
+        <!-- Form -->
+        <section>
+          <h3>Details Form</h3>
+          <form method="POST">
+            <div class="row gtr-uniform gtr-50">
+
+              <!-- Personal Details Group -->
+              <div class="col-12">
+                <h4>Details</h4>
+              </div>
+              <div class="col-6 col-12-xsmall">
+                <input type="text" name="fieldOfStudy" id="fieldOfStudy" value="" placeholder="Field Of Study" />
+              </div>
+              <div class="col-6 col-12-xsmall">
+                <select name="quali" id="qualiDropdown">
+                  <option value="diploma">Diploma</option>
+                  <option value="degree">Degree</option>
+                  <option value="master">Master</option>
+                  <option value="phd">PHD</option>
+                  <option value="other">Other</option>
+                </select>
+                <input type="text" name="other-quali" id="other-quali" style="display:none;" placeholder="Enter your location">
+              </div>
+              <div class="col-6 col-12-xsmall">
+                <select name="location" id="location">
+									<option value="">All Location</option>
+                  <option value="johor">Johor</option>
+                  <option value="kedah">Kedah</option>
+                  <option value="kelantan">Kelantan</option>
+                  <option value="melaka">Melaka</option>
+                  <option value="negeri sembilan">Negeri Sembilan</option>
+                  <option value="pahang">Pahang</option>
+                  <option value="penang">Pulau Pinang</option>
+                  <option value="perak">Perak</option>
+                  <option value="perlis">Perlis</option>
+                  <option value="sabah">Sabah</option>
+                  <option value="sarawak">Sarawak</option>
+                  <option value="selangor">Selangor</option>
+                  <option value="terengganu">Terengganu</option>
+                  <option value="kuala lumpur">Kuala Lumpur</option>
+                  <option value="labuan">Labuan</option>
+                  <option value="putrajaya">Putrajaya</option>
+                </select>
+              </div>
+              <div class="col-6 col-12-xsmall">
+                <input type="number" name="yearsOfExp" id="yearsOfExp" value="" placeholder="Years Of Experience" min="0" />
+              </div>
+
+							<div class="col-4 col-12-medium">
+								<label>Employment Type</label>
+								<input type="radio" id="option3" name="employmentType" value="Full time" checked>
+								<label for="option1">Full time (Preferred)</label><br>
+								
+								<input type="radio" id="option2" name="employmentType" value="Contract/Temp">
+								<label for="option2">Contract/Temp</label><br>
+
+								<input type="radio" id="option1" name="employmentType" value="Casual/Vacation">
+								<label for="option3">Casual/Vacation</label><br>
+
+								<input type="radio" id="option4" name="employmentType" value="Part time">
+								<label for="option4">Part time</label><br>
+							</div>
+
+							<div class="col-12">
+                <label for="skills">skills:</label>
+                <div class="dropdown-container" id="skills-dropdown-container">
+                  <div class="dropdown-wrapper">
+                    <select class="special" name="skills">
+											<option style="background-color: #2B2B3A; color: #FFF;" value="">No Preference Skill</option>
+                      {% for keyword in keywords %}
+                      <option style="background-color: #2B2B3A; color: #FFF;" value="{{ keyword }}">{{ keyword }}</option>
+                      {% endfor %}
+                    </select>
+                    <button type="button" class="remove-btn" onclick="removeDropdown(this, 'skills-dropdown-container')">-</button>
+                  </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addSkillsDropdown()">+</button>
+              </div>
+					
+              <div class="col-12">
+                <label for="dataSubclass">Preferred Category:</label>
+                <div class="dropdown-container" id="subclass-dropdown-container">
+                  <div class="dropdown-wrapper">
+                    <select class="special" name="dataSubclass">
+											<option style="background-color: #2B2B3A; color: #FFF;" value="">All Category</option>
+                      {% for subclass in dataSubclass %}
+                      <option style="background-color: #2B2B3A; color: #FFF;" value="{{ subclass }}">{{ subclass }}</option>
+                      {% endfor %}
+                    </select>
+                    <button type="button" class="remove-btn" onclick="removeDropdown(this, 'subclass-dropdown-container')">-</button>
+                  </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addSubclassDropdown()">+</button>
+              </div>
+
+              <div class="col-12">
+                <label for="dataRole">Preferred Role:</label>
+                <div class="dropdown-container" id="role-dropdown-container">
+                  <div class="dropdown-wrapper">
+                    <select class="special" name="dataRole">
+                      <optgroup style="background-color: #2B2B3A; color: #FFF;" label="General">
+                        <option value="">All Role</option>
+												<option value="engineer">engineer</option>
+                        <option value="manager">manager</option>
+												<option value="analyst">analyst</option>
+												<option value="developer">developer</option>
+												<option value="executive">executive</option>
+												<option value="consultant">consultant</option>
+                      </optgroup>
+                      <optgroup style="background-color: #2B2B3A; color: #FFF;" label="More Specific">
+                        {% for role in dataRole %}
+                        <option value="{{ role }}">{{ role }}</option>
+                        {% endfor %}
+                      </optgroup>
+                    </select>
+                    <button type="button" class="remove-btn" onclick="removeDropdown(this, 'role-dropdown-container')">-</button>
+                  </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addRoleDropdown()">+</button>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="col-12">
+                <ul class="actions">
+                  <li><input type="submit" value="Submit" class="primary" /></li>
+                  <li><input type="reset" value="Reset" /></li>
+                </ul>
+              </div>
+            </div>
+          </form>
+        </section>
+
+      </div>
+      <div class="col-4 col-12-medium">
+
+        <!-- Sidebar -->
+        <section id="sidebar">
+          <section>
+            <h3>Recommendation System</h3>
+            <p>My recommendation system leverages the power of content-based filtering combined with the FP-Growth algorithm to provide personalized suggestions. By analyzing user interactions and preferences, we ensure that the recommendations are both relevant and useful.</p>
+            <footer>
+               <!--
+              <ul class="actions">
+                <li><a href="#" class="button">Learn More</a></li>
+              </ul>
+              -->
+            </footer>
+          </section>
+          <hr />
+          <section>
+            <a href="#" class="image fit"><img src="../static/images/pic07.jpg" alt="" /></a>
+            <h3>Understanding FP-Growth</h3>
+            <p>FP-Growth is a powerful algorithm used in frequent pattern mining. It helps in identifying frequent itemsets in a transaction database without generating candidate sets, making it highly efficient for large datasets. By incorporating FP-Growth, our system can quickly identify common user preferences and patterns.</p>
+            <footer>
+              <!--
+              <ul class="actions">
+                <li><a href="#" class="button">Learn More</a></li>
+              </ul>
+              -->
+            </footer>
+          </section>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .dropdown-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dropdown-wrapper {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  select.special {
+    background-color: #2B2B3A;
+    color: #FFF;
+    border: 1px solid #444;
+    padding: 10px;
+    font-size: 16px;
+    width: calc(100% - 40px);
+    margin-right: 10px;
+  }
+
+  option {
+    background-color: #2B2B3A;
+    color: #FFF;
+  }
+
+  optgroup {
+    color: #FFF;
+    font-weight: bold;
+    background-color: #1E1E2F;
+  }
+
+  option:focus {
+    background-color: #444;
+    color: #FFF;
+  }
+
+  .dropdown-wrapper .remove-btn {
+    background-color: #FF4D4D;
+    color: #FFF;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    height: 46px;
+  }
+
+  .add-btn {
+    background-color: #FF4D4D;
+    color: #FFF;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+	.remove-btn{
+    background-color: #FF4D4D;
+    color: #FFF;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+</style>
+
+<script>
+	function addSkillsDropdown() {
+    var container = document.getElementById('skills-dropdown-container');
+    var newWrapper = document.createElement('div');
+    newWrapper.className = 'dropdown-wrapper';
+    newWrapper.innerHTML = `
+      <select class="special" name="skills">
+				<option style="background-color: #2B2B3A; color: #FFF;" value="">No Preference Skill</option>
+        {% for keyword in keywords %}
+        <option style="background-color: #2B2B3A; color: #FFF;" value="{{ keyword }}">{{ keyword }}</option>
+        {% endfor %}
+      </select>
+      <button type="button" class="remove-btn" onclick="removeDropdown(this, 'skills-dropdown-container')">-</button>
+    `;
+    container.appendChild(newWrapper);
+  }
+
+  function addSubclassDropdown() {
+    var container = document.getElementById('subclass-dropdown-container');
+    var newWrapper = document.createElement('div');
+    newWrapper.className = 'dropdown-wrapper';
+    newWrapper.innerHTML = `
+      <select class="special" name="dataSubclass">
+				<option style="background-color: #2B2B3A; color: #FFF;" value="">All Category</option>
+        {% for subclass in dataSubclass %}
+        <option style="background-color: #2B2B3A; color: #FFF;" value="{{ subclass }}">{{ subclass }}</option>
+        {% endfor %}
+      </select>
+      <button type="button" class="remove-btn" onclick="removeDropdown(this, 'subclass-dropdown-container')">-</button>
+    `;
+    container.appendChild(newWrapper);
+  }
+
+  function addRoleDropdown() {
+    var container = document.getElementById('role-dropdown-container');
+    var newWrapper = document.createElement('div');
+    newWrapper.className = 'dropdown-wrapper';
+    newWrapper.innerHTML = `
+      <select class="special" name="dataRole">
+      <optgroup style="background-color: #2B2B3A; color: #FFF;" label="General">
+                        <option value="">All Role</option>
+												<option value="engineer">engineer</option>
+                        <option value="manager">manager</option>
+												<option value="analyst">analyst</option>
+												<option value="developer">developer</option>
+												<option value="executive">executive</option>
+												<option value="consultant">consultant</option>
+                      </optgroup>
+        <optgroup style="background-color: #2B2B3A; color: #FFF;" label="More Specific">
+          {% for role in dataRole %}
+          <option value="{{ role }}">{{ role }}</option>
+          {% endfor %}
+        </optgroup>
+      </select>
+      <button type="button" class="remove-btn" onclick="removeDropdown(this, 'role-dropdown-container')">-</button>
+    `;
+    container.appendChild(newWrapper);
+  }
+
+  function removeDropdown(button, containerId) {
+    var wrapper = button.parentNode;
+    var container = document.getElementById(containerId);
+    container.removeChild(wrapper);
+  }
+</script>
+
+{% endblock %}
