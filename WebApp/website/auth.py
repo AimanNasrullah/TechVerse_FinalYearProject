@@ -70,6 +70,10 @@ def sign_up():
                 flash(error, category='error')
             return jsonify({'success': False, 'message': 'Validation errors occurred.'})
 
+        if User.query.filter_by(email=email).first():
+            flash('Email already exists.', category='error')
+            return jsonify({'success': False, 'message': 'Email already exists.'})
+
         image_url = handle_image_upload(file)
         if image_url is None and file:
             flash('Failed to upload image.', category='error')
@@ -142,7 +146,7 @@ def update_profile_pic():
         if image_path:
             # Update user's profile picture in the database
             user_id = current_user.id  # Assume you have current_user from Flask-Login
-            user = User.query.get(user_id)
+            user = db.session.get(User, user_id)
             user.image_path = image_path
             db.session.commit()
             flash('Profile picture updated successfully!', 'success')

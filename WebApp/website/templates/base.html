@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <title>{% block title %}Home{% endblock %}</title>
+    <link rel="icon" href="data:," />
     <!-- Bootstrap CSS -->
     <link
       rel="stylesheet"
@@ -19,8 +20,7 @@
     <!-- Main CSS -->
     <link rel="stylesheet" href="../static/assets/css/main.css" />
     <noscript><link rel="stylesheet" href="../static/assets/css/noscript.css" /></noscript>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.min.js" integrity="sha512-L0Shl7nXXzIlBSUUPpxrokqq4ojqgZFQczTYlGjzONGTDAcLremjwaWv5A+EDLnxhQzY5xUZPWLOLqYRkY0Cbw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
     
       <!-- Chatbox CSS -->
     <style>
@@ -122,7 +122,7 @@
     <div id="page-wrapper">
       {% block header %}
       <header id="header">
-        <h1 id="logo"><a href="base.html">Hi {{ user.firstName }} {{ user.lastName }}</a></h1>
+        <h1 id="logo"><a href="{{ url_for('views.home') }}">Hi {{ user.firstName }} {{ user.lastName }}</a></h1>
         <nav id="nav">
           <ul>
             {% if user.is_authenticated %}
@@ -184,7 +184,7 @@
         </ul>
         <ul class="copyright">
             <li>&copy; Untitled. All rights reserved.</li>
-            <li>Design: <a href='owner'>Aiman</a></li>
+            <li>Design: Aiman</li>
         </ul>
     </footer>
       {% endblock footer %}

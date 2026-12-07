@@ -1,0 +1,51 @@
+keyword,low_salary,high_salary,ave_salary,count
+sdn,0.0,0.0,0.0,94
+english,0.0,0.0,0.0,83
+engineers,0.0,0.0,0.0,29
+uat,0.0,0.0,0.0,28
+networks,0.0,0.0,0.0,22
+ict,0.0,0.0,0.0,21
+erp,0.0,0.0,0.0,18
+microsoft,0.0,0.0,0.0,17
+cybersecurity,0.0,0.0,0.0,15
+servers,0.0,0.0,0.0,14
+windows,0.0,0.0,0.0,14
+databases,0.0,0.0,0.0,13
+bi,0.0,0.0,0.0,11
+sdlc,0.0,0.0,0.0,10
+sql,0.0,0.0,0.0,10
+"ict, sdn",0.0,0.0,0.0,9
+rpa,0.0,0.0,0.0,9
+"ui, ux",0.0,0.0,0.0,8
+"engineers, english",0.0,0.0,0.0,8
+pmp,0.0,0.0,0.0,8
+frameworks,0.0,0.0,0.0,8
+"english, erp",0.0,0.0,0.0,8
+api,0.0,0.0,0.0,7
+"english, sdn",0.0,0.0,0.0,7
+"cybersecurity, english",0.0,0.0,0.0,7
+"english, malay",0.0,0.0,0.0,7
+"hana, sits",0.0,0.0,0.0,6
+c,0.0,0.0,0.0,6
+"microsoft, sdn",0.0,0.0,0.0,6
+abap,0.0,0.0,0.0,6
+"english, microsoft",0.0,0.0,0.0,6
+cgpa,0.0,0.0,0.0,6
+"microsoft, networks",0.0,0.0,0.0,5
+"microsoft, pmp",0.0,0.0,0.0,5
+java,0.0,0.0,0.0,5
+"c, ict",0.0,0.0,0.0,5
+"linux, windows",0.0,0.0,0.0,5
+firewall,0.0,0.0,0.0,5
+"english, spm",0.0,0.0,0.0,4
+"sdn, windows",0.0,0.0,0.0,4
+"microsoft, windows",0.0,0.0,0.0,4
+devops,0.0,0.0,0.0,4
+"css, html, javascript, ui, ux, wireframes",0.0,0.0,0.0,4
+mis,0.0,0.0,0.0,4
+"databases, english",0.0,0.0,0.0,4
+"api, aws, json, laravel, php, vue",0.0,0.0,0.0,4
+spm,0.0,0.0,0.0,4
+"english, ui, ux",0.0,0.0,0.0,4
+"english, uat",0.0,0.0,0.0,4
+"java, python, sql",0.0,0.0,0.0,4

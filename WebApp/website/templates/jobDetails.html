@@ -104,7 +104,7 @@
               </section>
               <hr />
               <section>
-                <a href="#" class="image fit"><img src="images/pic06.jpg" alt="" /></a>
+                <a href="#" class="image fit"><img src="{{ url_for('static', filename='images/pic06.jpg') }}" alt="" /></a>
                 <h3>Location: {{job.states}}</h3>
                 <ul>
                   <li>{{ job.subclass_description}}</li>
@@ -128,7 +128,7 @@
 
             <!-- Content -->
             <section id="content">
-              <a href="#" class="image fit"><img src="images/pic05.jpg" alt="" /></a>
+              <a href="#" class="image fit"><img src="{{ url_for('static', filename='images/pic05.jpg') }}" alt="" /></a>
               {% if job.low_salary %}
               <h3>Salary Range : From RM{{ job.low_salary }} to RM{{ job.high_salary }}</h3>
               {% endif %}

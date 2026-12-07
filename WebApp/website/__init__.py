@@ -71,14 +71,18 @@ def create_app(test_config=None):
     def format_frozenset(value):
     # Safely parse the string representation of the frozenset
       try:
+          text = value.strip()
+          # literal_eval cannot evaluate the frozenset(...) call itself, so unwrap it to a set literal
+          if text.startswith('frozenset(') and text.endswith(')'):
+              text = text[len('frozenset('):-1]
           # Safely evaluate the string representation to a Python object
-          evaluated_value = ast.literal_eval(value)
+          evaluated_value = ast.literal_eval(text)
           # Ensure it's a frozenset or set
           if isinstance(evaluated_value, (frozenset, set)):
               return ', '.join(sorted(evaluated_value))
           else:
               return value  # Return the original value if it's not a frozenset or set
-      except (ValueError, SyntaxError):
+      except (ValueError, SyntaxError, TypeError, AttributeError):
           return value  # Return the original value if there's a parsing error
 
     app.jinja_env.filters['format_frozenset'] = format_frozenset

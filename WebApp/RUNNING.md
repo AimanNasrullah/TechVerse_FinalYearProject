@@ -49,12 +49,23 @@ python main.py
 Run each `populate-*` command once per database; running it twice inserts duplicate rows.
 To start over, delete `WebApp/instance/techverse.db` and repeat the steps.
 
-## Quick self-check
+## Testing
 
-```powershell
-python scripts\smoke_check.py            # uses a throwaway SQLite DB, loads all CSVs, exercises the routes
-python scripts\smoke_check.py --fast     # loads only a sample of the job data
-```
+Install the dev tools once: `pip install -r requirements-dev.txt`.
+
+| Check | Command (from `WebApp/`) | Needs a running server? | What it catches |
+|---|---|---|---|
+| Test suite | `python -m pytest` | no | Regressions in auth, data loading, config, every route, the recommender (~45 s, no network) |
+| Coverage | `python -m pytest --cov=website` | no | Untested code |
+| Smoke check | `python scripts/smoke_check.py --fast` | no | End-to-end run against the real CSVs in a throwaway DB |
+| Live HTTP check | `python scripts/live_check.py --db instance/techverse.db` | yes | Broken links/assets on the running server (crawls every page) |
+| Browser check | `python scripts/browser_check.py --db instance/techverse.db` | yes | JavaScript errors, charts not drawn, broken images (headless Edge/Chrome; saves screenshots) |
+
+The pytest suite uses small sample CSVs in `tests/fixtures/` and never touches `instance/techverse.db`.
+Tests marked `xfail` document known security issues scheduled for Job 2 in `PLAN.md`; they start
+failing loudly ("XPASS") once fixed, so remove the marker then.
+The live and browser checks create a throwaway user and delete it again when `--db` is given.
+Run the browser check after any template, CSS or JavaScript change: the pytest suite only sees HTML text.
 
 ## Configuration
 

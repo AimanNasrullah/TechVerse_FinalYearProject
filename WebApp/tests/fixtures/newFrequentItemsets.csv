@@ -1,0 +1,51 @@
+support,itemsets
+0.207067576,frozenset({'english'})
+0.182682372,frozenset({'sql'})
+0.136391816,frozenset({'microsoft'})
+0.128745609,frozenset({'java'})
+0.124819178,frozenset({'api'})
+0.123372598,frozenset({'javascript'})
+0.106633602,frozenset({'html'})
+0.104980368,frozenset({'python'})
+0.094441,frozenset({'frameworks'})
+0.09299442,frozenset({'css'})
+0.091341186,frozenset({'windows'})
+0.089481298,frozenset({'linux'})
+0.085968175,frozenset({'sdn'})
+0.083901633,"frozenset({'html', 'css'})"
+0.08328167,frozenset({'c#'})
+0.083075015,"frozenset({'javascript', 'html'})"
+0.08183509,frozenset({'databases'})
+0.081628436,frozenset({'engineers'})
+0.078321967,frozenset({'aws'})
+0.074188882,"frozenset({'javascript', 'css'})"
+0.073775573,frozenset({'mysql'})
+0.068609217,"frozenset({'html', 'css', 'javascript'})"
+0.068609217,frozenset({'servers'})
+0.056209961,frozenset({'devops'})
+0.056003306,frozenset({'php'})
+0.054763381,frozenset({'backend'})
+0.054143418,frozenset({'ui'})
+0.05373011,frozenset({'erp'})
+0.053110147,"frozenset({'javascript', 'api'})"
+0.050630296,"frozenset({'sql', 'java'})"
+0.049803678,frozenset({'networks'})
+0.048977061,"frozenset({'microsoft', 'sql'})"
+0.046703864,frozenset({'ci'})
+0.045463939,frozenset({'c'})
+0.04505063,"frozenset({'sql', 'c#'})"
+0.044637322,"frozenset({'html', 'api'})"
+0.044224013,frozenset({'uat'})
+0.041330853,"frozenset({'javascript', 'sql'})"
+0.040504236,"frozenset({'api', 'sql'})"
+0.040504236,frozenset({'ux'})
+0.040297582,"frozenset({'sql', 'english'})"
+0.039884274,"frozenset({'api', 'java'})"
+0.039677619,"frozenset({'api', 'css'})"
+0.039264311,"frozenset({'sql', 'python'})"
+0.038644348,"frozenset({'sql', 'databases'})"
+0.038644348,"frozenset({'linux', 'windows'})"
+0.038644348,"frozenset({'javascript', 'java'})"
+0.037611077,frozenset({'jira'})
+0.03678446,frozenset({'sdlc'})
+0.03678446,frozenset({'bi'})

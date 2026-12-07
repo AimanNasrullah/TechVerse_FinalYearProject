@@ -593,7 +593,8 @@ def Cmaps():
     m = folium.Map(location=[4.2105, 101.9758], zoom_start=6, tiles=None)  # No base tiles
 
     # Define custom threshold scale
-    threshold_scale = [1, 100, 500, 1500, states_count_df['count'].max()]
+    # bins must increase monotonically, so the max is merged in rather than always appended last
+    threshold_scale = sorted({1, 100, 500, 1500, int(states_count_df['count'].max())})
 
     # Add the GeoDataFrame to the map using a choropleth layer
     folium.Choropleth(
@@ -926,7 +927,7 @@ def recommendation_page():
         'country_code', 'date', 'time', 'keyword', 'similarity_score', 'match_score']].to_dict(orient='records')
     
     user_details = userDetails.query.filter_by(user_id=current_user.id).first()
-    skill = user_details.skills.lower()
+    skill = (user_details.skills or '').lower()
     print(f'This is user skill: {skill}')
     skillRecommendations = get_skill_recommendation(skill)
 
@@ -996,8 +997,8 @@ def jobDetails(id):
     }
 
     user_details = userDetails.query.filter_by(user_id=current_user.id).first()
-    skill = user_details.skills.lower()
-    skillRecommendations = get_skill_recommendation(skill)
+    skill = (user_details.skills or '').lower() if user_details else ''
+    skillRecommendations = get_skill_recommendation(skill) if skill else []
     
     # Render the template and pass the job details
     return render_template('jobDetails.html', user=current_user, job=job_details, skillRecommendations=skillRecommendations)
@@ -1500,7 +1501,7 @@ def update_profile():
 @views.route('/update_social_links', methods=['POST'])
 def update_social_links():
     user_id = current_user.id  
-    user = User.query.get(user_id)
+    user = db.session.get(User, user_id)
     user.github = request.form.get('github')
     user.x = request.form.get('x')
     user.instagram = request.form.get('instagram')

@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+# only for scripts/browser_check.py
+websocket-client==1.9.2

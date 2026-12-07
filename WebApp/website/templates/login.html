@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechVerse</title>
+    <link rel="icon" href="data:,">
     <style>
       body {
           display: flex;
@@ -102,6 +103,11 @@
   <body>
     <div class="card">
       <h4 class="title">Log In</h4>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <p style="color: {% if category == 'error' %}#ff8a8a{% else %}#9be7a0{% endif %}; font-size: .9em;">{{ message }}</p>
+        {% endfor %}
+      {% endwith %}
       <form method="POST">
         <div class="field">
           <svg class="input-icon" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
