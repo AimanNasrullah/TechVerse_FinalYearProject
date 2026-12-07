@@ -1,0 +1,101 @@
+{# Shared look for the standalone auth pages (login, forgot/verify/reset password). #}
+<link rel="icon" href="data:,">
+<style>
+      body {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          margin: 0;
+          background-image: url('../static/images/bg.jpg'); 
+          background-size: cover;
+          background-position: center;
+      }
+
+      .card {
+          width: 300px; /* Increased width */
+          padding: 2rem; /* Increased padding */
+          text-align: center;
+          background: #2a2b38;
+          border-radius: 8px;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      /*Inputs*/
+      .field {
+          margin-top: 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: .5em;
+          background-color: #1f2029;
+          border-radius: 4px;
+          padding: .8em 1em;
+      }
+
+      .input-icon {
+          height: 1.5em; /* Increased icon size */
+          width: 1.5em; /* Increased icon size */
+          fill: #ffeba7;
+      }
+
+      .input-field {
+          background: none;
+          border: none;
+          outline: none;
+          width: 100%;
+          color: #d3d3d3;
+          font-size: 1em; /* Increased font size */
+      }
+
+      /*Text*/
+      .title {
+          margin-bottom: 1.5rem;
+          font-size: 2em; /* Increased font size */
+          font-weight: 500;
+          color: #f5f5f5;
+      }
+
+      /*Buttons*/
+      .btn {
+          margin: 1rem;
+          border: none;
+          border-radius: 4px;
+          font-weight: bold;
+          font-size: 1em; /* Increased font size */
+          text-transform: uppercase;
+          padding: 0.8em 1.5em; /* Increased padding */
+          background-color: #ffeba7;
+          color: #5e6681;
+          box-shadow: 0 8px 24px 0 rgb(255 235 167 / 20%);
+          transition: all .3s ease-in-out;
+      }
+
+      .btn-link {
+          color: #f5f5f5;
+          display: block;
+          font-size: .75em;
+          transition: color .3s ease-out;
+      }
+
+      /*Hover & focus*/
+      .field input:focus::placeholder {
+          opacity: 0;
+          transition: opacity .3s;
+      }
+
+      .btn:hover {
+          background-color: #5e6681;
+          color: #ffeba7;
+          box-shadow: 0 8px 24px 0 rgb(16 39 112 / 20%);
+      }
+
+      .btn-link:hover {
+          color: #ffeba7;
+      }
+  
+      .flash { font-size: .9em; margin: .25rem 0; }
+      .flash.error { color: #ff8a8a; }
+      .flash.success { color: #9be7a0; }
+      .hint { color: #d3d3d3; font-size: .8em; margin-top: .5rem; }
+  </style>

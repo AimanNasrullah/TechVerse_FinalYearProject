@@ -19,6 +19,10 @@ class User(db.Model, UserMixin):
     facebook = db.Column(db.String(300), nullable=True)
     linkedin = db.Column(db.String(300), nullable=True)
     image_path = db.Column(db.String(300), nullable=True)
+    # password reset: only a hash of the emailed code is stored; expiry is naive UTC
+    reset_code_hash = db.Column(db.String(300), nullable=True)
+    reset_code_expires = db.Column(db.DateTime, nullable=True)
+    reset_attempts = db.Column(db.Integer, default=0, nullable=True)
     details = db.relationship('userDetails') # foreign key to associate userDetails with user 
 
 
@@ -102,7 +106,6 @@ class JobDetail(db.Model):
     job_details = db.Column(db.Text)
     registration_no = db.Column(db.Text)
     advertisers_description = db.Column(db.Text)
-    formatted_date = db.Column(db.DateTime)
     country_code = db.Column(db.String(255))
     date = db.Column(db.Date)
     time = db.Column(db.Time)

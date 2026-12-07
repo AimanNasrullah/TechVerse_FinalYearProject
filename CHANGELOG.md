@@ -1,0 +1,44 @@
+# Changelog
+
+## 1.0.0 (2026-12-07)
+
+First release of the revived 2024 final-year project.
+
+### Runs again
+- One-command install from a pinned `requirements.txt` (the original was empty); tested on Python 3.14.
+- Configuration from environment variables / `.env` instead of hardcoded secrets and absolute Windows paths.
+- SQLite by default; one clean baseline Alembic migration (the old migrations could not build a database).
+- Data pages explain how to load the data instead of crashing on an empty database.
+
+### Security
+- Password reset rebuilt: 6-digit codes from `secrets`, stored hashed, 15-minute expiry, 5-attempt limit,
+  one-time use; the new password can only be set after verifying the code in the same session (previously
+  anyone could reset any account's password).
+- CSRF protection on every form and on the sign-up and chat requests.
+- Login required on profile, social-link and profile-picture updates and on every data page.
+- Login and forgot-password no longer reveal which emails have accounts.
+- Uploads: file-type check on sign-up, random file names, 2 MB limit.
+- Email settings from `MAIL_*` variables; no hardcoded sender address; mail actually authenticates.
+- Chat history is per user (was shared by all users); chat messages are rendered as text (XSS fix);
+  the chat widget is hidden when no LLM is configured.
+- No more passwords in server logs or the browser console; password hash no longer passed to templates.
+
+### Fixes
+- Charts not drawn (Chart.js ES-module build), JavaScript errors on every page, broken images and dead links.
+- Crashes: job details and recommendations without saved preferences, duplicate-email sign-up, state map
+  scale, missing password field on login, password-reset pages, empty recommendation results.
+- Saving preferences twice created duplicate rows; blank "years of experience" stored invalid data;
+  profile edits accepted empty names and invalid emails.
+- Dashboard map now works on a fresh checkout; maps are built in memory instead of written to `static/`.
+- Dashboard search for skills like `c#` (URL encoding); readable "no matching jobs" message.
+
+### Performance
+- Dashboard: ~0.5 s and ~90 KB per load (was ~4.8 s and ~4.8 MB): the word cloud is generated once and
+  cached, and Plotly.js is loaded once from the CDN instead of being inlined in every response.
+
+### Removed
+- Scratch pages `/try`, `/tryForm`, `/mencuba`, `/element`, `/leftSidebar`, unused templates, dead code,
+  unused imports and the unused `seaborn` and `mlxtend` dependencies.
+
+### Testing
+- 522 pytest tests (99% coverage), plus smoke, live-HTTP and headless-browser check scripts.

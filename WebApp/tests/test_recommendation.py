@@ -173,7 +173,7 @@ def test_recommendation_page_no_matching_jobs_renders_message(controlled_app):
     resp = client.get("/recommendation_page")
     body = resp.get_data(as_text=True)
     assert resp.status_code == 200
-    assert "No jobs found after handling data types." in body
+    assert "No jobs match your preferences yet. Try a different location, role or employment type." in body
     assert "card-title" not in body
 
 

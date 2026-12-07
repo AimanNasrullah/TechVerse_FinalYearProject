@@ -22,7 +22,9 @@ if str(WEBAPP_DIR) not in sys.path:
 
 # Keep the real environment out of the tests. website.config calls load_dotenv(WebApp/.env) at import time,
 # which would re-inject a developer's settings/API keys after the scrub, so it is disabled for that import.
-SCRUBBED_ENV_VARS = ("DATABASE_URL", "GEMINI_API_KEY", "ANTHROPIC_API_KEY", "SECRET_KEY", "DATA_DIR", "GEOJSON_PATH")
+MAIL_ENV_VARS = ("MAIL_SERVER", "MAIL_PORT", "MAIL_USE_TLS", "MAIL_USERNAME", "MAIL_PASSWORD", "MAIL_SENDER")
+SCRUBBED_ENV_VARS = ("DATABASE_URL", "GEMINI_API_KEY", "ANTHROPIC_API_KEY", "SECRET_KEY", "DATA_DIR", "GEOJSON_PATH",
+                     "MAX_CONTENT_LENGTH") + MAIL_ENV_VARS
 for var in SCRUBBED_ENV_VARS:
     os.environ.pop(var, None)
 
@@ -54,6 +56,8 @@ def _make_app(db_file, static_dir, extra=None):
         "SECRET_KEY": "test-secret-key",
         "SQLALCHEMY_DATABASE_URI": f"sqlite:///{Path(db_file).as_posix()}",
         "GEOJSON_PATH": str(Path(static_dir) / "does-not-exist.geojson"),
+        # CSRF is exercised end to end in tests/test_csrf.py; elsewhere it would only add token plumbing.
+        "WTF_CSRF_ENABLED": False,
     }
     config.update(extra or {})
     app = create_app(test_config=config)
@@ -96,12 +100,13 @@ def template_dbs(tmp_path_factory):
 
 @pytest.fixture(autouse=True)
 def _isolate(monkeypatch, tmp_path):
-    """Per-test safety net: no LLM key, no NLTK download, uploads go to a temp dir."""
+    """Per-test safety net: no LLM key, no mail credentials, no NLTK download, uploads go to a temp dir."""
     from website import views, auth
 
-    for var in ("GEMINI_API_KEY", "ANTHROPIC_API_KEY"):
+    for var in ("GEMINI_API_KEY", "ANTHROPIC_API_KEY") + MAIL_ENV_VARS:
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setattr(views, "_chat_model", None)
+    monkeypatch.setattr(views, "_chat_histories", {}, raising=False)
     monkeypatch.setattr(views, "_stopwords_cache", {"the", "and", "a", "to", "of", "in", "for", "with"})
     monkeypatch.setattr(auth.auth, "root_path", str(tmp_path / "upload_root"))
 

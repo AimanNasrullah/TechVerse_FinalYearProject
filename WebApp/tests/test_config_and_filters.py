@@ -10,7 +10,7 @@ import dotenv
 import pytest
 
 import website
-from conftest import WEBAPP_DIR
+from conftest import MAIL_ENV_VARS, WEBAPP_DIR, login
 from website import config, views
 
 # --------------------------------------------------------------------------- config
@@ -20,12 +20,69 @@ def test_get_config_defaults(monkeypatch):
     monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.delenv("SECRET_KEY", raising=False)
 
+    for var in MAIL_ENV_VARS + ("MAX_CONTENT_LENGTH",):
+        monkeypatch.delenv(var, raising=False)
+
     cfg = config.get_config()
 
-    assert set(cfg) == {"SECRET_KEY", "SQLALCHEMY_DATABASE_URI", "DATA_DIR", "GEOJSON_PATH"}
+    assert set(cfg) == {"SECRET_KEY", "SQLALCHEMY_DATABASE_URI", "DATA_DIR", "GEOJSON_PATH", "MAX_CONTENT_LENGTH",
+                        *MAIL_ENV_VARS}
     assert cfg["SQLALCHEMY_DATABASE_URI"] == "sqlite:///techverse.db"
     assert cfg["DATA_DIR"] == str(config.DATA_DIR)
     assert cfg["GEOJSON_PATH"] == str(config.GEOJSON_PATH)
+    assert cfg["MAX_CONTENT_LENGTH"] == 2 * 1024 * 1024
+    assert cfg["MAIL_PORT"] == 587
+    assert cfg["MAIL_USE_TLS"] is True
+    for key in ("MAIL_SERVER", "MAIL_USERNAME", "MAIL_PASSWORD", "MAIL_SENDER"):
+        assert cfg[key] is None, key
+
+
+def test_get_config_mail_and_upload_env_overrides(monkeypatch):
+    monkeypatch.setenv("MAIL_SERVER", "smtp.example.com")
+    monkeypatch.setenv("MAIL_PORT", "2525")
+    monkeypatch.setenv("MAIL_USE_TLS", "false")
+    monkeypatch.setenv("MAIL_USERNAME", "mailer@example.com")
+    monkeypatch.setenv("MAIL_PASSWORD", "not-a-real-password")
+    monkeypatch.setenv("MAIL_SENDER", "noreply@example.com")
+    monkeypatch.setenv("MAX_CONTENT_LENGTH", "1024")
+
+    cfg = config.get_config()
+
+    assert cfg["MAIL_SERVER"] == "smtp.example.com"
+    assert cfg["MAIL_PORT"] == 2525
+    assert cfg["MAIL_USE_TLS"] is False
+    assert cfg["MAIL_USERNAME"] == "mailer@example.com"
+    assert cfg["MAIL_PASSWORD"] == "not-a-real-password"
+    assert cfg["MAIL_SENDER"] == "noreply@example.com"
+    assert cfg["MAX_CONTENT_LENGTH"] == 1024
+
+
+@pytest.mark.parametrize("value, expected", [
+    ("1", True), ("true", True), ("Yes", True), ("on", True), ("0", False), ("false", False), ("no", False),
+    ("", True),  # empty means unset -> default
+])
+def test_get_config_mail_use_tls_parsing(monkeypatch, value, expected):
+    monkeypatch.setenv("MAIL_USE_TLS", value)
+    assert config.get_config()["MAIL_USE_TLS"] is expected
+
+
+def test_get_config_empty_mail_values_are_none_and_sender_defaults_to_username(monkeypatch):
+    for var in MAIL_ENV_VARS:
+        monkeypatch.setenv(var, "")
+    monkeypatch.setenv("MAX_CONTENT_LENGTH", "")
+
+    cfg = config.get_config()
+    for key in ("MAIL_SERVER", "MAIL_USERNAME", "MAIL_PASSWORD", "MAIL_SENDER"):
+        assert cfg[key] is None, key
+    assert cfg["MAIL_PORT"] == 587
+    assert cfg["MAX_CONTENT_LENGTH"] == 2 * 1024 * 1024
+
+    monkeypatch.setenv("MAIL_USERNAME", "mailer@example.com")
+    assert config.get_config()["MAIL_SENDER"] == "mailer@example.com"
+
+
+def test_app_has_upload_limit(app):
+    assert app.config["MAX_CONTENT_LENGTH"] == 2 * 1024 * 1024
 
 
 def test_get_config_generates_random_secret_key_when_unset(monkeypatch):
@@ -323,38 +380,49 @@ def test_get_chat_model_builds_and_caches_model(monkeypatch, fake_genai):
 
 # --------------------------------------------------------------------------- /chat endpoint
 
-def test_chat_returns_503_without_key(client):
+def test_chat_requires_login(client):
     resp = client.post("/chat", json={"message": "What is SQL?"})
+    assert resp.status_code == 302
+    assert resp.headers["Location"].startswith("/login")
+
+
+def test_chat_returns_503_without_key(auth_client):
+    resp = auth_client.post("/chat", json={"message": "What is SQL?"})
     assert resp.status_code == 503
     assert "not configured" in resp.get_json()["error"]
 
 
 @pytest.mark.parametrize("kwargs", [
     {"json": {"message": ""}},
+    {"json": {"message": "   "}},
+    {"json": {"message": 42}},
     {"json": {}},
     {"data": "not json", "content_type": "text/plain"},
-], ids=["empty-message", "no-message", "not-json"])
-def test_chat_returns_400_without_message(client, kwargs):
-    resp = client.post("/chat", **kwargs)
+], ids=["empty-message", "whitespace-message", "non-string-message", "no-message", "not-json"])
+def test_chat_returns_400_without_message(auth_client, kwargs):
+    resp = auth_client.post("/chat", **kwargs)
     assert resp.status_code == 400
     assert resp.get_json() == {"error": "No message provided"}
 
 
-def test_chat_returns_model_reply_and_records_history(client, monkeypatch, fake_genai):
+def test_chat_returns_model_reply_and_records_history(auth_client, user_id, monkeypatch, fake_genai):
     monkeypatch.setenv("GEMINI_API_KEY", "fake-key")
-    monkeypatch.setattr(views, "history", [])
+    monkeypatch.setattr(views, "_chat_histories", {})
 
-    resp = client.post("/chat", json={"message": "What is SQL?"})
+    resp = auth_client.post("/chat", json={"message": "What is SQL?"})
 
     assert resp.status_code == 200
     assert resp.get_json() == {"response": "echo: What is SQL?"}
-    assert views.history == [
+    assert views._chat_histories[user_id] == [
         {"role": "user", "parts": ["What is SQL?"]},
         {"role": "model", "parts": ["echo: What is SQL?"]},
     ]
 
 
-def test_chat_get_not_allowed(client):
+@pytest.mark.parametrize("logged_in", [False, True], ids=["anonymous", "logged-in"])
+def test_chat_get_not_allowed(client, user_id, logged_in):
+    if logged_in:
+        login(client)
     assert client.get("/chat").status_code == 405
 
 

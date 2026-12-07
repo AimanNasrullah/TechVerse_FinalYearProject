@@ -1,4 +1,4 @@
-﻿"""End-to-end smoke check for the Flask app, using the test client and a throwaway SQLite DB.
+"""End-to-end smoke check for the Flask app, using the test client and a throwaway SQLite DB.
 
 Usage (from WebApp/):
     python scripts/smoke_check.py [--skip-populate] [--fast]
@@ -111,7 +111,7 @@ def main():
     def _create():
         nonlocal app
         from website import create_app
-        app = create_app(test_config={"TESTING": True})
+        app = create_app(test_config={"TESTING": True, "WTF_CSRF_ENABLED": False})
         return f"db={os.environ['DATABASE_URL']}"
 
     if app is None:
@@ -261,7 +261,7 @@ def phase2(app, client):
     http("/recommendation_page (no details -> redirect)", "GET", "/recommendation_page", expect=[302])
     http("/updateDetails (no details -> redirect)", "GET", "/updateDetails", expect=[302])
     http("/preferences (no details -> redirect)", "GET", "/preferences", expect=[302])
-    http("/details (save details)", "POST", "/details", expect=[200], data=details_form)
+    http("/details (save details -> redirect)", "POST", "/details", expect=[302], data=details_form)
 
     @check("userDetails row saved by POST /details", required=True)
     def _saved():
@@ -275,16 +275,16 @@ def phase2(app, client):
     http("/profile", "GET", "/profile", expect=[200])
     http("/updateDetails", "GET", "/updateDetails", expect=[200])
     updated = dict(details_form, skills=["python", "sql", "java"], yearsOfExp="5")
-    http("/updateDetails", "POST", "/updateDetails", expect=[200], data=updated)
+    http("/updateDetails", "POST", "/updateDetails", expect=[302], data=updated)
     nomatch = dict(details_form, location="nowhere-land")
-    http("/updateDetails (no-match location)", "POST", "/updateDetails", expect=[200], data=nomatch)
+    http("/updateDetails (no-match location)", "POST", "/updateDetails", expect=[302], data=nomatch)
     http("/recommendation_page (no matching jobs)", "GET", "/recommendation_page", expect=[200])
     noskills = dict(details_form, skills=[""], dataRole=[""], dataSubclass=[""], location="", employmentType="")
-    http("/updateDetails (empty preferences)", "POST", "/updateDetails", expect=[200], data=noskills)
+    http("/updateDetails (empty preferences)", "POST", "/updateDetails", expect=[302], data=noskills)
     http("/recommendation_page (empty preferences)", "GET", "/recommendation_page", expect=[200])
     http("/jobDetails/<id> (empty preferences)", "GET", f"/jobDetails/{job_ids[0]}", expect=[200])
     http("/profile (empty preferences)", "GET", "/profile", expect=[200])
-    http("/updateDetails", "POST", "/updateDetails", expect=[200], data=details_form)
+    http("/updateDetails", "POST", "/updateDetails", expect=[302], data=details_form)
     http("/update_profile", "POST", "/update_profile", expect=[302], data={
         "firstName": "Smoke", "lastName": "Tester", "email": TEST_EMAIL,
         "phoneNum": "0123456789", "address": "2 Test Street"})
@@ -301,7 +301,6 @@ def phase2(app, client):
         http(f"/jobDetails/{jid}", "GET", f"/jobDetails/{jid}", expect=[200])
     http("/jobDetails/<missing id>", "GET", "/jobDetails/99999999", expect=[404])
 
-    http("/tryForm", "POST", "/tryForm", expect=[200], data={"dataSubclass": subclasses})
     print()
 
 

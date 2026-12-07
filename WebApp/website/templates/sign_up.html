@@ -347,6 +347,7 @@
                     <a href="/login" class="btn-link">Back to login</a>
                     <h2>SIGN-UP FORM</h2>
                     <form id="form-front" onsubmit="return validateFrontForm()">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <div class="form-group">
                             <input class="form-control" type="text" id="email" name="email" placeholder=" " required>
                             <label for="email">Email Address</label>
@@ -454,11 +455,6 @@
                     const formData = new FormData();
                     new FormData(formFront).forEach((value, key) => formData.append(key, value));
                     new FormData(formBack).forEach((value, key) => formData.append(key, value));
-
-                    // Log the FormData to ensure it's correct
-                    for (let [key, value] of formData.entries()) {
-                        console.log(key, value);
-                    }
 
                     // Send the data using fetch or XMLHttpRequest
                     fetch('/sign-up', {

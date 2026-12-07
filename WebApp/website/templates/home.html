@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}HOME{% endblock %}
 {% block content %}
-<script src="https://cdn.plot.ly/plotly-1.58.5.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
 <style>
     body {
         font-family: 'Poppins', sans-serif;
@@ -372,12 +372,16 @@
         <div class="card">
             <div class="card-header">State Counts Visualization</div>
             <div class="card-body" style="height: 400px;">
+                {% if maps_available %}
                 <div style="margin: 20px auto; display: flex; justify-content: center;">
                     <button id="toggleMapView" class="btn btn-primary">Geographical Map</button>
                 </div>
                 <div class="map-container">
-                    <iframe id="mapFrame" src="{{ url_for('static', filename=map1) }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
+                    <iframe id="mapFrame" src="{{ map1_url }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
                 </div>
+                {% else %}
+                <p id="map-missing">Map data missing: add <code>malaysia-with-regions_.geojson</code> to the <code>DATA</code> folder (or set <code>GEOJSON_PATH</code>) to show the state maps.</p>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -603,11 +607,12 @@
       });
 
       // map
-    var map1URL = "{{ url_for('static', filename=map1) }}";
-    var map2URL = "{{ url_for('static', filename=map2) }}";
+    var map1URL = {{ map1_url|tojson }};
+    var map2URL = {{ map2_url|tojson }};
     var currentMap = 'map1'; // Track the current map
 
-    document.getElementById('toggleMapView').addEventListener('click', function () {
+    var toggleMapView = document.getElementById('toggleMapView');
+    if (toggleMapView) toggleMapView.addEventListener('click', function () {
         var iframe = document.getElementById('mapFrame');
         var button = document.getElementById('toggleMapView');
 
@@ -629,7 +634,7 @@
         // Clear previous results
         dropdown.innerHTML = '';
     
-        fetch(`/dropdown?query=${query}`)
+        fetch(`/dropdown?query=${encodeURIComponent(query)}`)
             .then(response => response.json())
             .then(filteredKeywords => {
                 if (query && filteredKeywords.length > 0) {
@@ -675,30 +680,27 @@
     });
     
     function fetchAndDisplayTableData(query) {
-        fetch(`/search?query=${query}`)
+        fetch(`/search?query=${encodeURIComponent(query)}`)
             .then(response => response.json())
             .then(filteredKeywords => {
                 const tbody = document.querySelector('.table tbody');
                 tbody.innerHTML = '';  // Clear current table content
                 filteredKeywords.forEach((item, index) => {
                     const row = document.createElement('tr');
-                    row.innerHTML = `<td>${index + 1}</td><td>${item[0]}</td><td>${item[1]}</td>`;
+                    [index + 1, item[0], item[1]].forEach(value => {
+                        const cell = document.createElement('td');
+                        cell.textContent = value;
+                        row.appendChild(cell);
+                    });
                     tbody.appendChild(row);
                 });
             });
     }
     
+    // Rows rendered by the server on page load; "Reset" restores them without reloading the whole dashboard.
+    const initialTopTrendingRows = document.querySelector('.table tbody').innerHTML;
     function fetchTopTrendingSkills() {
-        fetch('/')
-            .then(response => response.text())
-            .then(html => {
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, 'text/html');
-                const topTrendingRows = doc.querySelectorAll('.table tbody tr');
-                const tbody = document.querySelector('.table tbody');
-                tbody.innerHTML = '';
-                topTrendingRows.forEach(row => tbody.appendChild(row.cloneNode(true)));
-            });
+        document.querySelector('.table tbody').innerHTML = initialTopTrendingRows;
     }
 
 

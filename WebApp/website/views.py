@@ -1,24 +1,17 @@
-import base64
 from collections import Counter, defaultdict
-from io import BytesIO
-from itertools import islice
 import os
 import re
-from flask import Blueprint, jsonify, render_template, request, flash, redirect,url_for, session,  current_app, abort
+from flask import Blueprint, jsonify, render_template, request, flash, redirect,url_for, current_app, abort
 from flask_login import login_required, current_user # current user function is if the user is logged in, it will give all the info about the user(name,notes,email etc)
-from matplotlib import pyplot as plt
-import numpy as np
 import pandas as pd
 import plotly
 from sqlalchemy import and_,or_
-from .models import FrequenItemsets, User, userDetails,JobDetail,AssociationRulesProgLang,AssociationRules
+from sqlalchemy.exc import SQLAlchemyError
+from .models import FrequenItemsets, User, userDetails,JobDetail,AssociationRules
 from . import db
 import json
 from sqlalchemy.sql import func
-from mlxtend.preprocessing import TransactionEncoder
-from mlxtend.frequent_patterns import fpgrowth, association_rules
 import folium
-from folium.features import GeoJsonTooltip
 from wordcloud import WordCloud
 from nltk.corpus import stopwords
 import nltk
@@ -26,10 +19,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import plotly.express as px
 import plotly.io as pio
-import seaborn as sns
 import plotly.graph_objs as go
 import networkx as nx
-import plotly
 
 # define blueprint of the application
 views = Blueprint('views', __name__)
@@ -70,7 +61,29 @@ def get_chat_model():
     )
     return _chat_model
 
-history = []
+# Per-user chat history, kept in server memory (not the session cookie, which would overflow on long replies).
+CHAT_HISTORY_LIMIT = 20  # messages kept per user (10 exchanges)
+CHAT_MAX_MESSAGE_LENGTH = 2000
+_chat_histories = {}
+
+def is_chat_enabled():
+    return get_chat_model() is not None
+
+@views.app_context_processor
+def inject_chat_enabled():
+    return {'chat_enabled': current_user.is_authenticated and is_chat_enabled()}
+
+# Pages that work without the job data; every other page needs `flask populate-*` to have been run.
+NO_DATA_NEEDED = {'views.profile', 'views.update_profile', 'views.update_social_links', 'views.chat',
+                  'views.show_details'}
+
+@views.before_request
+def require_job_data():
+    if not current_user.is_authenticated or request.endpoint in NO_DATA_NEEDED:
+        return None  # anonymous users are sent to /login by @login_required
+    if db.session.query(JobDetail.id).first() is None:
+        return render_template('no_data.html', user=current_user), 503
+    return None
 
 _stopwords_cache = None
 
@@ -86,36 +99,33 @@ def get_english_stopwords():
     return _stopwords_cache
 
 @views.route('/chat', methods=['POST'])
+@login_required
 def chat():
     user_input = (request.get_json(silent=True) or {}).get('message')
-    if not user_input:
+    if not user_input or not isinstance(user_input, str) or not user_input.strip():
         return jsonify({'error': 'No message provided'}), 400
+    if len(user_input) > CHAT_MAX_MESSAGE_LENGTH:
+        return jsonify({'error': f'Message too long (max {CHAT_MAX_MESSAGE_LENGTH} characters)'}), 400
 
     model = get_chat_model()
     if model is None:
         return jsonify({'error': 'chat disabled: Gemini is not configured'}), 503
 
-    chat_session = model.start_chat(history=history)
-    response = chat_session.send_message(user_input)
-    model_response = response.text
+    history = _chat_histories.get(current_user.id, [])
+    try:
+        chat_session = model.start_chat(history=list(history))
+        model_response = chat_session.send_message(user_input).text
+    except Exception:
+        current_app.logger.exception('Chat request failed')
+        return jsonify({'error': 'The chat service is unavailable right now. Please try again later.'}), 502
 
-    history.append({"role": "user", "parts": [user_input]})
-    history.append({"role": "model", "parts": [model_response]})
+    history = history + [
+        {"role": "user", "parts": [user_input]},
+        {"role": "model", "parts": [model_response]},
+    ]
+    _chat_histories[current_user.id] = history[-CHAT_HISTORY_LIMIT:]
 
     return jsonify({'response': model_response})
-
-@views.route('/try')
-def try_page():
-    return render_template('try.html', user=current_user)
-
-@views.route('/leftSidebar')
-@login_required
-def leftSidebar():
-    return render_template('left-sidebar.html', user=current_user)
-
-@views.route('/element')
-def element():
-  return render_template('element.html', user=current_user)
 
 # def jobsFunc(jobs, total_cnt):
 #      # Initialize the dictionary to store the frequency of each keyword
@@ -226,41 +236,7 @@ def home():
 
     sorted_main_categories = sorted(main_category_freq.items(), key=lambda x: x[1], reverse=True)
 
-    map1 = 'map.html'
-    map2 = 'Cmap.html'
-
-    ### WORDCLOUD 
-    data = JobDetail.query.all()
-
-    # Concatenate all entries in the Job_Details column into a single string
-    comments = " ".join([d.job_details for d in data if d.job_details])
-
-    # Converting the whole text to lowercase
-    comments_cleaned = comments.lower()
-
-    # Deleting everything which is not characters and numbers
-    comments_cleaned = re.sub(r'[^a-zA-Z0-9 ]', ' ', comments_cleaned)
-
-    # Stripping extra spaces in the text
-    comments_cleaned = re.sub(r' +', ' ', comments_cleaned)
-
-    nltk_stopwords = get_english_stopwords()
-
-    # Create a word cloud instance with the specified parameters
-    wordcloud = WordCloud(
-        max_words=100,
-        max_font_size=500,
-        font_step=2,
-        stopwords=nltk_stopwords,
-        background_color='white',
-        width=1000,
-        height=720
-    ).generate(comments_cleaned)
-
-    # Save the word cloud image
-    wc_filename = 'wordcloud.png'
-    wc_path = os.path.join(current_app.static_folder, wc_filename)
-    wordcloud.to_file(wc_path)
+    wc_filename = ensure_wordcloud()
 
     # Average low and high salary
     # Define the filtering conditions
@@ -348,7 +324,8 @@ def home():
     )
 
     # Convert the plotly figure to HTML
-    fig_html = pio.to_html(fig, full_html=False)
+    # plotly.js itself is loaded once from the CDN in home.html (same version plotly.py targets)
+    fig_html = pio.to_html(fig, full_html=False, include_plotlyjs=False)
 
     graph_data = create_network_graph()
 
@@ -364,11 +341,46 @@ def home():
                            lowSalary=formatted_average_low_salary, 
                            highSalary=formatted_average_high_salary, 
                            medianSalary=formattedMedianSalary, 
-                           map1=map1, 
-                           map2=map2, 
+                           maps_available=maps_available(),
+                           map1_url=url_for('views.map_frame', kind='states'),
+                           map2_url=url_for('views.map_frame', kind='choropleth'),
                            plot=fig_html, 
                            graph_data=graph_data, 
                            wordcloud_path=wc_filename) 
+
+WORDCLOUD_FILENAME = 'wordcloud.png'
+_wordcloud_signature = None
+
+def ensure_wordcloud():
+    """Create static/wordcloud.png from all job descriptions. It is regenerated only when the job data
+    changes (or the file is missing), not on every dashboard request: generation takes several seconds."""
+    global _wordcloud_signature
+    wc_path = os.path.join(current_app.static_folder, WORDCLOUD_FILENAME)
+    signature = (wc_path,
+                 db.session.query(func.count(JobDetail.id)).scalar(),
+                 db.session.query(func.max(JobDetail.id)).scalar())
+    if _wordcloud_signature == signature and os.path.isfile(wc_path):
+        return WORDCLOUD_FILENAME
+
+    comments = " ".join(text for (text,) in db.session.query(JobDetail.job_details) if text)
+    comments_cleaned = re.sub(r' +', ' ', re.sub(r'[^a-zA-Z0-9 ]', ' ', comments.lower())).strip()
+
+    wordcloud = WordCloud(
+        max_words=100,
+        max_font_size=500,
+        font_step=2,
+        stopwords=get_english_stopwords(),
+        background_color='white',
+        width=1000,
+        height=720
+    ).generate(comments_cleaned or 'no data')
+
+    # Write to a temporary file and swap it in, so concurrent requests never serve a half-written image
+    tmp_path = os.path.join(current_app.static_folder, f'.wordcloud-{os.getpid()}.png')
+    wordcloud.to_file(tmp_path)
+    os.replace(tmp_path, wc_path)
+    _wordcloud_signature = signature
+    return WORDCLOUD_FILENAME
 
 def dashAssociationRules():
     dataAR = AssociationRules.query.all()
@@ -409,6 +421,10 @@ def setSkills():
 @views.route('/details', methods=['GET','POST'])
 @login_required
 def details():
+  # Each user has a single preferences row; once it exists, editing happens on /updateDetails.
+  if userDetails.query.filter_by(user_id=current_user.id).first():
+    return redirect(url_for('views.update_details'))
+
   datadf = jobDetailsQueryToDF()
   dataSubclass = datadf.groupby('subclass_description').size().reset_index()['subclass_description'].tolist()
   dataRole = datadf.groupby('role').size().reset_index()['role'].tolist()
@@ -422,7 +438,7 @@ def details():
     if not qualification or qualification.lower() == 'null':
       qualification = request.form.get('other-quali')
     location = request.form.get('location')
-    yearsOfExp = request.form.get('yearsOfExp')
+    yearsOfExp = request.form.get('yearsOfExp', type=int)  # None when blank or not a number
     employmentType = request.form.get('employmentType')
     skills = request.form.getlist('skills')  # Retrieve list of selected skills (ni multiple option)
     subclass_desc = request.form.getlist('dataSubclass')
@@ -452,6 +468,7 @@ def details():
     db.session.add(new_details)
     db.session.commit()
     flash('Details Added!', category='success')
+    return redirect(url_for('views.update_details'))  # Post/Redirect/Get: a refresh must not add a second row
   return render_template('details.html', user=current_user, dataSubclass=dataSubclass, dataRole=dataRole, keywords=keywords) 
 
 @views.route('/show_details', methods=['GET','POST'])
@@ -471,6 +488,7 @@ def show_details():
     return(jsonify(user_preferences))
 
 @views.route('/chart')
+@login_required
 def chart():
     total_cnt, sorted_keyword_counts=keyword_counts()
 
@@ -483,6 +501,7 @@ def chart():
                            percentageData=percentageData,total_cnt=total_cnt) 
 
 @views.route('/keywordVisualize')
+@login_required
 def kVisualize():
     all_keyword = dropdownAllKeyword()
     _ , keyword_counts_all_df = keyword_counts_all()
@@ -549,54 +568,43 @@ def load_geojson():
     import geopandas as gpd
     return gpd.read_file(path)
 
-@views.route('/Cmaps')
-@login_required
-def Cmaps():
-    gdf = load_geojson()
-    if gdf is None:
-        return render_template('map_missing.html', user=current_user)
+STATE_NAME_MAPPING = {
+    'kuala lumpur': 'Federal Territory of Kuala Lumpur',
+    'putrajaya': 'Federal Territory of Putrajaya',
+    'penang': 'Penang',
+    'johor': 'Johor',
+    'kedah': 'Kedah',
+    'kelantan': 'Kelantan',
+    'melaka': 'Melaka',
+    'negeri sembilan': 'Negeri Sembilan',
+    'pahang': 'Pahang',
+    'perak': 'Perak',
+    'perlis': 'Perlis',
+    'sabah': 'Sabah',
+    'sarawak': 'Sarawak',
+    'selangor': 'Selangor',
+    'terengganu': 'Terengganu',
+    'labuan': 'Federal Territory of Labuan'
+}
 
-    # Query the JobDetail table
+MAP_KINDS = ('states', 'choropleth')
+_map_cache = {}
+
+def _jobs_by_state(gdf):
     states_count = db.session.query(JobDetail.states, func.count(JobDetail.id).label('count')) \
                           .group_by(JobDetail.states).all()
-
-    # Convert query result to DataFrame
     states_count_df = pd.DataFrame(states_count, columns=['state', 'count'])
+    states_count_df['state'] = states_count_df['state'].replace(STATE_NAME_MAPPING)
+    return states_count_df, gdf.merge(states_count_df, left_on='name', right_on='state', how='left')
 
-    # Full state_mapping dictionary
-    state_mapping = {
-        'kuala lumpur': 'Federal Territory of Kuala Lumpur',
-        'putrajaya': 'Federal Territory of Putrajaya',
-        'penang': 'Penang',
-        'johor': 'Johor',
-        'kedah': 'Kedah',
-        'kelantan': 'Kelantan',
-        'melaka': 'Melaka',
-        'negeri sembilan': 'Negeri Sembilan',
-        'pahang': 'Pahang',
-        'perak': 'Perak',
-        'perlis': 'Perlis',
-        'sabah': 'Sabah',
-        'sarawak': 'Sarawak',
-        'selangor': 'Selangor',
-        'terengganu': 'Terengganu',
-        'labuan': 'Federal Territory of Labuan'
-    }
-
-    # Map the state names
-    states_count_df['state'] = states_count_df['state'].replace(state_mapping)
-
-    # Merge the data
-    merged_gdf = gdf.merge(states_count_df, left_on='name', right_on='state', how='left')
-
-    # Initialize a folium map centered around Malaysia
+def _build_choropleth_map(gdf):
+    states_count_df, merged_gdf = _jobs_by_state(gdf)
     m = folium.Map(location=[4.2105, 101.9758], zoom_start=6, tiles=None)  # No base tiles
 
-    # Define custom threshold scale
     # bins must increase monotonically, so the max is merged in rather than always appended last
-    threshold_scale = sorted({1, 100, 500, 1500, int(states_count_df['count'].max())})
+    max_count = int(states_count_df['count'].max()) if not states_count_df.empty else 1
+    threshold_scale = sorted({1, 100, 500, 1500, max_count})
 
-    # Add the GeoDataFrame to the map using a choropleth layer
     folium.Choropleth(
         geo_data=merged_gdf,
         name='choropleth',
@@ -610,7 +618,6 @@ def Cmaps():
         legend_name='Job Count'
     ).add_to(m)
 
-    # Add the GeoJson layer for tooltips and highlighting
     folium.GeoJson(
         merged_gdf,
         name='State Borders',
@@ -620,59 +627,12 @@ def Cmaps():
             'fillOpacity': 0
         },
     ).add_to(m)
+    return m
 
-    # Save the map as an HTML file
-    map_filename = 'Cmap.html'
-    map_path = os.path.join(current_app.static_folder, map_filename)
-    m.save(map_path)
-
-    return render_template('Cmaps.html', user=current_user, map_filename=map_filename)
-
-@views.route('/maps')
-@login_required
-def maps():
-    gdf = load_geojson()
-    if gdf is None:
-        return render_template('map_missing.html', user=current_user)
-
-    # Query the JobDetail table
-    states_count = db.session.query(JobDetail.states, func.count(JobDetail.id).label('count')) \
-                          .group_by(JobDetail.states).all()
-
-    # Convert query result to DataFrame
-    states_count_df = pd.DataFrame(states_count, columns=['state', 'count'])
-
-
-    # Full state list for mapping dictionary
-    state_mapping = {
-        'kuala lumpur': 'Federal Territory of Kuala Lumpur',
-        'putrajaya': 'Federal Territory of Putrajaya',
-        'penang': 'Penang',
-        'johor': 'Johor',
-        'kedah': 'Kedah',
-        'kelantan': 'Kelantan',
-        'melaka': 'Melaka',
-        'negeri sembilan': 'Negeri Sembilan',
-        'pahang': 'Pahang',
-        'perak': 'Perak',
-        'perlis': 'Perlis',
-        'sabah': 'Sabah',
-        'sarawak': 'Sarawak',
-        'selangor': 'Selangor',
-        'terengganu': 'Terengganu',
-        'labuan': 'Federal Territory of Labuan'
-    }
-
-    # Map the state names
-    states_count_df['state'] = states_count_df['state'].replace(state_mapping)
-
-    # Merge the data
-    merged_gdf = gdf.merge(states_count_df, left_on='name', right_on='state', how='left')
-
-    # Initialize a folium map centered around Malaysia
+def _build_states_map(gdf):
+    _, merged_gdf = _jobs_by_state(gdf)
     m = folium.Map(location=[4.2105, 101.9758], zoom_start=6, tiles=None)  # No base tiles
 
-    # Add the GeoDataFrame to the map
     for _, row in merged_gdf.iterrows():
         count = int(row['count']) if pd.notna(row['count']) else 0
         feature = {
@@ -681,11 +641,9 @@ def maps():
             'properties': {'name': row['name'], 'count': count}
         }
 
-        # Create a popup content
         popup_content = f"<b>State:</b> {row['name']}<br><b>No Of Jobs:</b> {count}"
         popup = folium.Popup(popup_content, max_width=300)
 
-        # Add Popup to GeoJson
         geojson = folium.GeoJson(
             feature,
             style_function=lambda feature: {
@@ -697,57 +655,61 @@ def maps():
         ).add_to(m)
         geojson.add_child(popup)
 
-        # Add CircleMarker if there is a count
         if count > 0:
             centroid = row['geometry'].centroid
-            marker_size = count / 60  # Adjust the divisor to scale marker size appropriately
-            marker = folium.CircleMarker(
+            folium.CircleMarker(
                 location=[centroid.y, centroid.x],
-                radius=marker_size,
-                color='red',  # Use a different color for the marker
+                radius=count / 60,  # Adjust the divisor to scale marker size appropriately
+                color='red',
                 fill=True,
                 fill_color='red',
                 fill_opacity=0.6,
                 popup=popup_content
             ).add_to(m)
+    return m
 
-    # Save the map as an HTML file
-    map_filename = 'map.html'
-    map_path = os.path.join(current_app.static_folder, map_filename)
-    m.save(map_path)
+def maps_available():
+    return os.path.isfile(current_app.config['GEOJSON_PATH'])
 
-    return render_template('maps.html', user=current_user, map_filename=map_filename)
+def get_map_html(kind):
+    """Rendered folium map HTML for `kind`, cached until the GeoJSON file or the job data changes.
+    Returns None when the GeoJSON file is missing."""
+    path = current_app.config['GEOJSON_PATH']
+    if not os.path.isfile(path):
+        return None
+    signature = (path, os.path.getmtime(path), db.session.query(func.count(JobDetail.id)).scalar())
+    cached = _map_cache.get(kind)
+    if cached and cached[0] == signature:
+        return cached[1]
+    gdf = load_geojson()
+    m = _build_choropleth_map(gdf) if kind == 'choropleth' else _build_states_map(gdf)
+    html = m.get_root().render()
+    _map_cache[kind] = (signature, html)
+    return html
 
-def sortingFuncAKPL():
-    sort_by = request.args.get('sort_by', 'support')
-    sort_order = request.args.get('sort_order', 'asc')
+@views.route('/map_frame/<kind>')
+@login_required
+def map_frame(kind):
+    if kind not in MAP_KINDS:
+        abort(404)
+    html = get_map_html(kind)
+    if html is None:
+        abort(404)
+    return html
 
-    if sort_by not in ['support', 'confidence']:
-        sort_by = 'support'
+@views.route('/Cmaps')
+@login_required
+def Cmaps():
+    if not maps_available():
+        return render_template('map_missing.html', user=current_user)
+    return render_template('Cmaps.html', user=current_user, map_url=url_for('views.map_frame', kind='choropleth'))
 
-    if sort_order not in ['asc', 'desc']:
-        sort_order = 'asc'
-
-    data = AssociationRulesProgLang.query.order_by(
-        getattr(getattr(AssociationRulesProgLang, sort_by), sort_order)()
-    ).all()
-
-    for row in data:
-        row.antecedents = row.antecedents.replace("frozenset({", "").replace("})", "").replace("'", "").split(", ")
-        row.antecedents = ', '.join(row.antecedents)
-        row.consequents = row.consequents.replace("frozenset({", "").replace("})", "").replace("'", "").split(", ")
-        row.consequents = ', '.join(row.consequents)
-        row.confidence = f"{float(row.confidence) * 100:.2f}%"
-        row.support = f"{float(row.support) * 100:.2f}%"
-    
-    return sort_by,sort_order,data
-
-# @views.route('/associateKeywordProgLang')
-# @login_required
-# def associateKeywordProgLang():
-#     sort_by, sort_order,data = sortingFuncAKPL()
-
-#     return render_template('associateKeywordProgLang.html', user=current_user, data=data, sort_by=sort_by, sort_order=sort_order)
+@views.route('/maps')
+@login_required
+def maps():
+    if not maps_available():
+        return render_template('map_missing.html', user=current_user)
+    return render_template('maps.html', user=current_user, map_url=url_for('views.map_frame', kind='states'))
 
 @views.route('/associateKeyword')
 @login_required
@@ -809,14 +771,12 @@ def filter_and_recommend(user_preferences):
         JobDetail.job_details,
         JobDetail.registration_no,
         JobDetail.advertisers_description,
-        JobDetail.formatted_date,
         JobDetail.country_code,
         JobDetail.date,
         JobDetail.time,
         JobDetail.keyword
     ).distinct()
 
-    print("Initial job count:", query.count())
 
     filters = []
 
@@ -836,14 +796,13 @@ def filter_and_recommend(user_preferences):
     if filters:
         query = query.filter(and_(*filters))
 
-    print("Filtered job count:", query.count())
 
     result = query.all()
 
     filtered_data = pd.DataFrame(result, columns=[
         'id', 'job_title', 'company_name', 'company_rating', 'teaser', 'role', 'location', 'bullet_points',
         'subclass_description', 'employment_type', 'low_salary', 'high_salary', 'ave_salary', 'extra_salarydesc',
-        'formatted_date', 'states', 'job_details', 'registration_no', 'advertisers_description', 'formatted_date',
+        'formatted_date', 'states', 'job_details', 'registration_no', 'advertisers_description',
         'country_code', 'date', 'time', 'keyword'
     ])
 
@@ -854,7 +813,6 @@ def filter_and_recommend(user_preferences):
         'company_name', 'keyword', 'teaser', 'states', 'job_title'
     ])
 
-    print(f"Number of duplicates after dropping: {filtered_data.duplicated(subset=['company_name', 'keyword', 'teaser', 'states', 'job_title']).sum()}")
 
     filtered_data['keyword'] = filtered_data['keyword'].fillna('')
     filtered_data['role'] = filtered_data['role'].fillna('')
@@ -864,7 +822,10 @@ def filter_and_recommend(user_preferences):
     combined_text_features = filtered_data['keyword'] + ' ' + filtered_data['subclass_description'] + ' ' + filtered_data['role'] + ' ' + filtered_data['states']
 
     vectorizer = TfidfVectorizer(stop_words='english', max_features=1000, ngram_range=(1, 3))
-    tfidf_features = vectorizer.fit_transform(combined_text_features)
+    try:
+        tfidf_features = vectorizer.fit_transform(combined_text_features)
+    except ValueError:  # every remaining job's text is empty or only stop words
+        return pd.DataFrame()
 
     user_preferences['skills'] = sort_and_combine(user_preferences['skills'])
     user_preferences['role'] = sort_and_combine(user_preferences['role'])
@@ -918,20 +879,18 @@ def recommendation_page():
     recommended_jobs = filter_and_recommend(user_preferences)
 
     if recommended_jobs.empty:
-        flash('No jobs found after handling data types.', 'error')
-        return render_template('error.html', user=current_user, message='No jobs found after handling data types.')
+        flash('No jobs match your preferences yet. Try a different location, role or employment type.', 'error')
+        return render_template('error.html', user=current_user, message='No jobs match your preferences yet. Try a different location, role or employment type.')
     
     results = recommended_jobs[[ 'id', 'job_title', 'company_name', 'company_rating', 'teaser', 'role', 'location', 'bullet_points',
         'subclass_description', 'employment_type', 'low_salary', 'high_salary', 'ave_salary', 'extra_salarydesc',
-        'formatted_date', 'states', 'job_details', 'registration_no', 'advertisers_description', 'formatted_date',
+        'formatted_date', 'states', 'job_details', 'registration_no', 'advertisers_description',
         'country_code', 'date', 'time', 'keyword', 'similarity_score', 'match_score']].to_dict(orient='records')
     
     user_details = userDetails.query.filter_by(user_id=current_user.id).first()
     skill = (user_details.skills or '').lower()
-    print(f'This is user skill: {skill}')
     skillRecommendations = get_skill_recommendation(skill)
 
-    print(f'This is the recommendation skill: {skillRecommendations}')
     
     return render_template("recommendation_page.html", user=current_user, results=results, skillRecommendations=skillRecommendations)
 
@@ -1029,12 +988,6 @@ def trial():
     query = request.args.get('query', '').lower()
     filtered_keywords = [item for item in data_groupedSkill if query in item[0].lower()]
     return jsonify(filtered_keywords[:10])
-
-@views.route('/tryForm', methods=['POST'])
-@login_required
-def trylu():
-    selected_options = request.form.getlist('dataSubclass')
-    return f"Selected options (no Actions): {', '.join(selected_options)}"
 
 # filtered_keywords here is only the keywords (individual & prog language) and the count
 # @views.route('/keyword_counts')
@@ -1392,7 +1345,6 @@ def profile():
         'email': personalDetails.email if personalDetails else '',
         'firstName': personalDetails.firstName if personalDetails else '',
         'lastName': personalDetails.lastName if personalDetails else '',
-        'password': personalDetails.password if personalDetails else '',
         'image_path': personalDetails.image_path if personalDetails else 'images/default.png',  # Default image if none uploaded
         'phoneNum': personalDetails.phoneNum if personalDetails else '',
         'address': personalDetails.address if personalDetails else '',
@@ -1436,7 +1388,7 @@ def update_details():
         if not qualification or qualification.lower() == 'null':
             qualification = request.form.get('other-quali')
         location = request.form.get('location')
-        yearsOfExp = request.form.get('yearsOfExp')
+        yearsOfExp = request.form.get('yearsOfExp', type=int)  # None when blank or not a number
         employmentType = request.form.get('employmentType')
         skills = request.form.getlist('skills')
         subclass_desc = request.form.getlist('dataSubclass')
@@ -1468,37 +1420,41 @@ def update_details():
 
         db.session.commit()
         flash('Details Updated!', category='success')
-        
+        return redirect(url_for('views.update_details'))  # Post/Redirect/Get
+
     return render_template('updateDetails.html', user=current_user, user_details=user_details, dataSubclass=dataSubclass, dataRole=dataRole, keywords=keywords)
 
 
-@views.route('/mencuba', methods=['GET', 'POST'])
-@login_required
-def mencuba():
-    return render_template('sign_up.html', user=current_user)
-
 @views.route('/update_profile', methods=['POST'])
+@login_required
 def update_profile():
-    if request.method == 'POST':
-        personalDetails = User.query.filter_by(id=current_user.id).first()
-    
+    personalDetails = db.session.get(User, current_user.id)
+    email = (request.form.get('email') or '').strip()
+    first_name = (request.form.get('firstName') or '').strip()
+    if 'email' in request.form and (len(email) < 4 or '@' not in email):
+        flash('Please enter a valid email address.', 'error')
+        return redirect(url_for('views.profile'))
+    if 'firstName' in request.form and len(first_name) < 2:
+        flash('First name must be at least 2 characters.', 'error')
+        return redirect(url_for('views.profile'))
     if personalDetails:
-            personalDetails.firstName = request.form['firstName']
-            personalDetails.lastName = request.form['lastName']
-            personalDetails.email = request.form['email']
-            personalDetails.phoneNum = request.form['phoneNum']
-            personalDetails.address = request.form['address']
-            
-            try:
-                db.session.commit()
-                flash('Profile updated successfully!', 'success')
-            except:
-                db.session.rollback()
-                flash('Error updating profile.', 'danger')
-        
+        personalDetails.firstName = request.form.get('firstName', personalDetails.firstName)
+        personalDetails.lastName = request.form.get('lastName', personalDetails.lastName)
+        personalDetails.email = request.form.get('email', personalDetails.email)
+        personalDetails.phoneNum = request.form.get('phoneNum', personalDetails.phoneNum)
+        personalDetails.address = request.form.get('address', personalDetails.address)
+
+        try:
+            db.session.commit()
+            flash('Profile updated successfully!', 'success')
+        except SQLAlchemyError:
+            db.session.rollback()
+            flash('Error updating profile.', 'danger')
+
     return redirect(url_for('views.profile'))
 
 @views.route('/update_social_links', methods=['POST'])
+@login_required
 def update_social_links():
     user_id = current_user.id  
     user = db.session.get(User, user_id)
@@ -1515,56 +1471,6 @@ def update_social_links():
 @views.route('/preferences')
 @login_required
 def preferences():
-    user_id = current_user.id
-    user_details = userDetails.query.filter_by(user_id=user_id).first()
-
-    if user_details:
-        # Check if any attribute in user_details is not empty
-        if any(getattr(user_details, attr) for attr in vars(user_details) if attr != 'user_id'):
-            return redirect(url_for('views.update_details'))
-        else:
-            return redirect(url_for('views.details'))
-    else:
-        return redirect(url_for('views.details'))
-
-    # fieldOfStudy = request.form.get('fieldOfStudy')
-    # qualification = request.form.get('quali')  # Retrieve custom location if 'other' is selected
-    # if not qualification or qualification.lower() == 'null':
-    #   qualification = request.form.get('other-quali')
-    # location = request.form.get('location')
-    # yearsOfExp = request.form.get('yearsOfExp')
-    # employmentType = request.form.get('employmentType')
-    # skills = request.form.getlist('skills')  # Retrieve list of selected skills (ni multiple option)
-    # subclass_desc = request.form.getlist('dataSubclass')
-    # role = request.form.getlist('dataRole')
-
-    # # Check if skills list contains only empty values
-    # if all(skill == "" for skill in skills):
-    #     skills_merged = ""
-    # else:
-    #     skills_merged = ', '.join(skill for skill in skills if skill != "")
-
-    # # Check if subclass_desc list contains only empty values
-    # if all(s == "" for s in subclass_desc):
-    #     category_merged = ""
-    # else:
-    #     category_merged = ', '.join(s for s in subclass_desc if s != "")
-
-    # # Check if role list contains only empty values
-    # if all(r == "" for r in role):
-    #     role_merged = ""
-    # else:
-    #     role_merged = ', '.join(r for r in role if r != "")
-
-    # form_data = {
-    #         "fieldOfStudy": fieldOfStudy,
-    #         "qualification": qualification,
-    #         "location": location,
-    #         "yearsOfExp": yearsOfExp,
-    #         "employmentType": employmentType,
-    #         "skills": skills_merged,
-    #         "subclass_desc": category_merged,
-    #         "role": role_merged
-    #     }
-
-    # return jsonify(form_data)
+    if userDetails.query.filter_by(user_id=current_user.id).first():
+        return redirect(url_for('views.update_details'))
+    return redirect(url_for('views.details'))

@@ -2,6 +2,7 @@
 <html>
   <head>
     <meta charset="utf-8" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
     <title>{% block title %}Home{% endblock %}</title>
     <link rel="icon" href="data:," />
     <!-- Bootstrap CSS -->
@@ -92,6 +93,7 @@
           max-width: 80%;
           display: inline-block;
           word-wrap: break-word;
+          white-space: pre-wrap;
       }
 
       .message.user {
@@ -129,16 +131,6 @@
             <li><a href="/">Home</a></li>
             <li><a href="{{ url_for('views.preferences') }}">Preferences</a></li>
             <li><a href="/recommendation_page">Recommendation</a></li>
-          <!--
-            <li>
-              <a href="#">Layouts</a>
-              <ul>
-                <li><a href="/recommendation_page">Recommendation</a></li>
-                <li><a href="/keywordVisualize">Keyword</a></li>
-                <li><a href="/leftSidebar">Left Sidebar</a></li>
-              </ul>
-            </li>
-          -->
             <li><a href="/profile">Profile</a></li>
             <li><a id='logout' href="/logout" class="button primary">Logout</a></li>
             {% else %}
@@ -190,6 +182,7 @@
       {% endblock footer %}
     </div>
 
+    {% if chat_enabled %}
     <!-- Chatbox HTML -->
     <div class="chatbox">
       <div class="chatbox-header">
@@ -207,6 +200,7 @@
           <button id="send_button">Send</button>
       </div>
   </div>
+    {% endif %}
 
     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
@@ -222,9 +216,16 @@
     <script src="../static/assets/js/util.js"></script>
     <script src="../static/assets/js/main.js"></script>
 
+    {% if chat_enabled %}
     <!-- Chatbox JavaScript -->
     <script>
       $(document).ready(function() {
+          // Messages are inserted as text, never as HTML, so user or model output cannot inject markup/scripts.
+          function addMessage(cls, text) {
+              $('<div>').addClass('message ' + cls).text(text).appendTo('.chatbox-body');
+              $('.chatbox-body').scrollTop($('.chatbox-body')[0].scrollHeight);
+          }
+
           // Ensure the chatbox is closed by default
           $('.chatbox-body, .chatbox-footer').hide();
           $('.chatbox-toggle i').removeClass('fa-chevron-down').addClass('fa-chevron-up');
@@ -239,7 +240,7 @@
               const userInput = $('#user_input').val();
               if (userInput.trim() === '') return;
               $('#user_input').val('');
-              $('.chatbox-body').append(`<div class="message user">${userInput}</div>`);
+              addMessage('user', userInput);
 
               // Hide the sample questions after the first message is sent
               $('.sample-questions').hide();
@@ -248,13 +249,14 @@
                   url: '/chat',
                   method: 'POST',
                   contentType: 'application/json',
+                  headers: { 'X-CSRFToken': $('meta[name="csrf-token"]').attr('content') },
                   data: JSON.stringify({ message: userInput }),
                   success: function(data) {
-                      $('.chatbox-body').append(`<div class="message bot">${data.response}</div>`);
-                      $('.chatbox-body').scrollTop($('.chatbox-body')[0].scrollHeight);
+                      addMessage('bot', data.response);
                   },
-                  error: function() {
-                      $('.chatbox-body').append('<div class="message bot">An error occurred.</div>');
+                  error: function(xhr) {
+                      const msg = (xhr.responseJSON && xhr.responseJSON.error) || 'An error occurred.';
+                      addMessage('bot', msg);
                   }
               });
           });
@@ -266,6 +268,7 @@
           });
       });
     </script>
+    {% endif %}
     {% endblock javascript %}
 
   </body>

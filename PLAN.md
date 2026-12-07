@@ -1,5 +1,11 @@
 # PLAN.md — Revival plan for "TechVerse" (FYP_PROJECT)
 
+> **Status (2026-12-07, v1.0.0 tagged locally):** Job 1 (run), Job 2 (security + fixes) and Job 3 (tests +
+> review) are done; see `CHANGELOG.md`. Deviations: Python 3.14 instead of 3.11/3.12 (only version available;
+> pins updated), the old migrations were replaced by one baseline. Remaining: Job 4 (push; needs the repo URL
+> and a decision on the recruiter emails/phone numbers inside `DATA/DataAfterCleanAndPreprocess.csv`),
+> Job 5 (Anthropic API key readiness), Job 6 (Claude chat). The notes below describe the state *before* the work.
+
 Written 2026-12-07 by a read-only scoping session. Nothing in the repo was changed, installed, or run;
 only this file was created. Every later session should read this file first, then work one job at a time.
 

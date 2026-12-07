@@ -10,6 +10,7 @@
 !/.gitattributes
 !/PLAN.md
 !/README.md
+!/CHANGELOG.md
 !/LICENSE
 !/.github/
 !/WebApp/
@@ -68,6 +69,7 @@ WebApp/instance/
 WebApp/website/static/wordcloud.png
 WebApp/website/static/Cmap.html
 WebApp/website/static/map.html
+WebApp/website/static/.wordcloud-*.png
 
 # User uploads (auth.py saves into static/images/propic)
 WebApp/website/static/images/propic/*

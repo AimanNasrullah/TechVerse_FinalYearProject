@@ -215,6 +215,8 @@ def main():
                                        "phoneNum": "0123456789", "address": "1 Test Street",
                                        "password1": password, "password2": password})};
                 for (const k in v) fd.append(k, v[k]);
+                const csrf = document.querySelector('input[name="csrf_token"]');
+                if (csrf) fd.append('csrf_token', csrf.value);
                 const r = await fetch('/sign-up', {{method: 'POST', body: fd}});
                 return await r.text();
             }})()""", await_promise=True)

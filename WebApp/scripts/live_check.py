@@ -9,6 +9,7 @@ script, image and iframe reachable from the pages and checks each one. With --db
 import argparse
 import http.cookiejar
 import json
+import re
 import sqlite3
 import sys
 import time
@@ -55,12 +56,23 @@ class Client:
         self.follow = urllib.request.build_opener(cookies)
         self.nofollow = urllib.request.build_opener(cookies, NoRedirect)
 
-    def req(self, method, path, data=None, json_body=None, follow=True):
+    def csrf_token(self, page):
+        """CSRF token from a rendered page (hidden form field or <meta name="csrf-token">), if the app uses one."""
+        _, body, _, _ = self.req("GET", page)
+        m = re.search(rb'name="csrf[_-]token"\s+(?:value|content)="([^"]+)"', body)
+        return m.group(1).decode() if m else None
+
+    def req(self, method, path, data=None, json_body=None, follow=True, csrf_from=None):
         url = path if path.startswith("http") else self.base + path
         headers, body = {}, None
+        token = self.csrf_token(csrf_from) if csrf_from else None
         if json_body is not None:
             body, headers = json.dumps(json_body).encode(), {"Content-Type": "application/json"}
+            if token:
+                headers["X-CSRFToken"] = token
         elif data is not None:
+            if token:
+                data = dict(data, csrf_token=token)
             body = urllib.parse.urlencode(data, doseq=True).encode()
         r = urllib.request.Request(url, data=body, headers=headers, method=method)
         opener = self.follow if follow else self.nofollow
@@ -88,14 +100,14 @@ def main():
     s, body, _, _ = c.req("POST", "/sign-up", data={
         "email": EMAIL, "firstName": "Live", "lastName": "Check", "phoneNum": "0123456789",
         "address": "1 Test Street", "github": "", "instagram": "", "facebook": "", "linkedin": "", "x": "",
-        "password1": PASSWORD, "password2": PASSWORD})
+        "password1": PASSWORD, "password2": PASSWORD}, csrf_from="/sign-up")
     record("sign up", s == 200 and b"success" in body.lower(), f"status={s} body={body[:80]!r}")
 
     c.req("GET", "/logout")
-    s, body, _, url = c.req("POST", "/login", data={"email": EMAIL, "password": PASSWORD})
+    s, body, _, url = c.req("POST", "/login", data={"email": EMAIL, "password": PASSWORD}, csrf_from="/login")
     record("login", s == 200 and "/login" not in url, f"status={s} url={url}")
 
-    s, body, _, _ = c.req("POST", "/login", data={"email": EMAIL, "password": "wrong-password"})
+    s, body, _, _ = c.req("POST", "/login", data={"email": EMAIL, "password": "wrong-password"}, csrf_from="/login")
     record("wrong password is rejected (stays on login)", b"Incorrect" in body or b"incorrect" in body)
 
     s, body, _, _ = c.req("GET", "/")
@@ -107,7 +119,7 @@ def main():
     s, body, _, _ = c.req("POST", "/details", data={
         "fieldOfStudy": "Computer Science", "quali": "Bachelor", "location": "Kuala Lumpur",
         "yearsOfExp": "2", "employmentType": "Full time",
-        "skills": ["python", "sql"], "dataSubclass": [""], "dataRole": [""]})
+        "skills": ["python", "sql"], "dataSubclass": [""], "dataRole": [""]}, csrf_from="/details")
     record("POST /details saves preferences", s == 200, f"status={s}")
 
     s, body, _, _ = c.req("GET", "/show_details")
@@ -117,7 +129,7 @@ def main():
     except Exception as e:
         record("/show_details returns saved skills", False, repr(e))
 
-    s, body, _, _ = c.req("POST", "/chat", json_body={"message": "hello"})
+    s, body, _, _ = c.req("POST", "/chat", json_body={"message": "hello"}, csrf_from="/profile")
     record("POST /chat == 503 (no key configured)", s == 503, f"status={s}")
 
     s, body, _, _ = c.req("GET", "/maps")

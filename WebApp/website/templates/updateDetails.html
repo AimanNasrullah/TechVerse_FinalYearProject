@@ -16,6 +16,7 @@
         <section>
           <h3>Update Details Form</h3>
           <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="row gtr-uniform gtr-50">
 
               <!-- Personal Details Group -->

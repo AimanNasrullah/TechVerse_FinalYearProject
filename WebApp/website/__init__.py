@@ -1,13 +1,15 @@
 import ast
 import csv
-from flask import Flask
+from flask import Flask, jsonify, render_template, request
 from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
-from flask_login import LoginManager
+from flask_login import LoginManager, current_user
+from flask_wtf.csrf import CSRFProtect, CSRFError
 from .config import get_config
 
 
 db = SQLAlchemy()
+csrf = CSRFProtect()
 
 def create_app(test_config=None):
     app = Flask(__name__) # flask initialization
@@ -15,6 +17,15 @@ def create_app(test_config=None):
     if test_config:
         app.config.update(test_config)
     db.init_app(app)
+    # Every POST needs a CSRF token: forms send the hidden csrf_token field, fetch/ajax calls the X-CSRFToken header.
+    csrf.init_app(app)
+
+    @app.errorhandler(CSRFError)
+    def handle_csrf_error(error):
+        message = 'Your session expired or the form was invalid. Please reload the page and try again.'
+        if request.is_json or request.path in ('/chat', '/sign-up'):
+            return jsonify({'success': False, 'error': message, 'message': message}), 400
+        return render_template('error.html', user=current_user, message=message), 400
 
     migrate=Migrate(app,db)
 

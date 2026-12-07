@@ -47,7 +47,13 @@ python main.py
 ```
 
 Run each `populate-*` command once per database; running it twice inserts duplicate rows.
+Until they have run, data pages show a "No job data loaded yet" page with these commands.
 To start over, delete `WebApp/instance/techverse.db` and repeat the steps.
+
+### Updating an existing database
+
+After pulling a new version, run `flask db upgrade` once (it only applies migrations that are missing;
+v1.0.0 adds three password-reset columns to the `user` table). Back up `instance/techverse.db` first.
 
 ## Testing
 
@@ -55,15 +61,14 @@ Install the dev tools once: `pip install -r requirements-dev.txt`.
 
 | Check | Command (from `WebApp/`) | Needs a running server? | What it catches |
 |---|---|---|---|
-| Test suite | `python -m pytest` | no | Regressions in auth, data loading, config, every route, the recommender (~45 s, no network) |
+| Test suite | `python -m pytest` | no | Regressions in auth, CSRF, data loading, config, every route, the recommender (~80 s, no network) |
 | Coverage | `python -m pytest --cov=website` | no | Untested code |
 | Smoke check | `python scripts/smoke_check.py --fast` | no | End-to-end run against the real CSVs in a throwaway DB |
 | Live HTTP check | `python scripts/live_check.py --db instance/techverse.db` | yes | Broken links/assets on the running server (crawls every page) |
 | Browser check | `python scripts/browser_check.py --db instance/techverse.db` | yes | JavaScript errors, charts not drawn, broken images (headless Edge/Chrome; saves screenshots) |
 
 The pytest suite uses small sample CSVs in `tests/fixtures/` and never touches `instance/techverse.db`.
-Tests marked `xfail` document known security issues scheduled for Job 2 in `PLAN.md`; they start
-failing loudly ("XPASS") once fixed, so remove the marker then.
+CSRF protection is switched off in most tests and exercised end to end in `tests/test_csrf.py`.
 The live and browser checks create a throwaway user and delete it again when `--db` is given.
 Run the browser check after any template, CSS or JavaScript change: the pytest suite only sees HTML text.
 
@@ -74,8 +79,14 @@ the defaults are a SQLite database in `WebApp/instance/`, CSVs from `<repo>/DATA
 `SECRET_KEY` per start (set a fixed one to keep sessions across restarts).
 
 - `/maps` and `/Cmaps` need `malaysia-with-regions_.geojson`. It is not in the repo; put it in `DATA/` or set `GEOJSON_PATH`. Without it those pages show a "map data missing" message.
-- `/chat` needs the legacy `GEMINI_API_KEY` and the `google-generativeai` package (not in `requirements.txt`); otherwise it returns 503.
+- `/chat` needs the legacy `GEMINI_API_KEY` and the `google-generativeai` package (not in `requirements.txt`); otherwise it returns 503 and the chat widget is hidden.
 - NLTK stopwords are downloaded automatically the first time the dashboard needs them.
+- Password reset ("Forgot password?" on the login page) emails a 6-digit code valid for 15 minutes. Set the
+  `MAIL_*` variables to send real mail. Without them no mail is sent; when `FLASK_DEBUG=1` the code is written
+  to the server log instead, so resets still work locally.
+- Set a fixed `SECRET_KEY` outside local development: with the random default every restart logs users out
+  and invalidates open forms (CSRF tokens).
+- The dashboard word cloud is generated once (a few seconds on first load) and reused until the job data changes.
 
 ## Locked-down Windows machines
 

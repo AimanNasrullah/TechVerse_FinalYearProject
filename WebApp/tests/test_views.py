@@ -25,9 +25,7 @@ SMOKE_EXCLUDED = {"/logout", "/verify_code", "/reset_password"}
 
 # Parameterless GET routes that are reachable without logging in. Every other parameterless GET route is
 # expected to redirect anonymous users to /login, so a new route defaults to "protected".
-# NOTE: /try, /element, /chart and /keywordVisualize have no @login_required today. That is the current
-# behaviour and is asserted as such; deciding whether they should be protected belongs to the hardening job.
-PUBLIC_GET_ROUTES = {"/login", "/sign-up", "/forgot_password", "/try", "/element", "/chart", "/keywordVisualize"}
+PUBLIC_GET_ROUTES = {"/login", "/sign-up", "/forgot_password"}
 
 
 def _parameterless_get_routes():
@@ -50,6 +48,7 @@ REDIRECTS_WITHOUT_DETAILS = {
 }
 REDIRECTS_WITH_DETAILS = {
     "/preferences": "/updateDetails",
+    "/details": "/updateDetails",
 }
 
 
@@ -86,6 +85,7 @@ def test_route_inventory_is_sane():
 ROUTES_COVERED_BY_DEDICATED_TESTS = {
     ("/jobDetails/<int:id>", "GET"): "test_job_details_*",
     ("/keyword_details/<keyword>", "GET"): "test_keyword_details_*",
+    ("/map_frame/<kind>", "GET"): "test_map_frame_*",
     ("/logout", "GET"): "test_auth.py::test_logout_*",
     ("/verify_code", "GET"): "test_auth.py::test_password_reset_pages_render",
     ("/reset_password", "GET"): "test_auth.py::test_password_reset_pages_render",
@@ -93,17 +93,15 @@ ROUTES_COVERED_BY_DEDICATED_TESTS = {
     ("/details", "POST"): "test_details_post_*",
     ("/forgot_password", "POST"): "test_auth.py::test_forgot_password_*",
     ("/login", "POST"): "test_auth.py::test_login_*",
-    ("/mencuba", "POST"): "test_logged_in_post_smoke",
     ("/profile", "POST"): "test_logged_in_post_smoke",
-    ("/reset_password", "POST"): "test_auth.py::test_known_issue_reset_password_*",
+    ("/reset_password", "POST"): "test_auth.py::test_reset_password_* / test_csrf.py",
     ("/show_details", "POST"): "test_logged_in_post_smoke",
     ("/sign-up", "POST"): "test_auth.py::test_sign_up_*",
-    ("/tryForm", "POST"): "test_tryform_echoes_selected_options",
     ("/updateDetails", "POST"): "test_update_details_post_*",
-    ("/update_profile", "POST"): "test_update_profile_*",
+    ("/update_profile", "POST"): "test_update_profile_* / test_anonymous_post_requires_login",
     ("/update_profilePic", "POST"): "test_auth.py::test_update_profile_pic_*",
-    ("/update_social_links", "POST"): "test_update_social_links_updates_user_fields",
-    ("/verify_code", "POST"): "test_auth.py::test_verify_code_* / test_known_issue_*",
+    ("/update_social_links", "POST"): "test_update_social_links_* / test_anonymous_post_requires_login",
+    ("/verify_code", "POST"): "test_auth.py::test_verify_code_* / test_csrf.py",
 }
 
 
@@ -124,7 +122,6 @@ def test_every_route_is_covered_by_smoke_net_or_dedicated_test():
 
 
 @pytest.mark.parametrize("path, marker", [
-    ("/mencuba", 'name="password1"'),
     ("/profile", "<h4>Test User</h4>"),
     ("/show_details", None),
 ])
@@ -152,22 +149,31 @@ def test_anonymous_get_parameterised_route_redirects_to_login(client, path):
     assert _location_path(resp) == "/login"
 
 
-def test_anonymous_post_tryform_redirects_to_login(client):
-    resp = client.post("/tryForm", data={"dataSubclass": ["a"]})
+@pytest.mark.parametrize("path, kwargs", [
+    ("/update_profile", {"data": {"firstName": "X", "lastName": "Y", "email": "x@example.com",
+                                  "phoneNum": "1", "address": "a"}}),
+    ("/update_social_links", {"data": {"github": "https://github.com/x"}}),
+    ("/chat", {"json": {"message": "hello"}}),
+])
+def test_anonymous_post_requires_login(app, client, user_id, path, kwargs):
+    resp = client.post(path, **kwargs)
     assert resp.status_code == 302
     assert _location_path(resp) == "/login"
+    user = _user(app, user_id)
+    assert (user.firstName, user.email, user.github) == ("Test", "user@example.com", None)
+
+
+@pytest.mark.parametrize("path", ["/try", "/tryForm", "/mencuba", "/element", "/leftSidebar"])
+def test_scratch_routes_are_gone(auth_client, path):
+    assert auth_client.get(path).status_code in (404, 405)
+    assert auth_client.post(path).status_code in (404, 405)
 
 
 @pytest.mark.parametrize("path", sorted(PUBLIC_GET_ROUTES))
 def test_anonymous_get_public_route_renders(client, path):
-    # Current behaviour: these pages render for anonymous users (see note on PUBLIC_GET_ROUTES).
     resp = client.get(path)
     assert resp.status_code == 200
     assert "<html" in _text(resp).lower()
-
-
-# Anonymous POST /update_profile and /update_social_links (no @login_required) are covered as known-issue
-# xfails in tests/test_auth.py.
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -277,8 +283,8 @@ def test_details_get_lists_fixture_options(app, auth_client, sample_job):
 
 def test_details_post_saves_merged_strings(app, auth_client, user_id):
     resp = auth_client.post("/details", data=DETAILS_FORM)
-    assert resp.status_code == 200
-    assert "Details Added!" in _text(resp)
+    assert resp.status_code == 302 and _location_path(resp) == "/updateDetails"  # Post/Redirect/Get
+    assert "Details Added!" in _text(auth_client.get("/updateDetails"))
 
     rows = _details(app, user_id)
     assert len(rows) == 1
@@ -296,7 +302,7 @@ def test_details_post_saves_merged_strings(app, auth_client, user_id):
 def test_details_post_empty_multiselects_and_other_qualification(app, auth_client, user_id):
     form = dict(DETAILS_FORM, skills=[""], dataSubclass=[""], dataRole=["", ""], quali="null",
                 **{"other-quali": "Certificate"})
-    assert auth_client.post("/details", data=form).status_code == 200
+    assert auth_client.post("/details", data=form).status_code == 302
 
     row = _details(app, user_id)[0]
     assert row.skills == ""
@@ -307,9 +313,24 @@ def test_details_post_empty_multiselects_and_other_qualification(app, auth_clien
 
 def test_details_post_without_multiselect_fields(app, auth_client, user_id):
     form = {k: v for k, v in DETAILS_FORM.items() if k not in ("skills", "dataSubclass", "dataRole")}
-    assert auth_client.post("/details", data=form).status_code == 200
+    assert auth_client.post("/details", data=form).status_code == 302
     row = _details(app, user_id)[0]
     assert (row.skills, row.category, row.role) == ("", "", "")
+
+
+@pytest.mark.parametrize("value", ["", "abc", "2.5"])
+def test_details_post_non_integer_years_of_experience_stored_as_null(app, auth_client, user_id, value):
+    assert auth_client.post("/details", data=dict(DETAILS_FORM, yearsOfExp=value)).status_code == 302
+    assert _details(app, user_id)[0].yearsOfExp is None
+
+
+def test_details_cannot_create_a_second_preferences_row(app, auth_client, user_id):
+    assert auth_client.post("/details", data=DETAILS_FORM).status_code == 302
+    # A browser refresh / second submit must not add another row; editing goes through /updateDetails.
+    resp = auth_client.post("/details", data=dict(DETAILS_FORM, location="Penang"))
+    assert resp.status_code == 302 and _location_path(resp) == "/updateDetails"
+    rows = _details(app, user_id)
+    assert len(rows) == 1 and rows[0].location == "Selangor"
 
 
 def test_show_details_returns_lowercased_json(auth_client):
@@ -353,8 +374,8 @@ def test_update_details_get_prefills_saved_values(details_client):
 def test_update_details_post_updates_existing_row(app, details_client, user_id):
     form = dict(DETAILS_FORM, skills=["java", "kotlin"], yearsOfExp="7", location="Penang")
     resp = details_client.post("/updateDetails", data=form)
-    assert resp.status_code == 200
-    assert "Details Updated!" in _text(resp)
+    assert resp.status_code == 302 and _location_path(resp) == "/updateDetails"  # Post/Redirect/Get
+    assert "Details Updated!" in _text(details_client.get("/updateDetails"))
 
     rows = _details(app, user_id)
     assert len(rows) == 1
@@ -391,6 +412,13 @@ def test_profile_without_details_shows_name(auth_client):
     assert resp.status_code == 200
     assert "<h4>Test User</h4>" in body
     assert 'value="user@example.com"' in body
+
+
+def test_profile_does_not_expose_password_hash(app, auth_client, user_id):
+    stored_hash = _user(app, user_id).password
+    body = _text(auth_client.get("/profile"))
+    assert stored_hash not in body
+    assert "scrypt:" not in body
 
 
 def test_profile_with_details_lists_roles_and_categories(details_client, sample_job):
@@ -536,8 +564,22 @@ def test_maps_without_geojson_show_missing_message(app, auth_client, path):
     resp = auth_client.get(path)
     assert resp.status_code == 200
     assert "Map data missing" in _text(resp)
-    assert not (Path(app.static_folder) / "map.html").exists()
-    assert not (Path(app.static_folder) / "Cmap.html").exists()
+    assert list(Path(app.static_folder).glob("*map*.html")) == []
+
+
+@pytest.mark.parametrize("kind", ["states", "choropleth"])
+def test_map_frame_without_geojson_is_404(auth_client, kind):
+    assert auth_client.get(f"/map_frame/{kind}").status_code == 404
+
+
+def test_map_frame_unknown_kind_is_404(auth_client):
+    assert auth_client.get("/map_frame/nope").status_code == 404
+
+
+def test_dashboard_map_card_without_geojson_shows_message(auth_client):
+    body = _text(auth_client.get("/"))
+    assert 'id="map-missing"' in body
+    assert 'id="mapFrame"' not in body
 
 
 @pytest.fixture
@@ -549,22 +591,44 @@ def tiny_geojson(app, tmp_path):
     return path
 
 
-@pytest.mark.parametrize("path, filename", [("/maps", "map.html"), ("/Cmaps", "Cmap.html")])
-def test_maps_with_geojson_write_map_into_tmp_static(app, auth_client, tiny_geojson, path, filename):
-    repo_file = REPO_STATIC / filename
-    before = repo_file.stat().st_mtime_ns if repo_file.exists() else None
-
+@pytest.mark.parametrize("path, kind", [("/maps", "states"), ("/Cmaps", "choropleth")])
+def test_map_frame_pages_embed_generated_map(app, auth_client, tiny_geojson, monkeypatch, path, kind):
+    monkeypatch.setattr(views, "_map_cache", {})
     resp = auth_client.get(path)
     body = _text(resp)
     assert resp.status_code == 200
     assert "Map data missing" not in body
-    assert f"/static/{filename}" in body
+    assert f'src="/map_frame/{kind}"' in body
 
-    generated = Path(app.static_folder) / filename
-    assert generated.is_file()
-    assert "Selangor" in generated.read_text(encoding="utf-8")
-    after = repo_file.stat().st_mtime_ns if repo_file.exists() else None
-    assert before == after
+    frame = auth_client.get(f"/map_frame/{kind}")
+    assert frame.status_code == 200 and frame.mimetype == "text/html"
+    assert "Selangor" in _text(frame) and "leaflet" in _text(frame).lower()
+    # Maps are served from memory; nothing is written into the static folder any more.
+    assert list(Path(app.static_folder).glob("*map*.html")) == []
+
+
+def test_map_frame_is_cached_until_data_changes(app, auth_client, tiny_geojson, monkeypatch):
+    monkeypatch.setattr(views, "_map_cache", {})
+    builds = []
+    real_build = views._build_states_map
+    monkeypatch.setattr(views, "_build_states_map", lambda gdf: builds.append(1) or real_build(gdf))
+
+    assert auth_client.get("/map_frame/states").status_code == 200
+    assert auth_client.get("/map_frame/states").status_code == 200
+    assert len(builds) == 1
+
+    with app.app_context():
+        db.session.add(models.JobDetail(job_title="New job", states="selangor"))
+        db.session.commit()
+    assert auth_client.get("/map_frame/states").status_code == 200
+    assert len(builds) == 2
+
+
+def test_dashboard_map_card_with_geojson_embeds_map_frames(auth_client, tiny_geojson):
+    body = _text(auth_client.get("/"))
+    assert 'id="mapFrame" src="/map_frame/states"' in body
+    assert '"/map_frame/choropleth"' in body
+    assert 'id="map-missing"' not in body
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -621,12 +685,6 @@ def test_search_is_capped_at_ten(app, auth_client):
     assert len(auth_client.get("/search?query=").get_json()) == 10
 
 
-def test_tryform_echoes_selected_options(auth_client):
-    resp = auth_client.post("/tryForm", data={"dataSubclass": ["Security", "Management"]})
-    assert resp.status_code == 200
-    assert _text(resp) == "Selected options (no Actions): Security, Management"
-
-
 # --------------------------------------------------------------------------------------------------------------
 # Chat
 # --------------------------------------------------------------------------------------------------------------
@@ -657,19 +715,19 @@ class _FakeModel:
 def fake_chat(monkeypatch):
     model = _FakeModel()
     monkeypatch.setattr(views, "get_chat_model", lambda: model)
-    monkeypatch.setattr(views, "history", [])
+    monkeypatch.setattr(views, "_chat_histories", {})
     return model
 
 
 def test_chat_without_key_is_503(auth_client, monkeypatch):
-    monkeypatch.setattr(views, "history", [])
+    monkeypatch.setattr(views, "_chat_histories", {})
     resp = auth_client.post("/chat", json={"message": "hello"})
     assert resp.status_code == 503
     assert "not configured" in resp.get_json()["error"]
-    assert views.history == []
+    assert views._chat_histories == {}
 
 
-@pytest.mark.parametrize("payload", [{}, {"message": ""}, None])
+@pytest.mark.parametrize("payload", [{}, {"message": ""}, {"message": "   "}, {"message": 42}, None])
 def test_chat_without_message_is_400(auth_client, payload):
     kwargs = {"json": payload} if payload is not None else {"data": "not json"}
     resp = auth_client.post("/chat", **kwargs)
@@ -677,21 +735,27 @@ def test_chat_without_message_is_400(auth_client, payload):
     assert resp.get_json() == {"error": "No message provided"}
 
 
-def test_chat_with_fake_model_returns_reply(auth_client, fake_chat):
+def test_chat_rejects_overlong_message(auth_client, fake_chat):
+    resp = auth_client.post("/chat", json={"message": "x" * (views.CHAT_MAX_MESSAGE_LENGTH + 1)})
+    assert resp.status_code == 400
+    assert "too long" in resp.get_json()["error"]
+    assert fake_chat.messages == []
+
+
+def test_chat_with_fake_model_returns_reply(auth_client, user_id, fake_chat):
     resp = auth_client.post("/chat", json={"message": "What is Python?"})
     assert resp.status_code == 200
     assert resp.get_json() == {"response": "echo: What is Python?"}
     assert fake_chat.messages == ["What is Python?"]
-    assert views.history == [
+    assert views._chat_histories[user_id] == [
         {"role": "user", "parts": ["What is Python?"]},
         {"role": "model", "parts": ["echo: What is Python?"]},
     ]
 
     auth_client.post("/chat", json={"message": "And SQL?"})
-    assert fake_chat.histories[1] == views.history[:2]
+    assert fake_chat.histories[1] == views._chat_histories[user_id][:2]
 
 
-@pytest.mark.xfail(strict=True, reason="Known issue, fixed in Job 2: chat history shared across users")
 def test_chat_history_is_not_shared_between_users(app, auth_client, fake_chat):
     auth_client.post("/chat", json={"message": "secret from user one"})
 
@@ -701,6 +765,50 @@ def test_chat_history_is_not_shared_between_users(app, auth_client, fake_chat):
     assert other.post("/chat", json={"message": "hi"}).status_code == 200
 
     assert fake_chat.histories[-1] == []
+    assert all("secret from user one" not in str(h) for h in fake_chat.histories[1:])
+
+
+def test_chat_history_is_capped(auth_client, user_id, fake_chat):
+    for i in range(views.CHAT_HISTORY_LIMIT):
+        assert auth_client.post("/chat", json={"message": f"m{i}"}).status_code == 200
+    history = views._chat_histories[user_id]
+    assert len(history) == views.CHAT_HISTORY_LIMIT
+    assert history[-2] == {"role": "user", "parts": [f"m{views.CHAT_HISTORY_LIMIT - 1}"]}
+    assert {"role": "user", "parts": ["m0"]} not in history
+
+
+def test_chat_model_error_is_502_and_history_unchanged(auth_client, user_id, monkeypatch):
+    class _BrokenModel:
+        def start_chat(self, history):
+            class _S:
+                def send_message(self, message):
+                    raise RuntimeError("upstream timeout")
+            return _S()
+
+    monkeypatch.setattr(views, "get_chat_model", lambda: _BrokenModel())
+    monkeypatch.setattr(views, "_chat_histories", {})
+    resp = auth_client.post("/chat", json={"message": "hello"})
+    assert resp.status_code == 502
+    assert "upstream" not in resp.get_json()["error"]
+    assert views._chat_histories == {}
+
+
+def test_chat_widget_hidden_when_chat_disabled(auth_client):
+    body = _text(auth_client.get("/profile"))
+    assert 'class="chatbox"' not in body
+    assert "url: '/chat'" not in body
+
+
+def test_chat_widget_shown_when_enabled_and_renders_messages_as_text(auth_client, fake_chat):
+    body = _text(auth_client.get("/profile"))
+    assert 'class="chatbox"' in body
+    assert ".text(text)" in body
+    # Old widget injected user input / model output as HTML (XSS).
+    assert "${userInput}" not in body and "${data.response}" not in body
+
+
+def test_chat_widget_hidden_for_anonymous_users(client, fake_chat):
+    assert 'class="chatbox"' not in _text(client.get("/login"))
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -816,7 +924,7 @@ FORBIDDEN_SCRIPT_REFS = (
     'cdn.jsdelivr.net/npm/chart.js"',
     'cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"',
 )
-STANDALONE_PAGES = ["/login", "/sign-up", "/forgot_password", "/try"]
+STANDALONE_PAGES = ["/login", "/sign-up", "/forgot_password"]
 _SCRIPT_SRC = re.compile(r'<script\b[^>]*\bsrc="([^"]+)"', re.IGNORECASE)
 
 
@@ -871,7 +979,7 @@ JSON_ROUTES = {"/dropdown", "/search", "/show_details"}
 ASSET_PAGES = sorted(set(ALL_GET_ROUTES) - JSON_ROUTES - set(REDIRECTS_WITH_DETAILS)) + [
     "/jobDetails/{job_id}", "/keyword_details/{keyword}"]
 # Pages whose images were broken by relative paths; they must keep at least one local <img>.
-PAGES_WITH_LOCAL_IMAGES = {"/", "/profile", "/leftSidebar", "/jobDetails/{job_id}", "/details", "/updateDetails"}
+PAGES_WITH_LOCAL_IMAGES = {"/", "/profile", "/jobDetails/{job_id}", "/details", "/updateDetails"}
 
 
 def _get_asset(app, client, url):
@@ -917,9 +1025,9 @@ def test_formhandler_js_guards_missing_dropdown():
     assert re.search(r"if \(\s*qualiDropdown\s*\)\s*\{\s*qualiDropdown\.addEventListener\('change'", js)
 
 
-@pytest.mark.parametrize("path", ["/details", "/updateDetails"])
-def test_quali_dropdown_still_present_where_formhandler_needs_it(details_client, path):
-    body = _text(details_client.get(path))
+@pytest.mark.parametrize("path, fixture", [("/details", "auth_client"), ("/updateDetails", "details_client")])
+def test_quali_dropdown_still_present_where_formhandler_needs_it(request, path, fixture):
+    body = _text(request.getfixturevalue(fixture).get(path))
     assert 'id="qualiDropdown"' in body and 'id="other-quali"' in body
     assert "assets/js/formhandler.js" in body
 
@@ -933,3 +1041,102 @@ def test_create_network_graph_returns_consistent_data(app):
     assert len(nodes["text"]) == len(data["node_color"])
     edge_nodes = {n for e in data["edges"] for n in e}
     assert edge_nodes == set(nodes["text"])
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Pre-release audit fixes (v1.0.0)
+# --------------------------------------------------------------------------------------------------------------
+
+DATA_PAGES = ["/", "/chart", "/keywordVisualize", "/associateKeyword", "/setSkills", "/details",
+              "/recommendation_page", "/keyword_details/python", "/dropdown?query=a", "/search?query=a"]
+
+
+@pytest.fixture
+def empty_auth_client(empty_app):
+    create_user(empty_app)
+    client = empty_app.test_client()
+    assert login(client).status_code == 302
+    return client
+
+
+@pytest.mark.parametrize("path", DATA_PAGES)
+def test_pages_without_job_data_explain_how_to_load_it(empty_auth_client, path):
+    # Schema exists (flask db upgrade) but populate-* has not run: no 500s, a clear instruction instead.
+    resp = empty_auth_client.get(path)
+    assert resp.status_code == 503
+    assert "No job data loaded yet" in _text(resp)
+    assert "populate-db" in _text(resp)
+
+
+@pytest.mark.parametrize("path", ["/profile", "/show_details"])
+def test_account_pages_work_without_job_data(empty_auth_client, path):
+    assert empty_auth_client.get(path).status_code == 200
+
+
+def test_anonymous_user_on_empty_database_still_goes_to_login(empty_app):
+    resp = empty_app.test_client().get("/")
+    assert resp.status_code == 302 and _location_path(resp) == "/login"
+
+
+@pytest.mark.parametrize("form, message", [
+    ({"email": "", "firstName": "Test"}, "valid email"),
+    ({"email": "not-an-email", "firstName": "Test"}, "valid email"),
+    ({"email": "user@example.com", "firstName": "T"}, "First name"),
+])
+def test_update_profile_rejects_invalid_values(app, auth_client, user_id, form, message):
+    data = dict({"lastName": "User", "phoneNum": "1", "address": "a"}, **form)
+    resp = auth_client.post("/update_profile", data=data)
+    assert resp.status_code == 302 and _location_path(resp) == "/profile"
+    assert message in _text(auth_client.get("/profile"))
+    user = _user(app, user_id)
+    assert (user.email, user.firstName) == ("user@example.com", "Test")
+
+
+def test_dashboard_wordcloud_is_generated_once_and_reused(app, auth_client, monkeypatch):
+    monkeypatch.setattr(views, "_wordcloud_signature", None)
+    generated = []
+    real_wordcloud = views.WordCloud
+
+    class CountingWordCloud(real_wordcloud):
+        def generate(self, text):
+            generated.append(1)
+            return super().generate(text)
+
+    monkeypatch.setattr(views, "WordCloud", CountingWordCloud)
+    assert auth_client.get("/").status_code == 200
+    assert auth_client.get("/").status_code == 200
+    assert len(generated) == 1
+    assert (Path(app.static_folder) / "wordcloud.png").stat().st_size > 0
+    assert not list(Path(app.static_folder).glob(".wordcloud-*"))  # temp file was swapped in, not left behind
+
+    with app.app_context():
+        db.session.add(models.JobDetail(job_title="New job", job_details="kubernetes kubernetes"))
+        db.session.commit()
+    assert auth_client.get("/").status_code == 200
+    assert len(generated) == 2
+
+
+def test_dashboard_does_not_inline_plotly_js(auth_client):
+    import plotly.offline
+    body = _text(auth_client.get("/"))
+    # pio.to_html used to inline the whole ~4.7 MB plotly.js bundle on every dashboard request.
+    assert len(body) < 1_000_000
+    scripts = [src for src in _SCRIPT_SRC.findall(body) if "cdn.plot.ly" in src]
+    assert scripts == [f"https://cdn.plot.ly/plotly-{plotly.offline.get_plotlyjs_version()}.min.js"]
+
+
+def test_dashboard_search_escapes_query_and_reset_does_not_reload_page(auth_client):
+    body = _text(auth_client.get("/"))
+    assert "/dropdown?query=${encodeURIComponent(query)}" in body
+    assert "/search?query=${encodeURIComponent(query)}" in body
+    assert "fetch('/')" not in body
+    assert "row.innerHTML" not in body
+
+
+def test_sign_up_page_does_not_log_form_data_to_console(client):
+    body = _text(client.get("/sign-up"))
+    assert "console.log(key, value)" not in body
+
+
+def test_login_page_links_to_forgot_password(client):
+    assert 'href="/forgot_password"' in _text(client.get("/login"))

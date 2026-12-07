@@ -219,6 +219,84 @@ def test_default_data_paths_point_to_existing_repo_data_files(path_var, filename
     assert path.resolve().is_relative_to(conftest.WEBAPP_DIR.parent.resolve())
 
 
+# --------------------------------------------------------------------------- schema / migrations
+
+RESET_COLUMNS = {"reset_code_hash", "reset_code_expires", "reset_attempts"}
+
+
+def _user_columns():
+    import sqlalchemy as sa
+    return {c["name"]: c for c in sa.inspect(db.engine).get_columns("user")}
+
+
+def test_migrated_schema_matches_models(empty_app):
+    from alembic.autogenerate import compare_metadata
+    from alembic.migration import MigrationContext
+
+    with empty_app.app_context(), db.engine.connect() as conn:
+        diff = compare_metadata(MigrationContext.configure(conn), db.metadata)
+    assert diff == []
+
+
+def test_user_password_reset_columns(empty_app):
+    import sqlalchemy as sa
+
+    with empty_app.app_context():
+        cols = _user_columns()
+        assert RESET_COLUMNS <= set(cols)
+        assert all(cols[name]["nullable"] for name in RESET_COLUMNS)
+        assert isinstance(cols["reset_code_hash"]["type"], sa.String) and cols["reset_code_hash"]["type"].length == 300
+        assert isinstance(cols["reset_code_expires"]["type"], sa.DateTime)
+        assert isinstance(cols["reset_attempts"]["type"], sa.Integer)
+
+        user = models.User(email="a@example.com", password="x")
+        db.session.add(user)
+        db.session.commit()
+        assert user.reset_attempts == 0
+        assert user.reset_code_hash is None and user.reset_code_expires is None
+
+
+@pytest.fixture
+def keep_logging_config():
+    """migrations/env.py calls logging.config.fileConfig, which disables every logger created so far
+    (including the app logger other tests read through caplog). Restore them afterwards."""
+    import logging
+
+    loggers = [l for l in logging.root.manager.loggerDict.values() if isinstance(l, logging.Logger)]
+    disabled = {l: l.disabled for l in loggers}
+    root_level, root_handlers = logging.root.level, list(logging.root.handlers)
+    yield
+    for logger, state in disabled.items():
+        logger.disabled = state
+    logging.root.setLevel(root_level)
+    logging.root.handlers[:] = root_handlers
+
+
+def test_password_reset_migration_downgrades_and_upgrades(empty_app, keep_logging_config):
+    from flask_migrate import downgrade, upgrade
+
+    directory = str(conftest.WEBAPP_DIR / "migrations")
+    with empty_app.app_context():
+        downgrade(directory=directory, revision="-1")
+        cols = set(_user_columns())
+        assert not RESET_COLUMNS & cols
+        assert {"email", "password", "image_path"} <= cols
+        upgrade(directory=directory)
+        assert RESET_COLUMNS <= set(_user_columns())
+
+
+def test_app_logger_still_enabled_after_migrations(empty_app):
+    assert not empty_app.logger.disabled
+
+
+def test_job_detail_has_single_formatted_date_column():
+    import inspect
+
+    names = [c.name for c in models.JobDetail.__table__.columns]
+    assert names.count("formatted_date") == 1
+    assert inspect.getsource(models.JobDetail).count("formatted_date = db.Column") == 1
+
+
 # --------------------------------------------------------------------------- CLI commands
 
 @pytest.fixture
