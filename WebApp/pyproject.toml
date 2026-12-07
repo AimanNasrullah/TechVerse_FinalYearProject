@@ -3,6 +3,7 @@ name = "techverse"
 version = "1.0.0"
 description = "Flask web app that analyses IT job ads from JobStreet Malaysia: trending skills, salaries, skill associations and job recommendations."
 authors = [{ name = "Aiman Nasrullah" }]
+license = "MIT"
 requires-python = ">=3.14"
 # Exact pins: the set tested on Python 3.14 (Windows). uv.lock pins everything else.
 dependencies = [

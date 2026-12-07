@@ -17,6 +17,7 @@
   (dark on dark) and is now readable.
 
 ### Documentation
+- Released under the MIT License (`LICENSE`); the README notes that it covers the code, not the data.
 - README rewritten: overview with screenshots, features, tech stack, prerequisites, uv quick start,
   configuration, database (SQLite, PostgreSQL, migrations, seeding), testing, project structure,
   troubleshooting, data sources and licences, acknowledgements. `WebApp/RUNNING.md` is now the detailed guide

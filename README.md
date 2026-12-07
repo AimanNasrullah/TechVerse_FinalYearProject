@@ -21,7 +21,8 @@ project at Universiti Teknologi MARA (UiTM) in 2024 and was revived and hardened
 [Features](#features) · [Tech stack](#tech-stack) · [Prerequisites](#prerequisites) ·
 [Quick start](#quick-start) · [Configuration](#configuration) · [Database](#database) · [Testing](#testing) ·
 [Project structure](#project-structure) · [Troubleshooting](#troubleshooting) ·
-[Data sources and licences](#data-sources-and-licences) · [Acknowledgements](#acknowledgements)
+[Data sources and licences](#data-sources-and-licences) · [Acknowledgements](#acknowledgements) ·
+[License](#license)
 
 ## Features
 
@@ -168,3 +169,9 @@ PLAN.md                      revival plan and remaining work
 TechVerse was first built as a final-year project at Universiti Teknologi MARA (UiTM), 2024. Thanks to UiTM
 and everyone who supported the project, and to the maintainers of the open-source libraries and the
 OpenStreetMap and geoBoundaries projects it builds on.
+
+## License
+
+The source code is released under the [MIT License](LICENSE), © 2024-2026 Aiman Nasrullah. The licence covers
+the code only: the job-advertisement data and the state boundaries keep their own terms (see
+[Data sources and licences](#data-sources-and-licences)).
