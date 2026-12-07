@@ -1,0 +1,45 @@
+# Secrets
+.env
+*.env
+
+# Virtual environments
+**/.venv/
+**/env/
+**/venv/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+
+# Databases and user uploads
+*.db
+WebApp/instance/
+WebApp/website/static/images/propic/*
+!WebApp/website/static/images/propic/default.png
+
+# Binaries, media, archives, personal documents
+chromedriver-win64/
+Documentation/
+*.mp4
+*.zip
+*.wbk
+
+# Research artefacts not part of the revived app
+try/
+demoWebiste/
+outputFilePath
+try.csv
+Scraping/**/*.csv
+JupyterNoteCode/**/*.csv
+DATA/DataAfterPreprocess.csv
+DATA/jobstreet_scraped_data.csv
+demo/job_data_demo.csv
+
+# Notes files that contained config values
+req.txt
+
+# Editor
+.vscode/
