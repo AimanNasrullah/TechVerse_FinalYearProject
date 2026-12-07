@@ -14,13 +14,8 @@ cd WebApp
 uv sync                          # creates .venv with the app and dev tools from uv.lock
 cp .env.example .env             # optional; defaults work without it (PowerShell: Copy-Item)
 
-uv run flask --app website db upgrade
-uv run flask --app website populate-db
-uv run flask --app website populate-dbDashboard
-uv run flask --app website populate-dbDashboardProgLang
-uv run flask --app website populate-associationRules
-uv run flask --app website populate-associationProgLang
-uv run flask --app website populateFrequentItemsets
+uv run flask --app website db upgrade   # create the database schema
+uv run flask --app website seed         # load the job data from DATA/ (a few seconds)
 
 uv run python main.py            # http://127.0.0.1:5000
 ```
@@ -38,21 +33,34 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1     # bash: source .venv/bin/activate
 pip install -r requirements.txt
 
-$env:FLASK_APP = "website"       # bash: export FLASK_APP=website
-flask db upgrade
-flask populate-db                # ...then the other five populate commands listed above
+flask --app website db upgrade
+flask --app website seed
 python main.py
 ```
 
 ## Loading the data
 
-Run each `populate-*` command once per database; running it twice inserts duplicate rows.
-Until they have run, data pages show a "No job data loaded yet" page with these commands.
-To start over, delete `WebApp/instance/techverse.db` and repeat the steps.
+`flask --app website seed` loads all six data tables from the CSV files in `DATA/` (or `DATA_DIR`) and prints
+the row count of each (4,839 job ads with the included data). Until it has run, data pages show a
+"No job data loaded yet" page.
+
+- Running it again is safe: tables that already have rows are skipped, nothing is duplicated.
+- `seed --reset` deletes the rows in the data tables and loads them again, e.g. after the CSVs changed
+  (restart a running server afterwards so it rebuilds its cached maps and word cloud). User accounts and saved
+  preferences are kept. Each table is replaced in one transaction, so if a CSV is broken that table keeps its
+  old rows.
+- It stops with a clear message, before changing anything, if the schema is missing (run `db upgrade` first) or
+  a CSV file is missing.
+- The older single-table commands (`populate-db`, `populate-dbDashboard`, `populate-dbDashboardProgLang`,
+  `populate-associationRules`, `populate-associationProgLang`, `populateFrequentItemsets`) still work, but each
+  appends its rows, so running one twice duplicates data. Prefer `seed`.
+
+To start completely fresh (this also deletes user accounts), delete `WebApp/instance/techverse.db` and run
+`db upgrade` and `seed` again.
 
 ### Updating an existing database
 
-After pulling a new version, run `flask db upgrade` once (it only applies migrations that are missing;
+After pulling a new version, run `flask --app website db upgrade` once (it only applies migrations that are missing;
 v1.0.0 adds three password-reset columns to the `user` table). Back up `instance/techverse.db` first.
 
 ## Testing

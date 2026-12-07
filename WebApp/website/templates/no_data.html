@@ -8,13 +8,9 @@
       <h1>No job data loaded yet</h1>
     </header>
     <p>The database has been created but the job data has not been imported. From the <code>WebApp</code> folder run:</p>
-<pre><code>flask --app website populate-db
-flask --app website populate-dbDashboard
-flask --app website populate-dbDashboardProgLang
-flask --app website populate-associationRules
-flask --app website populate-associationProgLang
-flask --app website populateFrequentItemsets</code></pre>
-    <p>Then reload this page. See <code>WebApp/RUNNING.md</code> for details.</p>
+    <p><code>uv run flask --app website seed</code></p>
+    <p>(Without uv: <code>flask --app website seed</code> in the activated virtual environment.)
+      Then reload this page. See <code>WebApp/RUNNING.md</code> for details.</p>
   </div>
 </div>
 

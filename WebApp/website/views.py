@@ -73,7 +73,7 @@ def is_chat_enabled():
 def inject_chat_enabled():
     return {'chat_enabled': current_user.is_authenticated and is_chat_enabled()}
 
-# Pages that work without the job data; every other page needs `flask populate-*` to have been run.
+# Pages that work without the job data; every other page needs `flask seed` to have been run.
 NO_DATA_NEEDED = {'views.profile', 'views.update_profile', 'views.update_social_links', 'views.chat',
                   'views.show_details'}
 

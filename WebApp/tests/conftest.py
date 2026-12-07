@@ -141,6 +141,31 @@ def empty_app(template_dbs, tmp_path):
 
 
 @pytest.fixture
+def make_cli_app(template_dbs, tmp_path):
+    """Build a fresh app on an empty DB copy *after* the caller has patched models.
+
+    create_app() imports the loaders and path constants from website.models at call time, so patches to
+    those module attributes must be in place before the app is built.
+    """
+    built = []
+
+    def _build():
+        db_file = tmp_path / f"cli{len(built)}.db"
+        shutil.copy(template_dbs["empty"], db_file)
+        static_dir = tmp_path / f"cli_static{len(built)}"
+        static_dir.mkdir()
+        app = _make_app(db_file, static_dir)
+        built.append(app)
+        return app
+
+    yield _build
+    for app in built:
+        with app.app_context():
+            db.session.remove()
+            db.engine.dispose()
+
+
+@pytest.fixture
 def client(app):
     return app.test_client()
 

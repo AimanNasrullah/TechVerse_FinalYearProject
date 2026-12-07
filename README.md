@@ -29,11 +29,9 @@ Needs [uv](https://docs.astral.sh/uv/getting-started/installation/) (it installs
 ```powershell
 cd WebApp
 uv sync
-uv run flask --app website db upgrade
-uv run flask --app website populate-db; uv run flask --app website populate-dbDashboard
-uv run flask --app website populate-dbDashboardProgLang; uv run flask --app website populate-associationRules
-uv run flask --app website populate-associationProgLang; uv run flask --app website populateFrequentItemsets
-uv run python main.py   # http://127.0.0.1:5000, then sign up
+uv run flask --app website db upgrade   # create the database
+uv run flask --app website seed         # load the job data (safe to re-run; --reset reloads)
+uv run python main.py                   # http://127.0.0.1:5000, then sign up
 ```
 
 Full instructions (pip too), configuration and troubleshooting: [`WebApp/RUNNING.md`](WebApp/RUNNING.md).
@@ -58,7 +56,7 @@ All settings are optional environment variables (or `WebApp/.env`, see
 
 ```powershell
 cd WebApp
-uv run python -m pytest          # 529 tests, ~80 s, no network, 99% coverage of website/
+uv run python -m pytest          # 543 tests, ~80 s, no network, 99% coverage of website/
 ```
 
 Plus an end-to-end smoke check, a live HTTP crawler and a real-browser check (headless Edge/Chrome) in
@@ -76,7 +74,7 @@ included for educational purposes only.
 ## Project layout
 
 ```
-DATA/                  CSV data loaded by the populate-* commands
+DATA/                  CSV data loaded by `flask seed`
 WebApp/main.py         entry point (dev server)
 WebApp/pyproject.toml  dependencies (uv.lock pins them; requirements*.txt are generated for pip)
 WebApp/website/        Flask app: views.py, auth.py, models.py, config.py, templates/, static/

@@ -1061,11 +1061,11 @@ def empty_auth_client(empty_app):
 
 @pytest.mark.parametrize("path", DATA_PAGES)
 def test_pages_without_job_data_explain_how_to_load_it(empty_auth_client, path):
-    # Schema exists (flask db upgrade) but populate-* has not run: no 500s, a clear instruction instead.
+    # Schema exists (flask db upgrade) but `flask seed` has not run: no 500s, a clear instruction instead.
     resp = empty_auth_client.get(path)
     assert resp.status_code == 503
     assert "No job data loaded yet" in _text(resp)
-    assert "populate-db" in _text(resp)
+    assert "uv run flask --app website seed" in _text(resp)
 
 
 @pytest.mark.parametrize("path", ["/profile", "/show_details"])

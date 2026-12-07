@@ -9,8 +9,15 @@
   package, not only the direct dependencies, so pip installs exactly the tested set.
 - Troubleshooting for Windows Application Control extended to uv (pure-Python SQLAlchemy, blocked `flask.exe`
   launcher, system Python).
+- New `flask --app website seed` command loads all six data tables in one step and prints their row counts.
+  It is safe to re-run (tables that already have rows are skipped); `--reset` reloads the data tables in place,
+  one transaction per table, and keeps user accounts. Missing schema or CSV files are reported before anything
+  changes. The six `populate-*` commands still work. Fresh setup is now `uv sync`, `db upgrade`, `seed`.
+- The "No job data loaded yet" page shows the single `seed` command; the command text was nearly invisible
+  (dark on dark) and is now readable.
 
 ### Testing
+- Tests for `flask seed` (100% coverage of `website/seed.py`).
 - Fixed a flaky login test that compared whole pages including the per-second CSRF token timestamp.
 
 ## 1.0.0 (2026-12-07)

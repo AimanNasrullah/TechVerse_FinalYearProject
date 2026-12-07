@@ -46,6 +46,10 @@ def create_app(test_config=None):
     def load_user(id):
       return db.session.get(User, int(id))  # telling flask what user we're looking for using user id
 
+    from .seed import seed_command
+    app.cli.add_command(seed_command)  # `flask seed`: loads every data table, safe to repeat
+
+    # Single-table loaders kept for compatibility; each appends, so running one twice duplicates rows.
     from .models import populate_database, csv_file_path, populateDashboardProgLang, dashboardProgLang_filePath, populateDashboard, dashboardFilePath, populateAssociationProgLang ,associationProgLangFilePath, populateAssociationRules,associationFilePath, frequentItemsetsFilePath,populateFrequentItemsets
     @app.cli.command("populate-db")   # only run if run in terminal
     def populate_db_command():
