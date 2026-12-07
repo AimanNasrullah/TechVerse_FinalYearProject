@@ -3,7 +3,7 @@
 Usage (from WebApp/):
     python scripts/smoke_check.py [--skip-populate] [--fast]
 
---skip-populate  do not load the CSV files (pages will render with empty tables)
+--skip-populate  do not load the CSV files (the dashboard needs data, so "GET /" will fail)
 --fast           load only the first 300 rows of DataAfterCleanAndPreprocess.csv
 """
 import argparse
@@ -116,6 +116,12 @@ def main():
 
     if app is None:
         return finish()
+
+    @check("flask db upgrade (empty DB)", required=True)
+    def _upgrade():
+        from flask_migrate import upgrade
+        with app.app_context():
+            upgrade()
 
     if args.skip_populate:
         print("[SKIP] CSV population (--skip-populate)")
