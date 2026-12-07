@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Setup
+- Managed with uv: `WebApp/pyproject.toml` (same pinned dependencies, dev tools in a `dev` group), `uv.lock`
+  and `.python-version` (3.14). `uv sync` creates the environment; `uv run ...` runs commands in it.
+- `requirements.txt` / `requirements-dev.txt` are now generated from `uv.lock` with `uv export` and pin every
+  package, not only the direct dependencies, so pip installs exactly the tested set.
+- Troubleshooting for Windows Application Control extended to uv (pure-Python SQLAlchemy, blocked `flask.exe`
+  launcher, system Python).
+
+### Testing
+- Fixed a flaky login test that compared whole pages including the per-second CSRF token timestamp.
+
 ## 1.0.0 (2026-12-07)
 
 First release of the revived 2024 final-year project.

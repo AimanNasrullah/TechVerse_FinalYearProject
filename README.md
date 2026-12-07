@@ -24,19 +24,19 @@ Jinja2 templates with Chart.js and Plotly.js.
 
 ## Quick start
 
+Needs [uv](https://docs.astral.sh/uv/getting-started/installation/) (it installs Python 3.14 if missing).
+
 ```powershell
 cd WebApp
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-$env:FLASK_APP = "website"
-flask db upgrade
-flask populate-db; flask populate-dbDashboard; flask populate-dbDashboardProgLang
-flask populate-associationRules; flask populate-associationProgLang; flask populateFrequentItemsets
-python main.py          # http://127.0.0.1:5000, then sign up
+uv sync
+uv run flask --app website db upgrade
+uv run flask --app website populate-db; uv run flask --app website populate-dbDashboard
+uv run flask --app website populate-dbDashboardProgLang; uv run flask --app website populate-associationRules
+uv run flask --app website populate-associationProgLang; uv run flask --app website populateFrequentItemsets
+uv run python main.py   # http://127.0.0.1:5000, then sign up
 ```
 
-Full instructions (bash too), configuration and troubleshooting: [`WebApp/RUNNING.md`](WebApp/RUNNING.md).
+Full instructions (pip too), configuration and troubleshooting: [`WebApp/RUNNING.md`](WebApp/RUNNING.md).
 
 ## Configuration
 
@@ -58,8 +58,7 @@ All settings are optional environment variables (or `WebApp/.env`, see
 
 ```powershell
 cd WebApp
-pip install -r requirements-dev.txt
-python -m pytest                 # 529 tests, ~80 s, no network, 99% coverage of website/
+uv run python -m pytest          # 529 tests, ~80 s, no network, 99% coverage of website/
 ```
 
 Plus an end-to-end smoke check, a live HTTP crawler and a real-browser check (headless Edge/Chrome) in
@@ -79,6 +78,7 @@ included for educational purposes only.
 ```
 DATA/                  CSV data loaded by the populate-* commands
 WebApp/main.py         entry point (dev server)
+WebApp/pyproject.toml  dependencies (uv.lock pins them; requirements*.txt are generated for pip)
 WebApp/website/        Flask app: views.py, auth.py, models.py, config.py, templates/, static/
 WebApp/migrations/     Alembic migrations (flask db upgrade)
 WebApp/tests/          pytest suite and 50-row fixture CSVs
