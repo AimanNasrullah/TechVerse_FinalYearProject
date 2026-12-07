@@ -1,45 +1,89 @@
-# Secrets
+# ---------------------------------------------------------------------------
+# Whitelist at the repo root: everything is ignored unless listed here.
+# Research artefacts (notebooks, Scraping/, demoWebiste/, JupyterNoteCode/, try/,
+# NOTES/, Documentation/, chromedriver-win64/, demo/, root static/, root home.html,
+# scratch .txt notes, req.txt, outputFilePath, try.csv, *.pdf, *.mp4 ...) stay on
+# disk but are never tracked.
+# ---------------------------------------------------------------------------
+/*
+!/.gitignore
+!/.gitattributes
+!/PLAN.md
+!/README.md
+!/LICENSE
+!/.github/
+!/WebApp/
+!/DATA/
+
+# DATA/: only the CSVs the app loads (see WebApp/website/models.py)
+/DATA/*
+!/DATA/DataAfterCleanAndPreprocess.csv
+!/DATA/new_df_dashboard.csv
+!/DATA/new_df_dashboard_programmingLanguage.csv
+!/DATA/newAssociationRules.csv
+!/DATA/new_associationRulesProgLang.csv
+!/DATA/newFrequentItemsets.csv
+
+# ---------------------------------------------------------------------------
+# Rules below apply everywhere (including inside WebApp/ and .github/)
+# ---------------------------------------------------------------------------
+
+# Secrets (keep the template)
 .env
 *.env
+.env.*
+!.env.example
+!*.env.example
 
 # Virtual environments
-**/.venv/
-**/env/
-**/venv/
+.venv/
+venv/
+env/
+ENV/
 
 # Python / Jupyter
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+build/
+dist/
 .ipynb_checkpoints/
+
+# Test / coverage caches
 .pytest_cache/
 .coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
 
-# Databases and user uploads
+# Databases and runtime state
 *.db
+*.sqlite
+*.sqlite3
 WebApp/instance/
+
+# Files the app generates at runtime (views.py)
+WebApp/website/static/wordcloud.png
+WebApp/website/static/Cmap.html
+WebApp/website/static/map.html
+
+# User uploads (auth.py saves into static/images/propic)
 WebApp/website/static/images/propic/*
 !WebApp/website/static/images/propic/default.png
 
-# Binaries, media, archives, personal documents
-chromedriver-win64/
-Documentation/
+# Large / personal files, anywhere
 *.mp4
 *.zip
 *.wbk
+*.log
 
-# Research artefacts not part of the revived app
-try/
-demoWebiste/
-outputFilePath
-try.csv
-Scraping/**/*.csv
-JupyterNoteCode/**/*.csv
-DATA/DataAfterPreprocess.csv
-DATA/jobstreet_scraped_data.csv
-demo/job_data_demo.csv
-
-# Notes files that contained config values
-req.txt
-
-# Editor
+# IDE folders
 .vscode/
+.idea/
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

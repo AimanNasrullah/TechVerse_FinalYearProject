@@ -4,7 +4,7 @@ from io import BytesIO
 from itertools import islice
 import os
 import re
-from flask import Blueprint, jsonify, render_template, request, flash, redirect,url_for, session,  current_app
+from flask import Blueprint, jsonify, render_template, request, flash, redirect,url_for, session,  current_app, abort
 from flask_login import login_required, current_user # current user function is if the user is logged in, it will give all the info about the user(name,notes,email etc)
 from matplotlib import pyplot as plt
 import numpy as np
@@ -846,6 +846,9 @@ def filter_and_recommend(user_preferences):
         'country_code', 'date', 'time', 'keyword'
     ])
 
+    if filtered_data.empty:
+        return pd.DataFrame()
+
     filtered_data = filtered_data.drop_duplicates(subset=[
         'company_name', 'keyword', 'teaser', 'states', 'job_title'
     ])
@@ -961,6 +964,9 @@ def jobDetails(id):
         JobDetail.time,
         JobDetail.keyword
     ).filter(JobDetail.id == id).first()
+
+    if query is None:
+        abort(404)
 
     # Convert result to a dictionary to pass to the template
     job_details = {
@@ -1234,17 +1240,15 @@ def create_network_graph():
             size=10,
             colorbar=dict(
                 thickness=15,
-                title='Node Connections',
-                xanchor='left',
-                titleside='right'
+                title=dict(text='Node Connections', side='right'),
+                xanchor='left'
             ),
             line_width=2),
         name='nodes')
 
     fig = go.Figure(data=[edge_trace, node_trace],
                     layout=go.Layout(
-                        title='Relationships Between skills in Frequent Itemsets',
-                        titlefont_size=16,
+                        title=dict(text='Relationships Between skills in Frequent Itemsets', font=dict(size=16)),
                         showlegend=False,
                         hovermode='closest',
                         margin=dict(b=20, l=5, r=5, t=40),
@@ -1415,6 +1419,9 @@ def profile():
 @login_required
 def update_details():
     user_details = userDetails.query.filter_by(user_id=current_user.id).first()
+    if user_details is None:
+        flash('Please set up your details first.', category='error')
+        return redirect(url_for('views.details'))
     
     datadf = jobDetailsQueryToDF()
     dataSubclass = datadf.groupby('subclass_description').size().reset_index()['subclass_description'].tolist()
@@ -1461,7 +1468,7 @@ def update_details():
         db.session.commit()
         flash('Details Updated!', category='success')
         
-    return render_template('UpdateDetails.html', user=current_user, user_details=user_details, dataSubclass=dataSubclass, dataRole=dataRole, keywords=keywords)
+    return render_template('updateDetails.html', user=current_user, user_details=user_details, dataSubclass=dataSubclass, dataRole=dataRole, keywords=keywords)
 
 
 @views.route('/mencuba', methods=['GET', 'POST'])

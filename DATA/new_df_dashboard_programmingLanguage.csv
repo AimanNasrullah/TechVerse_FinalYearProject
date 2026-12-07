@@ -1,0 +1,1881 @@
+,keyword,low_salary,high_salary,ave_salary,count
+3327,sql,0.0,0.0,0.0,10
+1353,c,0.0,0.0,0.0,6
+90,abap,0.0,0.0,0.0,6
+3025,java,0.0,0.0,0.0,5
+1631,c,0.0,0.0,0.0,5
+2102,"css, html, javascript",0.0,0.0,0.0,4
+399,"json, php",0.0,0.0,0.0,4
+3048,"java, python, sql",0.0,0.0,0.0,4
+1321,sql,0.0,0.0,0.0,4
+3271,"python, sql",0.0,0.0,0.0,4
+1846,python,0.0,0.0,0.0,3
+1305,sql,0.0,0.0,0.0,3
+2067,"css, html, javascript, jquery, php",4000.0,5000.0,4500.0,3
+296,"c#, html, java, javascript, json, powershell, sql, vb, xml",0.0,0.0,0.0,3
+911,"c#, java, javascript",0.0,0.0,0.0,3
+823,"c, c++, cobol, java",0.0,0.0,0.0,3
+2701,sql,0.0,0.0,0.0,3
+1609,"c, css, html, java, javascript",0.0,0.0,0.0,3
+1357,"c#, c++",0.0,0.0,0.0,3
+1635,c,0.0,0.0,0.0,3
+1607,"c, css, html, javascript",0.0,0.0,0.0,2
+2094,"css, html, javascript, php",0.0,0.0,0.0,2
+1513,"c#, sql",0.0,0.0,0.0,2
+865,"php, python, sql",0.0,0.0,0.0,2
+537,"c#, css, html, java, javascript, jquery, python, xml",0.0,0.0,0.0,2
+1509,"c#, python, sql",0.0,0.0,0.0,2
+1444,"c#, html, sql, vb",4500.0,5500.0,5000.0,2
+1109,c#,0.0,0.0,0.0,2
+1110,"c#, c++, java",0.0,0.0,0.0,2
+2900,sql,0.0,0.0,0.0,2
+397,"reactjs, sql",0.0,0.0,0.0,2
+1593,"c, c++, oop",0.0,0.0,0.0,2
+1592,"c, c++, oop",0.0,0.0,0.0,2
+785,java,0.0,0.0,0.0,2
+791,sql,0.0,0.0,0.0,2
+1175,"java, sql",0.0,0.0,0.0,2
+1647,c,0.0,0.0,0.0,2
+243,java,0.0,0.0,0.0,2
+244,"bash, powershell, python",0.0,0.0,0.0,2
+3163,powershell,0.0,0.0,0.0,2
+1645,c,0.0,0.0,0.0,2
+1374,"c#, c++, html, java, sql",0.0,0.0,0.0,2
+1500,"c#, sql",0.0,0.0,0.0,2
+1870,powerbi,0.0,0.0,0.0,2
+554,"c#, css, html, sql",0.0,0.0,0.0,2
+1872,python,0.0,0.0,0.0,2
+1502,"c#, sql, vb",0.0,0.0,0.0,2
+471,"css, html, reactjs",3500.0,4500.0,4000.0,2
+1381,"c#, c++, java, reactjs, typescript",0.0,0.0,0.0,2
+1268,sql,0.0,0.0,0.0,2
+544,"c#, css, html, javascript, sql",0.0,0.0,0.0,2
+269,"css, html, java, javascript, reactjs, sql",0.0,0.0,0.0,2
+271,"css, html, javascript, typescript",0.0,0.0,0.0,2
+2906,"perl, sql",0.0,0.0,0.0,2
+1149,"php, python",37680.0,47100.0,42390.0,2
+1557,"c, c#, c++, python, vb",0.0,0.0,0.0,2
+345,"java, python, sql",0.0,0.0,0.0,2
+2321,java,47100.0,61230.0,54165.0,2
+711,"java, oop, python",0.0,0.0,0.0,2
+1949,java,0.0,0.0,0.0,2
+3038,"java, sql",0.0,0.0,0.0,2
+2066,"css, html, java, javascript",0.0,0.0,0.0,2
+2317,sql,0.0,0.0,0.0,2
+3039,java,0.0,0.0,0.0,2
+2240,sql,0.0,0.0,0.0,2
+2642,sql,0.0,0.0,0.0,2
+3365,vb,0.0,0.0,0.0,2
+1151,java,0.0,0.0,0.0,2
+3040,java,0.0,0.0,0.0,2
+3053,"java, sql",0.0,0.0,0.0,2
+722,jquery,0.0,0.0,0.0,2
+1531,"c++, java",0.0,0.0,0.0,2
+2058,"css, html, php",0.0,0.0,0.0,2
+1536,"c++, java, sql",0.0,0.0,0.0,2
+2306,"powershell, sql",0.0,0.0,0.0,2
+371,"javascript, python",0.0,0.0,0.0,2
+372,java,0.0,0.0,0.0,2
+2234,"java, python",0.0,0.0,0.0,2
+1649,"c, powerbi, sql",0.0,0.0,0.0,2
+1168,sql,0.0,0.0,0.0,2
+2249,sql,0.0,0.0,0.0,2
+517,"c#, html, java, javascript, sql, vb, xml",0.0,0.0,0.0,2
+2085,"css, html, java, javascript, php",0.0,0.0,0.0,2
+3095,python,0.0,0.0,0.0,2
+1925,"java, powershell, python, sql",0.0,0.0,0.0,2
+2082,"css, html, java, javascript",0.0,0.0,0.0,2
+1576,"c, c++, python",0.0,0.0,0.0,2
+1525,"c++, javascript, perl, sql",0.0,0.0,0.0,2
+1572,"c, c++, golang, python",0.0,0.0,0.0,2
+479,java,0.0,0.0,0.0,2
+329,"java, python, sql",0.0,0.0,0.0,2
+3335,sql,0.0,0.0,0.0,2
+726,typescript,0.0,0.0,0.0,2
+2230,"java, oop",0.0,0.0,0.0,2
+338,"bash, c#, html, javascript, powershell, python, sql, xml",0.0,0.0,0.0,2
+2172,sql,0.0,0.0,0.0,2
+143,java,0.0,0.0,0.0,2
+1018,"javascript, typescript",4500.0,4500.0,4500.0,2
+153,"bash, perl",0.0,0.0,0.0,2
+959,"powershell, python",0.0,0.0,0.0,2
+2678,python,0.0,0.0,0.0,2
+3242,sql,0.0,0.0,0.0,2
+2427,powershell,0.0,0.0,0.0,2
+1344,"c, powershell, python",0.0,0.0,0.0,2
+641,"java, python",0.0,0.0,0.0,2
+174,"java, python, sql",0.0,0.0,0.0,2
+2545,html,0.0,0.0,0.0,2
+2453,powerbi,0.0,0.0,0.0,2
+2452,sql,0.0,0.0,0.0,2
+1001,"golang, java, python, typescript",0.0,0.0,0.0,2
+116,abap,0.0,0.0,0.0,2
+1003,sql,0.0,0.0,0.0,2
+2686,sql,0.0,0.0,0.0,2
+980,"css, javascript, jquery",8000.0,12000.0,10000.0,2
+1200,"bash, python",0.0,0.0,0.0,2
+2994,"java, json, powershell, sql, xml",0.0,0.0,0.0,2
+223,"ajax, c, css, html, java, javascript, typescript",0.0,0.0,0.0,2
+918,"c#, javascript, jquery, sql, typescript",0.0,0.0,0.0,2
+2001,sql,0.0,0.0,0.0,2
+1451,"c#, java",0.0,0.0,0.0,2
+224,"ajax, css, html, java, sql",0.0,0.0,0.0,2
+563,"c#, java, json, sql, vb, xml",0.0,0.0,0.0,2
+1182,"bash, c, c#, c++, golang, java, python",0.0,0.0,0.0,2
+1449,"c#, oop, sql",0.0,0.0,0.0,2
+1854,python,0.0,0.0,0.0,2
+1497,c#,3800.0,3800.0,3800.0,2
+219,"ajax, c#, css, javascript, jquery, sql",0.0,0.0,0.0,2
+658,"css, html",4100.0,5900.0,5000.0,2
+1831,"java, json, oop, xml",0.0,0.0,0.0,2
+2281,java,0.0,0.0,0.0,2
+1651,c,0.0,0.0,0.0,2
+579,"c#, java, json, python, xml",0.0,0.0,0.0,2
+1355,c#,0.0,0.0,0.0,2
+425,"c#, css, html, typescript",0.0,0.0,0.0,2
+901,"python, sql",0.0,0.0,0.0,2
+905,"json, powershell",0.0,0.0,0.0,2
+1051,"python, sql",0.0,0.0,0.0,2
+463,"css, html, javascript, jquery, php",0.0,0.0,0.0,2
+1655,c,0.0,0.0,0.0,2
+2856,java,0.0,0.0,0.0,2
+231,"ajax, css, html, java, javascript, json, xml",0.0,0.0,0.0,2
+2668,"php, sql",0.0,0.0,0.0,2
+1073,python,56520.0,65940.0,61230.0,2
+1284,sql,0.0,0.0,0.0,2
+2253,sql,0.0,0.0,0.0,1
+2254,sql,4500.0,5500.0,5000.0,1
+2251,sql,0.0,0.0,0.0,1
+2262,sql,0.0,0.0,0.0,1
+2259,sql,0.0,0.0,0.0,1
+2250,sql,0.0,0.0,0.0,1
+2258,sql,0.0,0.0,0.0,1
+2205,sql,78155.0,88155.0,83155.0,1
+2194,"java, sql",0.0,0.0,0.0,1
+2195,"python, sql",0.0,0.0,0.0,1
+2201,sql,0.0,0.0,0.0,1
+2202,sql,0.0,0.0,0.0,1
+2203,sql,0.0,0.0,0.0,1
+2185,"java, sql",0.0,0.0,0.0,1
+2184,"java, javascript, sql",0.0,0.0,0.0,1
+2169,sql,0.0,0.0,0.0,1
+2170,sql,4500.0,6500.0,5500.0,1
+2171,sql,0.0,0.0,0.0,1
+2175,"java, python, sql",0.0,0.0,0.0,1
+2182,"powershell, sql",0.0,0.0,0.0,1
+2177,sql,7500.0,11250.0,9375.0,1
+2178,"java, sql",0.0,0.0,0.0,1
+2179,java,75360.0,94200.0,84780.0,1
+2180,sql,0.0,0.0,0.0,1
+2181,"javascript, python",0.0,0.0,0.0,1
+2204,sql,0.0,0.0,0.0,1
+2207,"java, xml",0.0,0.0,0.0,1
+2227,"java, sql",47100.0,70650.0,58875.0,1
+2228,"java, json, sql, xml",0.0,0.0,0.0,1
+2229,"java, powershell, python, sql",0.0,0.0,0.0,1
+2231,"java, python, sql",6000.0,8000.0,7000.0,1
+2232,"java, reactjs",3500.0,5000.0,4250.0,1
+2233,"java, oop",10000.0,15000.0,12500.0,1
+2235,"javascript, typescript",28260.0,37680.0,32970.0,1
+2236,"php, python, sql",10000.0,15000.0,12500.0,1
+2237,"powerbi, python, sql",0.0,0.0,0.0,1
+2238,sql,0.0,0.0,0.0,1
+2239,php,0.0,0.0,0.0,1
+2243,"python, sql",0.0,0.0,0.0,1
+2225,"powerbi, powershell",0.0,0.0,0.0,1
+2224,"python, sql",0.0,0.0,0.0,1
+2223,"php, python",0.0,0.0,0.0,1
+2267,sql,0.0,0.0,0.0,1
+2208,"java, sql, vb",0.0,0.0,0.0,1
+2209,sql,0.0,0.0,0.0,1
+2210,sql,0.0,0.0,0.0,1
+2211,sql,3500.0,5250.0,4375.0,1
+2222,"html, php, sql, vb",3500.0,4000.0,3750.0,1
+2218,java,3500.0,5000.0,4250.0,1
+2219,sql,0.0,0.0,0.0,1
+2220,python,0.0,0.0,0.0,1
+2221,sql,0.0,0.0,0.0,1
+2266,sql,0.0,0.0,0.0,1
+2268,python,0.0,0.0,0.0,1
+2393,"javascript, php",5000.0,7500.0,6250.0,1
+2395,"java, perl, sql",0.0,0.0,0.0,1
+2396,java,0.0,0.0,0.0,1
+2371,"java, javascript",0.0,0.0,0.0,1
+2372,"javascript, php",0.0,0.0,0.0,1
+2377,"java, perl, xml",0.0,0.0,0.0,1
+2381,vb,0.0,0.0,0.0,1
+2440,"java, php, python",3500.0,5100.0,4300.0,1
+2433,sql,3500.0,4700.0,4100.0,1
+2436,"java, json, xml",0.0,0.0,0.0,1
+2437,"java, json, python",0.0,0.0,0.0,1
+2438,java,0.0,0.0,0.0,1
+2439,"java, oop, sql, typescript",5000.0,5500.0,5250.0,1
+2441,"java, sql",0.0,0.0,0.0,1
+2442,"javascript, oop",0.0,0.0,0.0,1
+2443,"powerbi, sql",0.0,0.0,0.0,1
+2444,"powerbi, sql",0.0,0.0,0.0,1
+2447,sql,6000.0,9000.0,7500.0,1
+2451,"python, sql",0.0,0.0,0.0,1
+2430,powershell,0.0,0.0,0.0,1
+2424,"python, sql",0.0,0.0,0.0,1
+2426,"golang, python, typescript",0.0,0.0,0.0,1
+2269,"python, sql",0.0,0.0,0.0,1
+2300,"html, javascript, php, sql",0.0,0.0,0.0,1
+2292,sql,3000.0,4500.0,3750.0,1
+2293,"html, java, javascript, xml",5000.0,7500.0,6250.0,1
+2294,"html, java, javascript, xml",0.0,0.0,0.0,1
+2296,"java, oop",0.0,0.0,0.0,1
+2297,"html, java, javascript, sql, xml",0.0,0.0,0.0,1
+2298,sql,0.0,0.0,0.0,1
+2299,"java, sql",4000.0,6000.0,5000.0,1
+2301,sql,0.0,0.0,0.0,1
+2302,"powershell, sql",0.0,0.0,0.0,1
+2303,sql,0.0,0.0,0.0,1
+2305,"powershell, sql",0.0,0.0,0.0,1
+2307,"java, javascript, jquery, json, sql",4000.0,6000.0,5000.0,1
+2290,"java, sql",0.0,0.0,0.0,1
+2289,java,0.0,0.0,0.0,1
+2288,"java, sql",0.0,0.0,0.0,1
+2270,"python, sql",0.0,0.0,0.0,1
+2272,"java, sql",0.0,0.0,0.0,1
+2273,"java, sql",0.0,0.0,0.0,1
+2274,"java, sql",0.0,0.0,0.0,1
+2275,java,8000.0,8000.0,8000.0,1
+2276,sql,0.0,0.0,0.0,1
+2277,"java, sql",0.0,0.0,0.0,1
+2278,vb,0.0,0.0,0.0,1
+2279,sql,0.0,0.0,0.0,1
+2280,sql,0.0,0.0,0.0,1
+2284,"html, sql",0.0,0.0,0.0,1
+2285,"java, sql",0.0,0.0,0.0,1
+2287,java,0.0,0.0,0.0,1
+2166,"powerbi, python, sql",0.0,0.0,0.0,1
+2338,sql,0.0,0.0,0.0,1
+2343,"golang, python",5000.0,7000.0,6000.0,1
+2344,"python, sql",0.0,0.0,0.0,1
+2354,"java, sql",0.0,0.0,0.0,1
+2337,sql,4000.0,6000.0,5000.0,1
+2319,"html, java, javascript, sql",0.0,0.0,0.0,1
+2320,"java, sql",3925.0,5102.5,4513.75,1
+2326,sql,3000.0,4000.0,3500.0,1
+2328,java,0.0,0.0,0.0,1
+2329,"javascript, powershell",0.0,0.0,0.0,1
+2167,"java, javascript, php, python",0.0,0.0,0.0,1
+2111,"css, javascript, xml",10000.0,15000.0,12500.0,1
+1899,cobol,0.0,0.0,0.0,1
+1865,"java, sql",0.0,0.0,0.0,1
+1866,sql,0.0,0.0,0.0,1
+1873,sql,0.0,0.0,0.0,1
+1881,"powershell, python",0.0,0.0,0.0,1
+1860,cobol,0.0,0.0,0.0,1
+1942,"cobol, java, sql",0.0,0.0,0.0,1
+1943,"cobol, sql",0.0,0.0,0.0,1
+1944,cobol,0.0,0.0,0.0,1
+1945,cobol,0.0,0.0,0.0,1
+1946,"css, jquery, python, vuejs",0.0,0.0,0.0,1
+1947,"css, html, javascript",5000.0,7000.0,6000.0,1
+1952,javascript,0.0,0.0,0.0,1
+1954,"css, html, javascript, php, sql",6000.0,9000.0,7500.0,1
+1955,php,0.0,0.0,0.0,1
+1956,sql,0.0,0.0,0.0,1
+1959,"css, html, javascript, php",3000.0,3000.0,3000.0,1
+1960,"css, html, javascript, jquery, php, sql",4000.0,5500.0,4750.0,1
+1962,sql,0.0,0.0,0.0,1
+1937,"css, html, javascript, typescript",0.0,0.0,0.0,1
+1923,sql,0.0,0.0,0.0,1
+1927,sql,6000.0,8000.0,7000.0,1
+1930,powershell,0.0,0.0,0.0,1
+1931,sql,0.0,0.0,0.0,1
+1933,python,0.0,0.0,0.0,1
+1935,"java, python",0.0,0.0,0.0,1
+1859,cobol,0.0,0.0,0.0,1
+1797,"html, javascript",6000.0,9000.0,7500.0,1
+1796,sql,3000.0,4200.0,3600.0,1
+1798,java,6000.0,9000.0,7500.0,1
+1800,"javascript, sql",3500.0,5000.0,4250.0,1
+1785,python,0.0,0.0,0.0,1
+1767,"java, sql",1300.0,1500.0,1400.0,1
+1775,java,0.0,0.0,0.0,1
+1779,"css, html, javascript",5000.0,7000.0,6000.0,1
+1858,cobol,0.0,0.0,0.0,1
+1838,"java, javascript, python, typescript",37680.0,51810.0,44745.0,1
+1839,golang,5500.0,8000.0,6750.0,1
+1841,"javascript, typescript",0.0,0.0,0.0,1
+1842,sql,0.0,0.0,0.0,1
+1844,python,0.0,0.0,0.0,1
+1847,python,3500.0,5000.0,4250.0,1
+1849,"javascript, typescript",10000.0,12000.0,11000.0,1
+1850,"java, sql",47100.0,75360.0,61230.0,1
+1851,"java, python",0.0,0.0,0.0,1
+1853,python,47100.0,84780.0,65940.0,1
+1855,oop,0.0,0.0,0.0,1
+1856,oop,0.0,0.0,0.0,1
+1857,cobol,0.0,0.0,0.0,1
+1835,sql,0.0,0.0,0.0,1
+1834,"java, sql",0.0,0.0,0.0,1
+1814,java,8000.0,12000.0,10000.0,1
+1815,"html, javascript, jquery, typescript",4000.0,6000.0,5000.0,1
+1820,"python, sql",0.0,0.0,0.0,1
+1822,python,0.0,0.0,0.0,1
+1823,"golang, python, typescript",3500.0,5000.0,4250.0,1
+1827,"css, html, javascript, python",5300.0,7900.0,6600.0,1
+1828,"css, html, java, jquery, sql",8000.0,10000.0,9000.0,1
+1829,"powershell, sql",471000.0,706500.0,588750.0,1
+1830,sql,0.0,0.0,0.0,1
+2092,"css, html, javascript, json",0.0,0.0,0.0,1
+2093,"css, html, javascript, php",0.0,0.0,0.0,1
+2095,"css, html, javascript",3500.0,4500.0,4000.0,1
+2096,"css, html, javascript, php",3000.0,4500.0,3750.0,1
+2097,"css, html, javascript, php",0.0,0.0,0.0,1
+2098,"css, html, javascript, oop, php",0.0,0.0,0.0,1
+2099,"css, html, javascript, python",0.0,0.0,0.0,1
+2100,"css, html, javascript",3800.0,4800.0,4300.0,1
+2101,"css, html, javascript",0.0,0.0,0.0,1
+2103,"css, html, javascript",0.0,0.0,0.0,1
+2114,javascript,0.0,0.0,0.0,1
+2104,"css, html, jquery",7500.0,11000.0,9250.0,1
+2105,"css, html, php, sql",3500.0,5000.0,4250.0,1
+2106,"css, html, php",5000.0,7000.0,6000.0,1
+2107,"css, html, php, sql",0.0,0.0,0.0,1
+2108,"css, html, php",0.0,0.0,0.0,1
+2109,"css, html, php",600.0,900.0,750.0,1
+2110,"css, java, javascript, sql",0.0,0.0,0.0,1
+2112,"css, php",0.0,0.0,0.0,1
+2091,"css, html, javascript, jquery",4500.0,6500.0,5500.0,1
+2090,"css, html, javascript, jquery",0.0,0.0,0.0,1
+2089,"css, html, javascript, jquery, php",4000.0,6000.0,5000.0,1
+2088,"css, html, javascript, jquery, php",0.0,0.0,0.0,1
+2068,"css, html, javascript, jquery, php",0.0,0.0,0.0,1
+2069,"css, html, javascript, typescript",8000.0,12000.0,10000.0,1
+2070,"css, html, javascript",3400.0,5000.0,4200.0,1
+2071,"css, html, javascript",6000.0,8000.0,7000.0,1
+2072,"css, html, javascript",14000.0,20000.0,17000.0,1
+2073,"css, javascript, php, python, typescript",6700.0,10000.0,8350.0,1
+2074,"css, javascript",0.0,0.0,0.0,1
+2075,"css, html, javascript, reactjs",0.0,0.0,0.0,1
+2076,"css, html, javascript, jquery",0.0,0.0,0.0,1
+2077,"css, html",0.0,0.0,0.0,1
+2078,"css, html, java, javascript, jquery",0.0,0.0,0.0,1
+2079,"css, html, javascript, reactjs",0.0,0.0,0.0,1
+2080,"css, html, javascript, reactjs",0.0,0.0,0.0,1
+2081,"css, html, java, javascript",3500.0,4500.0,4000.0,1
+2083,"css, html, java, javascript, jquery, json, oop, python, sql, xml",0.0,0.0,0.0,1
+2084,"css, html, java, javascript, reactjs",6500.0,9000.0,7750.0,1
+2086,"css, html, java, javascript, php",0.0,0.0,0.0,1
+2087,"css, html, java, javascript",1000.0,1500.0,1250.0,1
+2113,css,0.0,0.0,0.0,1
+1966,"java, python, sql",6000.0,7500.0,6750.0,1
+2138,"java, python",8000.0,12000.0,10000.0,1
+2121,sql,0.0,0.0,0.0,1
+2122,sql,0.0,0.0,0.0,1
+2130,python,7000.0,7500.0,7250.0,1
+2132,"powershell, python",0.0,0.0,0.0,1
+2065,"css, golang, html, java, python",0.0,0.0,0.0,1
+2064,"css, html, javascript",4000.0,5500.0,4750.0,1
+2063,"css, html, reactjs, vuejs",6000.0,9000.0,7500.0,1
+2002,"java, python, xml",0.0,0.0,0.0,1
+1994,sql,0.0,0.0,0.0,1
+1997,sql,3800.0,5300.0,4550.0,1
+1998,"java, javascript, xml",0.0,0.0,0.0,1
+1999,"html, java, json, sql, xml",0.0,0.0,0.0,1
+2000,sql,0.0,0.0,0.0,1
+2062,"css, html, javascript",3000.0,4500.0,3750.0,1
+2005,powerbi,0.0,0.0,0.0,1
+1989,sql,0.0,0.0,0.0,1
+1967,"html, java",0.0,0.0,0.0,1
+1968,java,8500.0,10000.0,9250.0,1
+1972,"java, python",0.0,0.0,0.0,1
+1976,sql,0.0,0.0,0.0,1
+1979,sql,0.0,0.0,0.0,1
+1986,"python, sql",3000.0,4000.0,3500.0,1
+2040,"css, html, javascript, php",6000.0,8000.0,7000.0,1
+2042,"css, html, javascript",3000.0,3500.0,3250.0,1
+2043,"css, html, javascript, php",3800.0,5500.0,4650.0,1
+2044,"css, html, javascript",0.0,0.0,0.0,1
+2045,"css, html, javascript, php",750.0,800.0,775.0,1
+2046,"css, golang, html, java, python",12000.0,18000.0,15000.0,1
+2047,"css, html, javascript, reactjs, sql",3333.0,5000.0,4166.5,1
+2048,"css, html",4500.0,5500.0,5000.0,1
+2049,"css, html, javascript, php",800.0,1000.0,900.0,1
+2050,"css, html, javascript, php",4000.0,6000.0,5000.0,1
+2051,"css, html, javascript, php",3000.0,4500.0,3750.0,1
+2052,"css, html, javascript, php",0.0,0.0,0.0,1
+2053,"css, html, javascript, php, xml",0.0,0.0,0.0,1
+2054,"css, html, javascript",0.0,0.0,0.0,1
+2055,"css, html, jquery, json, xml",6000.0,8500.0,7250.0,1
+2056,"css, html, jquery, reactjs",0.0,0.0,0.0,1
+2057,"css, html",0.0,0.0,0.0,1
+2059,"css, sql",3500.0,5200.0,4350.0,1
+2060,"css, html, java, javascript, python, sql",0.0,0.0,0.0,1
+2061,"css, html, java, javascript, python, sql",0.0,0.0,0.0,1
+2041,"css, html, javascript, php",28260.0,37680.0,32970.0,1
+2039,"css, html, javascript, php",5000.0,7000.0,6000.0,1
+2038,"css, html, javascript, python, sql",3000.0,4500.0,3750.0,1
+2022,python,10000.0,15000.0,12500.0,1
+2023,"css, java, jquery, sql, xml",0.0,0.0,0.0,1
+2024,"css, html, javascript, jquery, python",0.0,0.0,0.0,1
+2025,"css, html, java, javascript, sql",9000.0,13500.0,11250.0,1
+2026,"css, html, javascript, php",7500.0,10500.0,9000.0,1
+2027,"css, html, java, reactjs, sql",0.0,0.0,0.0,1
+2028,"css, html, javascript, jquery",5500.0,7500.0,6500.0,1
+2029,"css, html, javascript, php",8000.0,12000.0,10000.0,1
+2030,"css, javascript, jquery, reactjs, sql, typescript",0.0,0.0,0.0,1
+2031,"css, html, java, php",0.0,0.0,0.0,1
+2032,"css, html, javascript, jquery, php",9000.0,13000.0,11000.0,1
+2033,"css, java, json, php, sql, xml",0.0,0.0,0.0,1
+2034,"css, html, json, powerbi, python, sql, typescript, xml",8000.0,12000.0,10000.0,1
+2035,"css, java, vuejs",0.0,0.0,0.0,1
+2036,"css, html, java, jquery, reactjs, sql",0.0,0.0,0.0,1
+2037,"css, html, java, javascript, sql",0.0,0.0,0.0,1
+2456,python,8000.0,12000.0,10000.0,1
+3011,powershell,0.0,0.0,0.0,1
+3014,java,4500.0,6300.0,5400.0,1
+3015,java,10000.0,15000.0,12500.0,1
+3016,sql,0.0,0.0,0.0,1
+3021,sql,0.0,0.0,0.0,1
+3026,java,700.0,800.0,750.0,1
+3027,java,5887.5,7850.0,6868.75,1
+3028,java,70650.0,94200.0,82425.0,1
+3029,java,84780.0,103620.0,94200.0,1
+3007,sql,0.0,0.0,0.0,1
+3031,java,12000.0,14000.0,13000.0,1
+2995,"javascript, sql",0.0,0.0,0.0,1
+2986,"perl, python",0.0,0.0,0.0,1
+2998,powershell,0.0,0.0,0.0,1
+3030,"java, javascript, sql, xml",0.0,0.0,0.0,1
+3032,"java, sql, vb",0.0,0.0,0.0,1
+3073,"jquery, php",0.0,0.0,0.0,1
+3065,json,0.0,0.0,0.0,1
+3066,python,2000.0,2500.0,2250.0,1
+3074,"jquery, php",4500.0,6500.0,5500.0,1
+3075,"json, sql",0.0,0.0,0.0,1
+3076,"json, xml",0.0,0.0,0.0,1
+3033,java,0.0,0.0,0.0,1
+3046,java,0.0,0.0,0.0,1
+3034,java,7500.0,11250.0,9375.0,1
+3035,java,0.0,0.0,0.0,1
+3036,"java, sql",0.0,0.0,0.0,1
+3037,"java, sql",0.0,0.0,0.0,1
+3041,java,0.0,0.0,0.0,1
+3042,"java, sql",7000.0,10000.0,8500.0,1
+3043,"java, sql",0.0,0.0,0.0,1
+3044,"java, sql",0.0,0.0,0.0,1
+3045,"java, perl, python, sql",0.0,0.0,0.0,1
+3047,"java, sql",8000.0,10000.0,9000.0,1
+3058,"javascript, typescript",0.0,0.0,0.0,1
+3049,java,0.0,0.0,0.0,1
+3050,java,0.0,0.0,0.0,1
+3051,"java, sql",0.0,0.0,0.0,1
+3052,java,0.0,0.0,0.0,1
+3054,"javascript, python",0.0,0.0,0.0,1
+3055,"javascript, php, typescript",0.0,0.0,0.0,1
+3056,"javascript, sql",0.0,0.0,0.0,1
+3057,"javascript, python",4000.0,6000.0,5000.0,1
+2909,sql,0.0,0.0,0.0,1
+3330,sql,5000.0,7000.0,6000.0,1
+2907,"python, sql",5.1025,25120.0,12562.55125,1
+2921,sql,0.0,0.0,0.0,1
+2922,sql,0.0,0.0,0.0,1
+2923,"html, java, javascript",0.0,0.0,0.0,1
+2924,"html, javascript, sql",0.0,0.0,0.0,1
+2925,"html, javascript, xml",0.0,0.0,0.0,1
+2926,"html, java, javascript, php",0.0,0.0,0.0,1
+2927,"html, java, javascript, python, xml",4500.0,6000.0,5250.0,1
+2928,"html, javascript, jquery",0.0,0.0,0.0,1
+2929,"html, javascript, php, sql",0.0,0.0,0.0,1
+2908,"python, sql",32970.0,56520.0,44745.0,1
+2931,php,7000.0,10000.0,8500.0,1
+2881,sql,3500.0,4500.0,4000.0,1
+2884,reactjs,6000.0,8000.0,7000.0,1
+2888,java,0.0,0.0,0.0,1
+2889,sql,0.0,0.0,0.0,1
+2893,"golang, java, javascript",47100.0,75360.0,61230.0,1
+2898,"powershell, python",0.0,0.0,0.0,1
+2901,sql,0.0,0.0,0.0,1
+2930,"html, javascript, php, sql, xml",0.0,0.0,0.0,1
+2980,sql,0.0,0.0,0.0,1
+2968,powershell,6500.0,9500.0,8000.0,1
+2974,"java, reactjs",0.0,0.0,0.0,1
+2975,"java, vb",0.0,0.0,0.0,1
+3329,sql,4800.0,7000.0,5900.0,1
+3328,sql,2500.0,3500.0,3000.0,1
+2939,"java, python",0.0,0.0,0.0,1
+2940,java,0.0,0.0,0.0,1
+2953,"python, sql",0.0,0.0,0.0,1
+3085,sql,0.0,0.0,0.0,1
+3226,python,0.0,0.0,0.0,1
+3304,sql,0.0,0.0,0.0,1
+3227,"oop, python",0.0,0.0,0.0,1
+3228,oop,0.0,0.0,0.0,1
+3229,php,0.0,0.0,0.0,1
+3234,sql,4000.0,6000.0,5000.0,1
+3305,sql,8000.0,12000.0,10000.0,1
+3196,sql,0.0,0.0,0.0,1
+3198,sql,0.0,0.0,0.0,1
+3211,php,1800.0,2600.0,2200.0,1
+3201,"sql, vb",3000.0,4200.0,3600.0,1
+3203,sql,0.0,0.0,0.0,1
+3204,python,10000.0,14000.0,12000.0,1
+3207,sql,0.0,0.0,0.0,1
+3087,sql,3500.0,4200.0,3850.0,1
+3267,python,62800.0,70257.5,66528.75,1
+3268,python,0.0,0.0,0.0,1
+3269,python,0.0,0.0,0.0,1
+3270,"python, sql",0.0,0.0,0.0,1
+3272,"python, sql",3000.0,4500.0,3750.0,1
+3273,python,2200.0,3300.0,2750.0,1
+3276,sql,0.0,0.0,0.0,1
+3291,sql,0.0,0.0,0.0,1
+3281,"sql, vb",3300.0,4950.0,4125.0,1
+3239,"perl, python",0.0,0.0,0.0,1
+3243,php,0.0,0.0,0.0,1
+3257,powerbi,4000.0,6000.0,5000.0,1
+3258,"powerbi, python, sql",0.0,0.0,0.0,1
+3259,"powerbi, python, sql",4400.0,6500.0,5450.0,1
+3260,"powerbi, sql",0.0,0.0,0.0,1
+3306,"sql, vb",0.0,0.0,0.0,1
+3114,sql,0.0,0.0,0.0,1
+3123,sql,0.0,0.0,0.0,1
+3129,sql,0.0,0.0,0.0,1
+3130,sql,3000.0,4000.0,3500.0,1
+3093,php,4500.0,6500.0,5500.0,1
+3094,php,0.0,0.0,0.0,1
+3318,sql,0.0,0.0,0.0,1
+3102,sql,0.0,0.0,0.0,1
+3103,sql,0.0,0.0,0.0,1
+3104,sql,4500.0,6000.0,5250.0,1
+3172,sql,0.0,0.0,0.0,1
+3162,sql,3500.0,5000.0,4250.0,1
+3166,"python, sql",3000.0,4500.0,3750.0,1
+3167,"python, sql, vb",0.0,0.0,0.0,1
+3179,sql,0.0,0.0,0.0,1
+3180,sql,0.0,0.0,0.0,1
+3181,sql,0.0,0.0,0.0,1
+3182,sql,0.0,0.0,0.0,1
+3183,sql,3500.0,5000.0,4250.0,1
+3157,"powerbi, sql",4500.0,4500.0,4500.0,1
+3156,"powerbi, powershell, python",0.0,0.0,0.0,1
+3142,sql,8000.0,12000.0,10000.0,1
+3143,sql,0.0,0.0,0.0,1
+3154,powerbi,0.0,0.0,0.0,1
+3155,powerbi,0.0,0.0,0.0,1
+2457,powershell,0.0,0.0,0.0,1
+2590,sql,0.0,0.0,0.0,1
+2592,json,0.0,0.0,0.0,1
+2594,sql,0.0,0.0,0.0,1
+2596,sql,0.0,0.0,0.0,1
+3344,typescript,0.0,0.0,0.0,1
+2612,sql,0.0,0.0,0.0,1
+2589,"sql, xml",0.0,0.0,0.0,1
+2575,"java, python",3500.0,5000.0,4250.0,1
+2567,"java, sql, xml",0.0,0.0,0.0,1
+2572,python,0.0,0.0,0.0,1
+2573,"java, oop",5300.0,7950.0,6625.0,1
+2574,"java, python",0.0,0.0,0.0,1
+2576,"java, php",2500.0,3750.0,3125.0,1
+2577,"java, xml",0.0,0.0,0.0,1
+2578,java,10000.0,15000.0,12500.0,1
+2579,java,0.0,0.0,0.0,1
+2580,"java, sql",0.0,0.0,0.0,1
+2581,"java, sql",1100.0,1200.0,1150.0,1
+2582,"javascript, python, vb",0.0,0.0,0.0,1
+2583,"javascript, python, vb",3500.0,5000.0,4250.0,1
+2585,python,12000.0,18000.0,15000.0,1
+2613,sql,2300.0,2500.0,2400.0,1
+2649,sql,6800.0,7500.0,7150.0,1
+2656,python,0.0,0.0,0.0,1
+2643,sql,0.0,0.0,0.0,1
+2659,sql,4000.0,6000.0,5000.0,1
+2660,sql,3000.0,4500.0,3750.0,1
+2641,"python, sql",4000.0,4500.0,4250.0,1
+3342,"sql, xml",0.0,0.0,0.0,1
+2619,sql,0.0,0.0,0.0,1
+2622,sql,0.0,0.0,0.0,1
+3341,sql,0.0,0.0,0.0,1
+2633,sql,0.0,0.0,0.0,1
+2563,"java, xml",8000.0,12000.0,10000.0,1
+2876,python,0.0,0.0,0.0,1
+2507,xml,0.0,0.0,0.0,1
+2508,sql,0.0,0.0,0.0,1
+2509,sql,0.0,0.0,0.0,1
+2460,"powerbi, python, sql",0.0,0.0,0.0,1
+2468,typescript,0.0,0.0,0.0,1
+2562,"java, javascript, sql, vb",0.0,0.0,0.0,1
+2544,sql,0.0,0.0,0.0,1
+2538,java,0.0,0.0,0.0,1
+2554,sql,0.0,0.0,0.0,1
+2555,python,3700.0,5500.0,4600.0,1
+3345,typescript,37680.0,56520.0,47100.0,1
+2559,java,0.0,0.0,0.0,1
+2523,sql,1750.0,2200.0,1975.0,1
+2525,sql,0.0,0.0,0.0,1
+2536,"python, sql",0.0,0.0,0.0,1
+2533,java,0.0,0.0,0.0,1
+2534,python,0.0,0.0,0.0,1
+2667,"php, sql",0.0,0.0,0.0,1
+3340,sql,0.0,0.0,0.0,1
+2820,sql,0.0,0.0,0.0,1
+2822,sql,0.0,0.0,0.0,1
+2778,sql,5000.0,7000.0,6000.0,1
+2779,sql,6000.0,8500.0,7250.0,1
+2780,sql,6000.0,9000.0,7500.0,1
+2787,python,0.0,0.0,0.0,1
+3331,sql,5100.0,7600.0,6350.0,1
+2827,"python, sql",0.0,0.0,0.0,1
+2864,"java, python",8000.0,9000.0,8500.0,1
+2854,"html, java, reactjs",0.0,0.0,0.0,1
+2857,java,4500.0,6500.0,5500.0,1
+2859,java,0.0,0.0,0.0,1
+2860,java,0.0,0.0,0.0,1
+2861,java,10000.0,15000.0,12500.0,1
+2862,java,0.0,0.0,0.0,1
+2863,"java, python",5667.0,8500.0,7083.5,1
+2865,"java, sql",0.0,0.0,0.0,1
+2874,"powerbi, sql",6000.0,7500.0,6750.0,1
+2851,java,47100.0,61230.0,54165.0,1
+2836,"sql, vb",3500.0,5000.0,4250.0,1
+2837,python,0.0,0.0,0.0,1
+2843,"html, javascript",0.0,0.0,0.0,1
+2777,sql,0.0,0.0,0.0,1
+3332,sql,7000.0,9000.0,8000.0,1
+3337,sql,5000.0,7000.0,6000.0,1
+2702,sql,2800.0,4200.0,3500.0,1
+2703,sql,4500.0,6500.0,5500.0,1
+2704,sql,5000.0,6500.0,5750.0,1
+3336,sql,0.0,0.0,0.0,1
+3334,sql,47100.0,84780.0,65940.0,1
+3333,sql,12000.0,18000.0,15000.0,1
+3339,"sql, vb",0.0,0.0,0.0,1
+2676,python,0.0,0.0,0.0,1
+2677,"python, sql",0.0,0.0,0.0,1
+3338,sql,0.0,0.0,0.0,1
+2723,sql,0.0,0.0,0.0,1
+2762,sql,0.0,0.0,0.0,1
+2756,sql,2800.0,3500.0,3150.0,1
+2757,sql,0.0,0.0,0.0,1
+2759,powerbi,12000.0,18000.0,15000.0,1
+2763,sql,0.0,0.0,0.0,1
+2764,sql,0.0,0.0,0.0,1
+2766,sql,5000.0,7000.0,6000.0,1
+2770,python,0.0,0.0,0.0,1
+2749,"powershell, python",0.0,0.0,0.0,1
+2725,sql,0.0,0.0,0.0,1
+2728,sql,0.0,0.0,0.0,1
+2735,"html, java, php, sql",3000.0,4000.0,3500.0,1
+2739,"java, sql, xml",0.0,0.0,0.0,1
+2741,java,0.0,0.0,0.0,1
+2742,java,0.0,0.0,0.0,1
+2743,"javascript, json, sql, xml",0.0,0.0,0.0,1
+2744,sql,0.0,0.0,0.0,1
+1761,java,0.0,0.0,0.0,1
+598,"c, c++, java, javascript, jquery",6500.0,7500.0,7000.0,1
+588,"c++, css, html, java, javascript, jquery, python, sql",800.0,1200.0,1000.0,1
+589,c++,0.0,0.0,0.0,1
+590,"c++, java, python, sql",0.0,0.0,0.0,1
+591,"c++, python, sql",0.0,0.0,0.0,1
+592,c++,0.0,0.0,0.0,1
+593,"c, c#, c++, css, html, java, javascript, sql, vb, xml",0.0,0.0,0.0,1
+594,"c, c#, c++, java, python",0.0,0.0,0.0,1
+595,"c, c#, sql",0.0,0.0,0.0,1
+596,"c, c#, css, html, javascript, jquery, json, sql, xml",0.0,0.0,0.0,1
+597,"c, c#, sql",0.0,0.0,0.0,1
+599,"c, c++, java",0.0,0.0,0.0,1
+559,"c#, java, javascript, python, sql",0.0,0.0,0.0,1
+600,"c, c++, javascript, python",0.0,0.0,0.0,1
+601,"c, c++, java",0.0,0.0,0.0,1
+602,"c, c++, python",3300.0,4000.0,3650.0,1
+603,"c, java, javascript, json, typescript",0.0,0.0,0.0,1
+604,"c, css, html, javascript, php, sql",0.0,0.0,0.0,1
+605,"c, css, html, javascript, sql",4200.0,6300.0,5250.0,1
+606,"c, css, html, javascript",0.0,0.0,0.0,1
+607,"c, golang, java",9420.0,47100.0,28260.0,1
+608,"c, python",0.0,0.0,0.0,1
+609,"c, html, javascript, typescript",0.0,0.0,0.0,1
+587,c++,6000.0,8000.0,7000.0,1
+586,"c#, sql, vb",4700.0,7000.0,5850.0,1
+585,"c#, sql",0.0,0.0,0.0,1
+584,"c#, sql",0.0,0.0,0.0,1
+561,"c#, sql",0.0,0.0,0.0,1
+562,"c#, json, python, sql, vb",0.0,0.0,0.0,1
+564,"c#, java",0.0,0.0,0.0,1
+565,"c#, html, javascript, vb",3500.0,5000.0,4250.0,1
+566,"c#, html, javascript, sql, typescript",3500.0,5000.0,4250.0,1
+567,"c#, json, sql, xml",8000.0,12000.0,10000.0,1
+568,c#,0.0,0.0,0.0,1
+569,"c#, html, java",0.0,0.0,0.0,1
+570,"c#, html, javascript, php, python, typescript",0.0,0.0,0.0,1
+571,"c#, java, json, php",3000.0,4000.0,3500.0,1
+572,"c#, java, sql",0.0,0.0,0.0,1
+573,"c#, json, sql, vb, xml",4500.0,6000.0,5250.0,1
+574,"c#, html, java, jquery, json, xml",0.0,0.0,0.0,1
+575,"c#, html, java, json",8000.0,10000.0,9000.0,1
+576,"c#, html, javascript, jquery",5500.0,8000.0,6750.0,1
+577,"c#, html, javascript, sql, xml",0.0,0.0,0.0,1
+578,"c#, java",4000.0,6000.0,5000.0,1
+580,"c#, java",0.0,0.0,0.0,1
+581,"c#, java, sql",4667.0,7000.0,5833.5,1
+582,"c#, sql",0.0,0.0,0.0,1
+583,"c#, oop",0.0,0.0,0.0,1
+610,"c, java, json",7400.0,11000.0,9200.0,1
+611,"c, java, json",7500.0,11000.0,9250.0,1
+612,"c, java, json",8000.0,11000.0,9500.0,1
+637,"python, sql, typescript",0.0,0.0,0.0,1
+639,"java, javascript",0.0,0.0,0.0,1
+640,"java, javascript, php",5000.0,7500.0,6250.0,1
+642,"java, json",4500.0,5800.0,5150.0,1
+643,"php, python",4000.0,5000.0,4500.0,1
+644,php,0.0,0.0,0.0,1
+646,"java, sql",0.0,0.0,0.0,1
+649,"cobol, html, java, json",0.0,0.0,0.0,1
+650,"cobol, java",0.0,0.0,0.0,1
+651,"cobol, html, json",0.0,0.0,0.0,1
+652,"cobol, html, json",0.0,0.0,0.0,1
+653,"cobol, html, json",47100.0,70650.0,58875.0,1
+654,"javascript, reactjs, typescript",0.0,0.0,0.0,1
+655,"css, html, javascript, jquery, php",4000.0,6000.0,5000.0,1
+656,"css, html, javascript",4000.0,5000.0,4500.0,1
+657,"javascript, php, typescript",5600.0,8400.0,7000.0,1
+659,"java, python",0.0,0.0,0.0,1
+661,"css, html, java, javascript, php, sql",0.0,0.0,0.0,1
+638,"golang, reactjs",0.0,0.0,0.0,1
+636,"html, java, javascript, json, sql, xml",0.0,0.0,0.0,1
+613,"c, java",0.0,0.0,0.0,1
+635,"java, json",0.0,0.0,0.0,1
+614,"c, java",0.0,0.0,0.0,1
+615,c,0.0,0.0,0.0,1
+616,c,0.0,0.0,0.0,1
+617,"c, python",0.0,0.0,0.0,1
+618,"css, html, javascript, php",0.0,0.0,0.0,1
+619,"css, html, javascript",3500.0,5200.0,4350.0,1
+621,"powershell, python",0.0,0.0,0.0,1
+622,python,0.0,0.0,0.0,1
+623,python,3500.0,5000.0,4250.0,1
+625,"css, php, python",6000.0,9000.0,7500.0,1
+627,"css, html, typescript",47100.0,84780.0,65940.0,1
+628,"css, html, javascript, php",0.0,0.0,0.0,1
+629,"css, java, javascript, python, sql, typescript",8000.0,10000.0,9000.0,1
+630,"css, html, javascript, sql",5000.0,7000.0,6000.0,1
+631,"css, html, javascript, reactjs",0.0,0.0,0.0,1
+632,"css, html, javascript, json, php, sql, vb",2500.0,3700.0,3100.0,1
+633,"css, html, java, javascript, reactjs, sql",0.0,0.0,0.0,1
+560,"c#, sql, vb",0.0,0.0,0.0,1
+558,c#,32970.0,51810.0,42390.0,1
+663,"css, html, javascript, reactjs",0.0,0.0,0.0,1
+491,"java, javascript, json, perl, php, python, xml",5500.0,8000.0,6750.0,1
+481,"java, sql",0.0,0.0,0.0,1
+482,"java, json, sql",0.0,0.0,0.0,1
+483,"java, json, xml",0.0,0.0,0.0,1
+484,python,0.0,0.0,0.0,1
+485,sql,0.0,0.0,0.0,1
+486,"java, php, python",0.0,0.0,0.0,1
+487,"java, sql",10000.0,15000.0,12500.0,1
+488,python,4200.0,6000.0,5100.0,1
+489,java,0.0,0.0,0.0,1
+490,php,0.0,0.0,0.0,1
+492,"html, typescript",1000.0,1500.0,1250.0,1
+557,"c#, javascript, sql",0.0,0.0,0.0,1
+493,javascript,7500.0,10000.0,8750.0,1
+495,java,0.0,0.0,0.0,1
+496,"html, vuejs",0.0,0.0,0.0,1
+497,"javascript, typescript",0.0,0.0,0.0,1
+498,php,4001.0,6000.0,5000.5,1
+500,"java, javascript, json, xml",0.0,0.0,0.0,1
+501,"java, sql, xml",0.0,0.0,0.0,1
+502,typescript,0.0,0.0,0.0,1
+480,perl,0.0,0.0,0.0,1
+478,"java, python, reactjs, sql, typescript",6000.0,8000.0,7000.0,1
+477,"java, sql",6250.0,9375.0,7812.5,1
+476,sql,0.0,0.0,0.0,1
+453,"css, html, javascript, php, sql",6500.0,7500.0,7000.0,1
+454,"css, html, javascript, php, vuejs",5500.0,8000.0,6750.0,1
+455,"css, html, javascript, python",0.0,0.0,0.0,1
+456,"css, javascript",0.0,0.0,0.0,1
+457,"css, html, json",0.0,0.0,0.0,1
+458,"css, javascript, php",3000.0,4000.0,3500.0,1
+459,"css, javascript, php",0.0,0.0,0.0,1
+460,"css, html, javascript, typescript",4000.0,6000.0,5000.0,1
+461,"css, html, java, javascript",3500.0,5000.0,4250.0,1
+462,"css, html, javascript, php",4000.0,6000.0,5000.0,1
+464,"css, html, javascript, jquery",0.0,0.0,0.0,1
+465,"css, html, javascript, oop, php",3500.0,5000.0,4250.0,1
+466,"css, html, javascript, php",4000.0,6000.0,5000.0,1
+467,"css, java, javascript",8000.0,12000.0,10000.0,1
+468,"css, html, java, javascript, jquery, php",0.0,0.0,0.0,1
+469,"css, html, javascript, jquery, json, php, sql, xml",5600.0,8400.0,7000.0,1
+470,"css, html, javascript",5500.0,8000.0,6750.0,1
+473,sql,0.0,0.0,0.0,1
+474,sql,4000.0,5000.0,4500.0,1
+475,"java, sql",0.0,0.0,0.0,1
+503,php,6000.0,8500.0,7250.0,1
+504,php,0.0,0.0,0.0,1
+505,"bash, java, javascript, python, reactjs, sql, typescript",0.0,0.0,0.0,1
+531,"c#, typescript, vb",0.0,0.0,0.0,1
+533,"c#, css, html, java, javascript, jquery, python, xml",0.0,0.0,0.0,1
+534,"c#, css, html, java, javascript, python",7000.0,9000.0,8000.0,1
+535,"c#, css, javascript, sql",4500.0,5500.0,5000.0,1
+536,"c#, css, html, javascript, php, sql",4667.0,6750.0,5708.5,1
+538,"c#, css, html, javascript, sql",0.0,0.0,0.0,1
+539,"c#, css, html, javascript, jquery, php, xml",0.0,0.0,0.0,1
+540,"c#, css, html, javascript, jquery, sql, vb",0.0,0.0,0.0,1
+541,"c#, css, html, jquery, sql",10000.0,15000.0,12500.0,1
+542,"c#, css, javascript, jquery, sql, vb",5000.0,5500.0,5250.0,1
+543,"c#, css",3500.0,4500.0,4000.0,1
+545,"c#, css, html, javascript, python",0.0,0.0,0.0,1
+546,"c#, css, html, javascript, python",0.0,0.0,0.0,1
+547,"c#, css, html, javascript, jquery, json, sql, xml",0.0,0.0,0.0,1
+548,"c#, css, html, javascript, jquery, sql",12000.0,15000.0,13500.0,1
+549,"c#, css, html, javascript, jquery, sql",4000.0,6000.0,5000.0,1
+550,"c#, css, html, javascript, json, php, vuejs",0.0,0.0,0.0,1
+551,"c#, css, html, javascript",0.0,0.0,0.0,1
+552,"c#, css, html, javascript, sql",5000.0,7500.0,6250.0,1
+553,"c#, css, html, sql",6000.0,8000.0,7000.0,1
+555,"c#, css, javascript, jquery, json, php, sql, xml",2800.0,4200.0,3500.0,1
+556,"c#, css, javascript, sql, vb",0.0,0.0,0.0,1
+532,"c#, javascript, oop, typescript",0.0,0.0,0.0,1
+530,"c#, c++, java, python",4000.0,6000.0,5000.0,1
+506,"bash, powershell, python",8000.0,12000.0,10000.0,1
+529,c,0.0,0.0,0.0,1
+507,"bash, html, json, sql, xml",0.0,0.0,0.0,1
+508,bash,6000.0,8000.0,7000.0,1
+509,"bash, java, javascript, perl, python, sql",0.0,0.0,0.0,1
+510,"bash, java",70650.0,94200.0,82425.0,1
+511,"bash, javascript, json, perl, python, xml",0.0,0.0,0.0,1
+512,"c#, jquery, sql",0.0,0.0,0.0,1
+513,"java, perl, python",0.0,0.0,0.0,1
+518,"c, c#, c++, css, html, java, javascript, jquery, python",3500.0,5200.0,4350.0,1
+519,"c, c#, java",0.0,0.0,0.0,1
+520,"javascript, php, python, sql",0.0,0.0,0.0,1
+521,sql,0.0,0.0,0.0,1
+522,c,0.0,0.0,0.0,1
+523,sql,0.0,0.0,0.0,1
+525,"css, html, javascript, jquery, php, vuejs",0.0,0.0,0.0,1
+526,"css, html, javascript, jquery, php, vuejs",3500.0,5000.0,4250.0,1
+527,"html, java",0.0,0.0,0.0,1
+528,"html, java",5000.0,7500.0,6250.0,1
+662,"css, html, javascript, php",0.0,0.0,0.0,1
+664,"css, html, java, javascript, php, python",0.0,0.0,0.0,1
+1760,"java, xml",0.0,0.0,0.0,1
+810,"html, java",3000.0,4500.0,3750.0,1
+800,sql,0.0,0.0,0.0,1
+801,sql,3500.0,5000.0,4250.0,1
+802,sql,0.0,0.0,0.0,1
+803,typescript,5000.0,7500.0,6250.0,1
+805,"java, javascript, python",4000.0,6000.0,5000.0,1
+806,"java, javascript",0.0,0.0,0.0,1
+807,"c#, python",0.0,0.0,0.0,1
+808,"javascript, typescript",3925.0,5887.5,4906.25,1
+809,"c#, java",3000.0,4500.0,3750.0,1
+811,"java, python, sql",0.0,0.0,0.0,1
+771,"html, javascript",0.0,0.0,0.0,1
+812,"java, sql",0.0,0.0,0.0,1
+813,java,0.0,0.0,0.0,1
+814,"java, python",0.0,0.0,0.0,1
+821,sql,0.0,0.0,0.0,1
+796,sql,0.0,0.0,0.0,1
+773,java,0.0,0.0,0.0,1
+774,"javascript, json",5000.0,7000.0,6000.0,1
+775,java,0.0,0.0,0.0,1
+776,"javascript, json, php, python",5000.0,7000.0,6000.0,1
+777,java,0.0,0.0,0.0,1
+778,java,3000.0,4500.0,3750.0,1
+779,"java, javascript, sql",23550.0,32970.0,28260.0,1
+780,"java, json, xml",0.0,0.0,0.0,1
+781,java,37680.0,47100.0,42390.0,1
+782,"java, php",4000.0,6000.0,5000.0,1
+783,"java, python, sql",0.0,0.0,0.0,1
+784,"java, python, typescript",0.0,0.0,0.0,1
+786,"javascript, json, sql",3700.0,5500.0,4600.0,1
+787,"javascript, json, sql",0.0,0.0,0.0,1
+788,"javascript, json, typescript",6000.0,9000.0,7500.0,1
+789,"javascript, reactjs, typescript",0.0,0.0,0.0,1
+790,sql,0.0,0.0,0.0,1
+794,powershell,0.0,0.0,0.0,1
+822,"c++, cobol, java, php",0.0,0.0,0.0,1
+824,java,0.0,0.0,0.0,1
+825,"cobol, html, javascript, xml",0.0,0.0,0.0,1
+850,"bash, powershell, sql",0.0,0.0,0.0,1
+852,"c, c++, html, java, javascript, sql",0.0,0.0,0.0,1
+858,"css, html, java, javascript, python",0.0,0.0,0.0,1
+859,"c#, css, html, java, javascript, php, powershell, python, sql, xml",0.0,0.0,0.0,1
+860,"c#, css, html, java, javascript, jquery, php, python",2500.0,3000.0,2750.0,1
+861,"c#, java",3000.0,4500.0,3750.0,1
+862,"c, c++, python, rust",0.0,0.0,0.0,1
+863,"java, javascript, python",0.0,0.0,0.0,1
+864,"php, python",5000.0,7500.0,6250.0,1
+866,python,0.0,0.0,0.0,1
+867,python,8000.0,12000.0,10000.0,1
+868,sql,0.0,0.0,0.0,1
+869,"java, javascript, sql",0.0,0.0,0.0,1
+870,jquery,1000.0,1000.0,1000.0,1
+871,"bash, powershell, python",0.0,0.0,0.0,1
+872,"bash, java, python",0.0,0.0,0.0,1
+873,"bash, c#, javascript, powershell, python, sql",9000.0,12000.0,10500.0,1
+874,"bash, c#, java, python",0.0,0.0,0.0,1
+851,"bash, powershell, sql",0.0,0.0,0.0,1
+826,cobol,0.0,0.0,0.0,1
+827,cobol,0.0,0.0,0.0,1
+828,"cobol, sql",0.0,0.0,0.0,1
+829,"css, html, javascript",0.0,0.0,0.0,1
+830,sql,0.0,0.0,0.0,1
+832,java,0.0,0.0,0.0,1
+833,"java, sql",0.0,0.0,0.0,1
+834,sql,0.0,0.0,0.0,1
+835,sql,0.0,0.0,0.0,1
+838,"c#, sql, vb",0.0,0.0,0.0,1
+839,"css, html, javascript",0.0,0.0,0.0,1
+772,"html, javascript, sql",4500.0,6500.0,5500.0,1
+770,"html, javascript, json, php, sql",0.0,0.0,0.0,1
+665,"css, html, javascript, sql",5333.0,8000.0,6666.5,1
+701,"css, html, javascript, reactjs, typescript",0.0,0.0,0.0,1
+691,"css, java, jquery, json, vb, xml",0.0,0.0,0.0,1
+692,"css, javascript, vuejs",7000.0,10000.0,8500.0,1
+693,"css, html, javascript, json, php, python, sql",0.0,0.0,0.0,1
+694,"css, html, java, sql",0.0,0.0,0.0,1
+695,"css, html, java, javascript, json, php, python",0.0,0.0,0.0,1
+696,"css, html, java, javascript, jquery",3800.0,5000.0,4400.0,1
+697,"css, html, javascript, jquery, json, php, xml",0.0,0.0,0.0,1
+698,"css, html, javascript, jquery, json, php",3000.0,4500.0,3750.0,1
+699,"css, html, javascript, jquery, json, php, xml",0.0,0.0,0.0,1
+700,"css, html, javascript, php",5700.0,8500.0,7100.0,1
+702,"css, html, javascript, typescript",0.0,0.0,0.0,1
+769,"json, sql",0.0,0.0,0.0,1
+703,"css, html, javascript",6500.0,9000.0,7750.0,1
+704,"css, html, jquery, sql",0.0,0.0,0.0,1
+705,"css, html, php, sql",3500.0,5000.0,4250.0,1
+706,"css, java",0.0,0.0,0.0,1
+709,"java, reactjs, sql",0.0,0.0,0.0,1
+712,javascript,4000.0,6000.0,5000.0,1
+690,"css, html, php",0.0,0.0,0.0,1
+689,"css, html, javascript",4500.0,6000.0,5250.0,1
+688,"css, html, javascript, typescript",10000.0,15000.0,12500.0,1
+687,"css, html, javascript, php",0.0,0.0,0.0,1
+666,"css, java, javascript, jquery, python, sql",0.0,0.0,0.0,1
+667,"css, html, java, javascript, json, python, reactjs, sql, typescript, xml",0.0,0.0,0.0,1
+668,"css, html, javascript",0.0,0.0,0.0,1
+669,"css, html, javascript, php, python, sql",0.0,0.0,0.0,1
+670,"css, html, javascript, python, xml",0.0,0.0,0.0,1
+671,"css, html, javascript, reactjs, typescript",0.0,0.0,0.0,1
+672,"css, html, javascript, jquery, php, python",4500.0,6500.0,5500.0,1
+673,"css, html, javascript, jquery, php, python",8000.0,12000.0,10000.0,1
+674,"css, html, javascript, sql",0.0,0.0,0.0,1
+675,"css, html, php",0.0,0.0,0.0,1
+676,"css, html, java, javascript, jquery, json, sql, typescript, vb",0.0,0.0,0.0,1
+677,"css, html, javascript, php",5400.0,8000.0,6700.0,1
+678,"css, html, javascript, python, xml",0.0,0.0,0.0,1
+679,"css, html, javascript, sql",3400.0,4500.0,3950.0,1
+680,"css, html, javascript, oop, typescript",0.0,0.0,0.0,1
+681,"css, html, javascript, oop, typescript",0.0,0.0,0.0,1
+682,"css, html, javascript, php",2667.0,4000.0,3333.5,1
+683,"css, html, java, javascript, jquery, json, xml",0.0,0.0,0.0,1
+684,"css, html, java, javascript, php",7000.0,9000.0,8000.0,1
+685,"css, html, java, json, php, xml",7500.0,8500.0,8000.0,1
+686,"css, html, javascript, reactjs",4500.0,5500.0,5000.0,1
+714,"python, sql",10000.0,15000.0,12500.0,1
+715,"java, sql",0.0,0.0,0.0,1
+716,sql,0.0,0.0,0.0,1
+746,sql,0.0,0.0,0.0,1
+748,java,0.0,0.0,0.0,1
+749,"java, python",0.0,0.0,0.0,1
+750,"java, python",4800.0,7000.0,5900.0,1
+751,"javascript, python",4000.0,6000.0,5000.0,1
+752,"javascript, python",0.0,0.0,0.0,1
+754,"php, sql",0.0,0.0,0.0,1
+756,"sql, xml",0.0,0.0,0.0,1
+758,powerbi,0.0,0.0,0.0,1
+759,javascript,0.0,0.0,0.0,1
+761,"java, javascript, sql, xml",6000.0,9000.0,7500.0,1
+762,javascript,0.0,0.0,0.0,1
+764,"javascript, sql",0.0,0.0,0.0,1
+765,"php, python",5500.0,8000.0,6750.0,1
+766,java,0.0,0.0,0.0,1
+768,golang,0.0,0.0,0.0,1
+745,sql,0.0,0.0,0.0,1
+717,"javascript, typescript",0.0,0.0,0.0,1
+744,"html, typescript",0.0,0.0,0.0,1
+718,"sql, vuejs",0.0,0.0,0.0,1
+720,jquery,0.0,0.0,0.0,1
+723,"java, sql",6000.0,9000.0,7500.0,1
+724,"html, java, javascript",5000.0,7500.0,6250.0,1
+725,java,0.0,0.0,0.0,1
+727,"java, python",0.0,0.0,0.0,1
+729,"java, javascript, json",0.0,0.0,0.0,1
+731,"html, javascript, json, python",4500.0,6000.0,5250.0,1
+732,python,0.0,0.0,0.0,1
+733,json,0.0,0.0,0.0,1
+734,"html, java, json, xml",0.0,0.0,0.0,1
+735,powershell,0.0,0.0,0.0,1
+739,"javascript, json, xml",0.0,0.0,0.0,1
+743,"java, oop",5500.0,8000.0,6750.0,1
+452,"css, html, javascript, php, reactjs, vuejs",4000.0,6000.0,5000.0,1
+450,"json, php",6000.0,9000.0,7500.0,1
+165,sql,0.0,0.0,0.0,1
+156,"c#, java, javascript, jquery, sql, xml",0.0,0.0,0.0,1
+157,sql,0.0,0.0,0.0,1
+160,"powershell, python",0.0,0.0,0.0,1
+163,"java, sql, vb",0.0,0.0,0.0,1
+166,sql,10000.0,13200.0,11600.0,1
+124,"css, html, javascript, jquery, python, reactjs",0.0,0.0,0.0,1
+167,"java, sql",0.0,0.0,0.0,1
+171,"java, python, sql",0.0,0.0,0.0,1
+172,"java, python, sql",0.0,0.0,0.0,1
+173,"java, python, sql",0.0,0.0,0.0,1
+175,"java, sql",0.0,0.0,0.0,1
+177,sql,47100.0,70650.0,58875.0,1
+154,"bash, perl",0.0,0.0,0.0,1
+152,"powerbi, python",0.0,0.0,0.0,1
+128,"java, sql",0.0,0.0,0.0,1
+132,java,0.0,0.0,0.0,1
+133,c#,0.0,0.0,0.0,1
+134,c#,0.0,0.0,0.0,1
+135,"c, java",0.0,0.0,0.0,1
+136,"css, html, javascript, json, typescript, xml",0.0,0.0,0.0,1
+138,"c#, css, html, javascript, jquery, powershell",0.0,0.0,0.0,1
+139,"css, html, javascript, typescript",0.0,0.0,0.0,1
+141,"powershell, python",0.0,0.0,0.0,1
+146,"java, javascript, perl, powerbi, powershell, python, vb",0.0,0.0,0.0,1
+147,"java, javascript, perl, powerbi, python, vb",0.0,0.0,0.0,1
+148,"c, java, json, sql",0.0,0.0,0.0,1
+149,"bash, powershell, python",7000.0,9000.0,8000.0,1
+179,"ajax, c#, css, html, jquery, sql, vb",0.0,0.0,0.0,1
+180,"ajax, c#, css, html, javascript, jquery, sql",0.0,0.0,0.0,1
+205,"ajax, css, html, javascript, jquery, php",5000.0,7500.0,6250.0,1
+207,"ajax, javascript, perl, python, sql",0.0,0.0,0.0,1
+208,"ajax, java",0.0,0.0,0.0,1
+209,"ajax, c#, c++, css, html, javascript, json, php, reactjs, sql",0.0,0.0,0.0,1
+210,"ajax, css, html, java, javascript, sql",0.0,0.0,0.0,1
+211,"ajax, css, html, java, javascript, sql",0.0,0.0,0.0,1
+212,"ajax, css, html, java, javascript, jquery",6500.0,8000.0,7250.0,1
+213,"ajax, css, html, javascript, jquery, reactjs",4000.0,6000.0,5000.0,1
+214,"ajax, css, html, javascript, jquery, php",4000.0,6000.0,5000.0,1
+215,"ajax, css, html, javascript, jquery, php",3500.0,5000.0,4250.0,1
+216,"ajax, c#, c++, css, html, java, javascript, json, python, sql, xml",6800.0,10200.0,8500.0,1
+217,"ajax, c#, css, java, javascript, sql, vb",0.0,0.0,0.0,1
+218,"ajax, c#, css, html, javascript, jquery, php, reactjs, sql, xml",0.0,0.0,0.0,1
+220,"ajax, c#, html, javascript, python, sql, xml",3500.0,5000.0,4250.0,1
+221,"ajax, c#, javascript, jquery",6000.0,9000.0,7500.0,1
+222,"ajax, c++, css, html, java, javascript, sql, xml",0.0,0.0,0.0,1
+225,"ajax, css, html, javascript, vb",6000.0,9000.0,7500.0,1
+226,"ajax, css, html, javascript, jquery, php",5000.0,7500.0,6250.0,1
+227,"ajax, css, html, java, json, xml",0.0,0.0,0.0,1
+228,"ajax, css, html, java, jquery, php, sql",1800.0,2500.0,2150.0,1
+229,"ajax, css, html, javascript, jquery, php",0.0,0.0,0.0,1
+230,"ajax, css, html, javascript, vb",0.0,0.0,0.0,1
+206,"ajax, java, javascript",0.0,0.0,0.0,1
+204,"ajax, css, html, javascript, jquery, php",0.0,0.0,0.0,1
+181,"ajax, css, html, javascript, jquery, php, sql, vuejs, xml",0.0,0.0,0.0,1
+203,"ajax, css, html, java, json, php, sql",0.0,0.0,0.0,1
+182,"ajax, css, golang, html, java, javascript, jquery, reactjs",6000.0,8000.0,7000.0,1
+183,"ajax, css, html, java, javascript, jquery, sql, vuejs, xml",0.0,0.0,0.0,1
+184,"ajax, css, html, javascript, jquery, json, php, vuejs",7000.0,10000.0,8500.0,1
+185,"ajax, css, javascript",0.0,0.0,0.0,1
+186,"ajax, c#, css, html, javascript, jquery, json, sql, xml",4700.0,7000.0,5850.0,1
+187,"ajax, css, html, javascript, php, xml",3800.0,5700.0,4750.0,1
+188,"ajax, c#, java, javascript, json, php, xml",0.0,0.0,0.0,1
+189,"ajax, c#, javascript, jquery, sql, xml",10000.0,12000.0,11000.0,1
+190,"ajax, html, java, javascript, jquery, json, php, xml",0.0,0.0,0.0,1
+191,"ajax, c#, javascript, jquery",6000.0,8400.0,7200.0,1
+192,"ajax, c#, css, html, javascript, jquery, sql, vb, xml",0.0,0.0,0.0,1
+193,"ajax, c#, css, html, java, jquery, json, php, sql, xml",0.0,0.0,0.0,1
+194,"ajax, c#, css, html, java, javascript, jquery, php",0.0,0.0,0.0,1
+195,"ajax, c#, css, html, javascript, sql",0.0,0.0,0.0,1
+196,"ajax, c#, css, html, javascript, json, typescript",0.0,0.0,0.0,1
+197,"ajax, c#, css, html, javascript, jquery, json, powershell, sql, typescript",0.0,0.0,0.0,1
+198,"ajax, c#, javascript, jquery",4500.0,6500.0,5500.0,1
+199,"ajax, c, c#, c++, css, html, javascript, jquery, json, sql, vb",0.0,0.0,0.0,1
+200,"ajax, css, html, javascript, jquery, php, sql",3500.0,5000.0,4250.0,1
+201,"ajax, java, sql",9000.0,12000.0,10500.0,1
+202,"ajax, css, html, javascript, jquery, php, sql",3500.0,5000.0,4250.0,1
+125,javascript,0.0,0.0,0.0,1
+123,c#,0.0,0.0,0.0,1
+449,"css, html, javascript, php",4000.0,6000.0,5000.0,1
+98,"abap, html, javascript",0.0,0.0,0.0,1
+100,"abap, java",0.0,0.0,0.0,1
+101,abap,0.0,0.0,0.0,1
+102,abap,0.0,0.0,0.0,1
+103,abap,0.0,0.0,0.0,1
+104,"abap, java",0.0,0.0,0.0,1
+105,abap,0.0,0.0,0.0,1
+106,abap,0.0,0.0,0.0,1
+107,abap,12000.0,18000.0,15000.0,1
+108,abap,0.0,0.0,0.0,1
+109,abap,0.0,0.0,0.0,1
+110,abap,0.0,0.0,0.0,1
+111,"abap, xml",0.0,0.0,0.0,1
+112,"abap, sql",3000.0,4500.0,3750.0,1
+113,abap,0.0,0.0,0.0,1
+114,abap,0.0,0.0,0.0,1
+115,abap,0.0,0.0,0.0,1
+117,abap,0.0,0.0,0.0,1
+118,abap,61230.0,70650.0,65940.0,1
+119,abap,0.0,0.0,0.0,1
+120,abap,0.0,0.0,0.0,1
+121,abap,0.0,0.0,0.0,1
+99,abap,0.0,0.0,0.0,1
+97,"abap, html, javascript",0.0,0.0,0.0,1
+96,"abap, c, java",0.0,0.0,0.0,1
+76,abap,0.0,0.0,0.0,1
+77,"abap, oop",0.0,0.0,0.0,1
+78,abap,0.0,0.0,0.0,1
+79,"abap, xml",3925.0,7457.5,5691.25,1
+80,"abap, java",12000.0,17000.0,14500.0,1
+83,"javascript, json, xml",0.0,0.0,0.0,1
+86,sql,5887.5,6280.0,6083.75,1
+88,"java, sql",0.0,0.0,0.0,1
+91,abap,0.0,0.0,0.0,1
+92,"abap, java",0.0,0.0,0.0,1
+93,"abap, python",0.0,0.0,0.0,1
+94,"abap, sql",4000.0,6000.0,5000.0,1
+95,abap,10000.0,15000.0,12500.0,1
+232,"ajax, css, html, java, json, xml",0.0,0.0,0.0,1
+233,"ajax, css, html, javascript",4000.0,6000.0,5000.0,1
+234,"ajax, css, html, javascript, jquery, json, php",4000.0,6000.0,5000.0,1
+384,"java, javascript, php, reactjs, sql",3140.0,3925.0,3532.5,1
+374,"oop, php",0.0,0.0,0.0,1
+375,"css, html, javascript, php",0.0,0.0,0.0,1
+376,"css, html, java, javascript, sql",0.0,0.0,0.0,1
+377,"css, html, javascript, jquery, php",0.0,0.0,0.0,1
+378,"css, html, javascript, php, python",4900.0,7350.0,6125.0,1
+379,"javascript, json",0.0,0.0,0.0,1
+380,"java, python, sql",0.0,0.0,0.0,1
+381,"python, sql",0.0,0.0,0.0,1
+383,"java, json",0.0,0.0,0.0,1
+385,"json, xml",0.0,0.0,0.0,1
+235,"ajax, css, html, javascript, jquery, php",0.0,0.0,0.0,1
+386,"java, python",0.0,0.0,0.0,1
+387,"java, python, sql",0.0,0.0,0.0,1
+388,"python, sql",0.0,0.0,0.0,1
+390,"golang, python",0.0,0.0,0.0,1
+391,"html, javascript, json",0.0,0.0,0.0,1
+393,sql,0.0,0.0,0.0,1
+394,"python, sql",0.0,0.0,0.0,1
+395,"javascript, python, sql",0.0,0.0,0.0,1
+373,"java, javascript, python, sql",0.0,0.0,0.0,1
+370,"java, javascript, json, reactjs",0.0,0.0,0.0,1
+369,javascript,5400.0,8000.0,6700.0,1
+368,"css, html, javascript, jquery, php, sql",5000.0,7500.0,6250.0,1
+347,c#,3500.0,5000.0,4250.0,1
+348,"c#, javascript, sql",0.0,0.0,0.0,1
+349,"c#, javascript, sql",7100.0,9000.0,8050.0,1
+350,"c#, javascript, jquery, sql",13000.0,18000.0,15500.0,1
+351,"c#, javascript, sql",7400.0,11000.0,9200.0,1
+352,"c#, java, javascript, sql",0.0,0.0,0.0,1
+353,"c#, typescript",0.0,0.0,0.0,1
+354,"c#, css, html, javascript, jquery, vuejs",4500.0,6500.0,5500.0,1
+355,"c#, css, html, javascript, sql",0.0,0.0,0.0,1
+356,"c#, css, html, json, php, sql",0.0,0.0,0.0,1
+357,"c#, sql",8000.0,12000.0,10000.0,1
+358,"c#, sql",12000.0,18000.0,15000.0,1
+359,"c#, python, vb",0.0,0.0,0.0,1
+360,"c#, html, vuejs",3000.0,4500.0,3750.0,1
+361,"c#, vb",0.0,0.0,0.0,1
+362,"c, css, html, java, javascript, json, xml",0.0,0.0,0.0,1
+363,"c, java",6000.0,9000.0,7500.0,1
+364,sql,0.0,0.0,0.0,1
+366,"css, html, typescript",0.0,0.0,0.0,1
+367,"css, html, javascript, php, typescript",0.0,0.0,0.0,1
+398,"java, python",0.0,0.0,0.0,1
+426,"c#, css, html, javascript, php, reactjs",3500.0,5000.0,4250.0,1
+428,"c#, sql",8000.0,12000.0,10000.0,1
+429,"c++, css, html, java, javascript, python, sql",3000.0,4200.0,3600.0,1
+430,"c++, css, java, python",0.0,0.0,0.0,1
+431,"c, c#, javascript, typescript, vb",0.0,0.0,0.0,1
+432,"c, css, html, java, javascript, jquery",0.0,0.0,0.0,1
+433,"c, css, html, java, javascript, jquery",0.0,0.0,0.0,1
+434,"c, java, javascript, sql",0.0,0.0,0.0,1
+435,"c, css, html, java, javascript, python, rust",5000.0,7500.0,6250.0,1
+436,"c, javascript",0.0,0.0,0.0,1
+437,sql,0.0,0.0,0.0,1
+438,"css, html, javascript, python",6000.0,9000.0,7500.0,1
+439,"css, java",0.0,0.0,0.0,1
+440,"css, html, javascript, typescript",0.0,0.0,0.0,1
+441,"css, html, javascript, typescript",0.0,0.0,0.0,1
+442,java,0.0,0.0,0.0,1
+444,"golang, java",0.0,0.0,0.0,1
+445,"javascript, php",6000.0,9000.0,7500.0,1
+446,"html, java",0.0,0.0,0.0,1
+448,"css, html, java, javascript, json, sql, xml",0.0,0.0,0.0,1
+427,"c#, python",0.0,0.0,0.0,1
+424,"c#, css, html, javascript, python, sql",0.0,0.0,0.0,1
+423,"c#, css, html, javascript, reactjs, sql",3800.0,5200.0,4500.0,1
+402,"java, sql",0.0,0.0,0.0,1
+403,"css, html, javascript, php",0.0,0.0,0.0,1
+404,"css, html, javascript, json",0.0,0.0,0.0,1
+405,"json, sql, xml",0.0,0.0,0.0,1
+406,java,0.0,0.0,0.0,1
+407,"bash, html, javascript, vuejs",0.0,0.0,0.0,1
+408,"c#, java, python, sql",8000.0,12000.0,10000.0,1
+410,"c, css, html, java, javascript, python, rust",5000.0,7500.0,6250.0,1
+411,"java, python",0.0,0.0,0.0,1
+412,"java, python",4800.0,6900.0,5850.0,1
+413,"javascript, typescript",10000.0,12000.0,11000.0,1
+415,"java, python, sql",0.0,0.0,0.0,1
+416,"c#, c++",4000.0,6000.0,5000.0,1
+417,"c#, javascript, reactjs",4341.0,6341.0,5341.0,1
+418,"c#, css, html, javascript, powershell, sql, typescript",0.0,0.0,0.0,1
+419,"c#, sql",5000.0,7500.0,6250.0,1
+420,"c#, css, html, java, javascript, php, sql, vb",0.0,0.0,0.0,1
+421,"c#, css, html, java, javascript, jquery, sql",0.0,0.0,0.0,1
+422,"c#, css, html, java, javascript, sql",0.0,0.0,0.0,1
+346,"java, python",0.0,0.0,0.0,1
+344,"c, html, javascript, python, typescript",0.0,0.0,0.0,1
+343,"c#, java, python, sql",0.0,0.0,0.0,1
+265,"c#, c++, java, javascript, python, reactjs",0.0,0.0,0.0,1
+266,"c#, css, html, javascript",0.0,0.0,0.0,1
+267,"css, html, javascript, jquery, php, python",0.0,0.0,0.0,1
+268,"css, html, javascript, reactjs, typescript",0.0,0.0,0.0,1
+270,"css, golang, html, java, javascript",0.0,0.0,0.0,1
+272,"css, html, java, javascript, typescript",5000.0,7000.0,6000.0,1
+273,php,3333.0,5000.0,4166.5,1
+274,"c#, java, javascript, php, python",0.0,0.0,0.0,1
+275,"c#, sql, vb",0.0,0.0,0.0,1
+276,"c#, sql, vb",0.0,0.0,0.0,1
+277,"css, html, java, javascript, oop, sql",3500.0,5000.0,4250.0,1
+278,"html, java, javascript, oop, sql",0.0,0.0,0.0,1
+279,"java, javascript, reactjs, sql",0.0,0.0,0.0,1
+280,typescript,0.0,0.0,0.0,1
+281,"css, html",0.0,0.0,0.0,1
+282,"css, html, javascript, reactjs, typescript",0.0,0.0,0.0,1
+283,"java, typescript",0.0,0.0,0.0,1
+284,"css, html, java, javascript, sql",0.0,0.0,0.0,1
+285,"c#, css, sql",5500.0,8000.0,6750.0,1
+286,"c#, jquery, sql",0.0,0.0,0.0,1
+261,sql,0.0,0.0,0.0,1
+288,"css, html, java, javascript, reactjs",0.0,0.0,0.0,1
+236,"ajax, css, html, javascript, jquery, sql",700.0,1000.0,850.0,1
+237,"ajax, jquery, sql",0.0,0.0,0.0,1
+238,"ajax, html, javascript, jquery, json, php, xml",0.0,0.0,0.0,1
+239,"ajax, java, sql",0.0,0.0,0.0,1
+240,"ajax, javascript, jquery, php",0.0,0.0,0.0,1
+241,"ajax, jquery, php, sql",0.0,0.0,0.0,1
+242,"bash, c#, perl, powershell, python, sql",0.0,0.0,0.0,1
+245,"css, html, sql",0.0,0.0,0.0,1
+246,"c#, python, sql",0.0,0.0,0.0,1
+248,typescript,0.0,0.0,0.0,1
+253,"html, javascript, python, sql, xml",0.0,0.0,0.0,1
+254,"bash, powershell, python",0.0,0.0,0.0,1
+255,"c++, java, sql",4000.0,5500.0,4750.0,1
+256,"powerbi, python, sql",0.0,0.0,0.0,1
+287,"html, java, javascript, reactjs, vuejs",0.0,0.0,0.0,1
+289,"css, golang, html, javascript, jquery, php, vuejs",3333.0,5000.0,4166.5,1
+342,"bash, python, sql",0.0,0.0,0.0,1
+320,"css, html, javascript, php",3000.0,4000.0,3500.0,1
+321,"oop, php, sql",7000.0,9500.0,8250.0,1
+322,"css, html, javascript, php",0.0,0.0,0.0,1
+323,"css, html, php, typescript",6000.0,8000.0,7000.0,1
+324,"css, html, java",6000.0,9000.0,7500.0,1
+325,"css, html, java, javascript",0.0,0.0,0.0,1
+326,"java, sql",12000.0,18000.0,15000.0,1
+327,"java, oop, php, python, sql",7000.0,10000.0,8500.0,1
+328,"php, python",7000.0,10000.0,8500.0,1
+330,"php, python",3000.0,4000.0,3500.0,1
+331,"javascript, python, sql",0.0,0.0,0.0,1
+332,"powershell, python",0.0,0.0,0.0,1
+333,"java, javascript, reactjs",6000.0,8000.0,7000.0,1
+336,"golang, java, php",0.0,0.0,0.0,1
+339,"bash, java, powershell, python",18000.0,21000.0,19500.0,1
+340,"bash, python",0.0,0.0,0.0,1
+341,"bash, python, sql",0.0,0.0,0.0,1
+318,"java, json",8000.0,12000.0,10000.0,1
+316,"golang, html, javascript, json, python, sql",0.0,0.0,0.0,1
+290,"css, html, java, javascript",0.0,0.0,0.0,1
+315,"java, javascript, php",0.0,0.0,0.0,1
+291,"css, html, javascript, sql",0.0,0.0,0.0,1
+292,"css, java, javascript, php, python",0.0,0.0,0.0,1
+294,"java, javascript, python",0.0,0.0,0.0,1
+295,"c#, sql, xml",0.0,0.0,0.0,1
+300,python,0.0,0.0,0.0,1
+301,"javascript, php, vuejs",5000.0,7000.0,6000.0,1
+303,"c#, css, html, javascript, typescript",0.0,0.0,0.0,1
+304,c#,5500.0,7500.0,6500.0,1
+305,"javascript, python, sql",0.0,0.0,0.0,1
+306,"javascript, python, sql",0.0,0.0,0.0,1
+307,"python, sql",0.0,0.0,0.0,1
+308,"c#, css, html, javascript, php, python, sql",0.0,0.0,0.0,1
+309,"c#, css, html, jquery, sql",0.0,0.0,0.0,1
+310,"c, css, html, java, javascript, oop, php",3700.0,5500.0,4600.0,1
+311,"c, java, json",5500.0,8250.0,6875.0,1
+312,"css, html, javascript, jquery, php, python, vuejs",0.0,0.0,0.0,1
+313,"css, html, java, javascript, jquery, reactjs",7000.0,9500.0,8250.0,1
+314,"reactjs, rust, sql, typescript",0.0,0.0,0.0,1
+875,"bash, c, c++, javascript, python",0.0,0.0,0.0,1
+876,"bash, c, golang, powershell, python",6000.0,8000.0,7000.0,1
+877,"bash, powershell, python",0.0,0.0,0.0,1
+1467,"c#, jquery, sql, vb",4500.0,6750.0,5625.0,1
+1457,"c#, sql",0.0,0.0,0.0,1
+1458,"c#, sql",9000.0,12000.0,10500.0,1
+1459,c#,0.0,0.0,0.0,1
+1460,"c#, sql, vb",0.0,0.0,0.0,1
+1461,"c#, java, sql",0.0,0.0,0.0,1
+1462,"c#, html, javascript, sql, typescript",5000.0,7000.0,6000.0,1
+1463,"c#, html, php, python, sql, vb",3000.0,4500.0,3750.0,1
+1464,"c#, sql",0.0,0.0,0.0,1
+1465,"c#, java",3200.0,4500.0,3850.0,1
+1466,"c#, java, python, sql",0.0,0.0,0.0,1
+1468,"c#, sql",8000.0,12000.0,10000.0,1
+1427,"c#, css, html, javascript, vb",0.0,0.0,0.0,1
+1469,"c#, sql, vb",0.0,0.0,0.0,1
+1470,"c#, sql, vb",0.0,0.0,0.0,1
+1471,c#,0.0,0.0,0.0,1
+1472,"c#, javascript",0.0,0.0,0.0,1
+1473,c#,0.0,0.0,0.0,1
+1474,"c#, sql",0.0,0.0,0.0,1
+1475,"c#, java, reactjs, sql",10000.0,12000.0,11000.0,1
+1476,"c#, html, typescript",0.0,0.0,0.0,1
+1477,"c#, java, jquery, sql, vb",5000.0,7500.0,6250.0,1
+1478,"c#, reactjs",4500.0,6750.0,5625.0,1
+1456,"c#, java, sql",0.0,0.0,0.0,1
+1455,"c#, html, javascript, json, sql, xml",0.0,0.0,0.0,1
+1454,c#,0.0,0.0,0.0,1
+1453,"c#, python",0.0,0.0,0.0,1
+1429,"c#, css, html, php",0.0,0.0,0.0,1
+1430,"c#, css, html, sql, xml",0.0,0.0,0.0,1
+1431,"c#, css, json, xml",0.0,0.0,0.0,1
+1432,"c#, css, javascript",0.0,0.0,0.0,1
+1433,"c#, sql",6500.0,8500.0,7500.0,1
+1434,"c#, java, javascript, json, php, xml",0.0,0.0,0.0,1
+1435,"c#, javascript, jquery, php",0.0,0.0,0.0,1
+1436,"c#, java, javascript, php, python",0.0,0.0,0.0,1
+1437,"c#, html, javascript, oop, sql, vb",0.0,0.0,0.0,1
+1438,"c#, oop, sql",0.0,0.0,0.0,1
+1439,"c#, java, oop, python",0.0,0.0,0.0,1
+1440,"c#, sql",3400.0,5000.0,4200.0,1
+1441,"c#, sql",3500.0,5000.0,4250.0,1
+1442,"c#, powershell, python, sql",0.0,0.0,0.0,1
+1443,"c#, sql",5500.0,6000.0,5750.0,1
+1445,"c#, java, xml",0.0,0.0,0.0,1
+1446,"c#, jquery",0.0,0.0,0.0,1
+1447,"c#, javascript, sql, vb",0.0,0.0,0.0,1
+1448,"c#, html, jquery, sql",0.0,0.0,0.0,1
+1450,"c#, sql, vb",0.0,0.0,0.0,1
+1452,"c#, java",5000.0,6500.0,5750.0,1
+1479,"c#, javascript, sql",4000.0,6000.0,5000.0,1
+1480,"c#, python",0.0,0.0,0.0,1
+1481,"c#, javascript, php, python",0.0,0.0,0.0,1
+1510,"c#, sql, vb",0.0,0.0,0.0,1
+1512,"c#, sql, xml",0.0,0.0,0.0,1
+1514,"c#, vb",4000.0,5500.0,4750.0,1
+1515,"c#, vb",0.0,0.0,0.0,1
+1516,"c++, java, php",2500.0,2800.0,2650.0,1
+1517,"c++, java, python",7500.0,11000.0,9250.0,1
+1518,"c++, java",0.0,0.0,0.0,1
+1519,"c++, javascript, python, sql",0.0,0.0,0.0,1
+1520,"c++, java, perl, python, sql",0.0,0.0,0.0,1
+1521,"c++, python",0.0,0.0,0.0,1
+1522,"c++, python",3000.0,4000.0,3500.0,1
+1523,"c++, java",0.0,0.0,0.0,1
+1524,"c++, java, sql",0.0,0.0,0.0,1
+1526,"c++, java, python",0.0,0.0,0.0,1
+1527,"c++, golang, rust",15000.0,20000.0,17500.0,1
+1528,c++,4500.0,6500.0,5500.0,1
+1529,"c++, python",0.0,0.0,0.0,1
+1530,"c++, java, python",0.0,0.0,0.0,1
+1532,"c++, java, php",0.0,0.0,0.0,1
+1533,"c++, java, python, sql",0.0,0.0,0.0,1
+1534,"c++, java, python",0.0,0.0,0.0,1
+1535,"c++, java, python",2500.0,3750.0,3125.0,1
+1511,"c#, sql",0.0,0.0,0.0,1
+1508,"c#, python",3500.0,5000.0,4250.0,1
+1482,"c#, html, javascript, sql",0.0,0.0,0.0,1
+1507,"c#, php",700.0,1000.0,850.0,1
+1483,"c#, sql, vb",0.0,0.0,0.0,1
+1484,"c#, sql",0.0,0.0,0.0,1
+1485,"c#, sql",0.0,0.0,0.0,1
+1486,"c#, java, javascript, json, php, sql, typescript",0.0,0.0,0.0,1
+1487,"c#, java, jquery, sql, vb",0.0,0.0,0.0,1
+1488,"c#, java, php, sql",0.0,0.0,0.0,1
+1489,"c#, java, sql",0.0,0.0,0.0,1
+1490,"c#, javascript",0.0,0.0,0.0,1
+1491,"c#, php, reactjs, typescript",0.0,0.0,0.0,1
+1492,c#,6800.0,10000.0,8400.0,1
+1493,"c#, sql",4500.0,6500.0,5500.0,1
+1494,"c#, powershell, sql",47100.0,75360.0,61230.0,1
+1495,"c#, sql, vb",0.0,0.0,0.0,1
+1496,c#,0.0,0.0,0.0,1
+1498,c#,5000.0,7500.0,6250.0,1
+1499,"c#, reactjs, sql",0.0,0.0,0.0,1
+1501,"c#, sql",2700.0,4000.0,3350.0,1
+1503,"c#, vb",0.0,0.0,0.0,1
+1504,"c#, sql",4500.0,6500.0,5500.0,1
+1505,"c#, vb",8000.0,12000.0,10000.0,1
+1506,c#,0.0,0.0,0.0,1
+1428,"c#, css, html, javascript, vb",2300.0,2800.0,2550.0,1
+1426,"c#, css, html, javascript, sql, vb",0.0,0.0,0.0,1
+1317,"python, sql",4000.0,6000.0,5000.0,1
+1361,"c#, c++, css, html, java, oop, python",5000.0,7500.0,6250.0,1
+1351,php,0.0,0.0,0.0,1
+1354,c,3000.0,3500.0,3250.0,1
+1356,c#,10000.0,15000.0,12500.0,1
+1358,"c#, c++",3800.0,4300.0,4050.0,1
+1359,"c#, c++",3500.0,5250.0,4375.0,1
+1360,"c#, c++, html, java, javascript, php, python, sql, xml",0.0,0.0,0.0,1
+1362,"c#, c++, css, html, java, javascript, python",0.0,0.0,0.0,1
+1425,"c#, css, html, javascript, php",0.0,0.0,0.0,1
+1363,"c#, c++, css, html, java, python",3300.0,4000.0,3650.0,1
+1364,"c#, c++, css, html, javascript, sql",0.0,0.0,0.0,1
+1365,"c#, c++, java, powershell, python",0.0,0.0,0.0,1
+1366,"c#, c++, java, powershell, python",5500.0,8000.0,6750.0,1
+1367,"c#, c++, java, python",0.0,0.0,0.0,1
+1368,"c#, c++, java, python, sql",3000.0,3600.0,3300.0,1
+1369,"c#, c++, java, php, sql",0.0,0.0,0.0,1
+1370,"c#, c++, oop, python, sql",0.0,0.0,0.0,1
+1371,"c#, c++, sql",3000.0,4500.0,3750.0,1
+1372,"c#, c++, java, vb",0.0,0.0,0.0,1
+1347,"html, javascript, python, sql",0.0,0.0,0.0,1
+1346,"css, html",7000.0,10000.0,8500.0,1
+1343,"c++, python",0.0,0.0,0.0,1
+1319,"python, sql",0.0,0.0,0.0,1
+1322,sql,0.0,0.0,0.0,1
+1323,sql,32970.0,56520.0,44745.0,1
+1324,sql,0.0,0.0,0.0,1
+1330,"css, html, javascript, php, python",5000.0,7500.0,6250.0,1
+1332,"css, html, javascript, jquery",0.0,0.0,0.0,1
+1334,"html, java, javascript",4000.0,6000.0,5000.0,1
+1338,"c#, sql",5000.0,7000.0,6000.0,1
+1339,"c#, html, javascript, python, sql",0.0,0.0,0.0,1
+1340,"c#, java, python",2000.0,2500.0,2250.0,1
+1341,"c#, java, python",0.0,0.0,0.0,1
+1342,"c++, python, sql",0.0,0.0,0.0,1
+1373,"c#, c++",0.0,0.0,0.0,1
+1375,"c#, c++, python, sql",0.0,0.0,0.0,1
+1376,"c#, c++, html, javascript, sql",0.0,0.0,0.0,1
+1402,"c#, css, html, javascript, sql, vb",2600.0,3900.0,3250.0,1
+1404,"c#, html, javascript, json, vb, xml",4600.0,5900.0,5250.0,1
+1405,"c#, html, javascript, json, vb",0.0,0.0,0.0,1
+1406,"c#, sql",0.0,0.0,0.0,1
+1407,"c#, css, html, java, javascript, jquery, perl, php, python, sql",0.0,0.0,0.0,1
+1408,"c#, css, html, java, javascript, jquery, python, xml",0.0,0.0,0.0,1
+1409,"c#, css, html, javascript, oop, sql, vb, xml",0.0,0.0,0.0,1
+1410,"c#, css, html, java, oop, php, sql, vb",0.0,0.0,0.0,1
+1411,"c#, css, html, java, php, sql, vb",0.0,0.0,0.0,1
+1412,"c#, css, html, java, javascript, sql",0.0,0.0,0.0,1
+1413,"c#, css, html, sql, vb",0.0,0.0,0.0,1
+1414,"c#, css, html, javascript, jquery, php",0.0,0.0,0.0,1
+1415,"c#, css, html, javascript, jquery",7400.0,11000.0,9200.0,1
+1416,"c#, css, html, javascript, jquery",5500.0,7000.0,6250.0,1
+1417,"c#, css, java, javascript, jquery, sql",0.0,0.0,0.0,1
+1418,"c#, css, html, java, javascript, sql",0.0,0.0,0.0,1
+1419,"c#, css, html, java, javascript, json, php, python",0.0,0.0,0.0,1
+1420,"c#, css, html, javascript, json, php, python",0.0,0.0,0.0,1
+1421,"c#, css, html, json, php, sql, vb",0.0,0.0,0.0,1
+1422,"c#, css, html, javascript, jquery, sql, vb",0.0,0.0,0.0,1
+1423,"c#, css, html, javascript, jquery, sql",3500.0,5250.0,4375.0,1
+1424,"c#, css, html, javascript, sql",4000.0,6000.0,5000.0,1
+1403,"c#, css, html",0.0,0.0,0.0,1
+1401,"c#, sql",0.0,0.0,0.0,1
+1377,"c#, c++, python",0.0,0.0,0.0,1
+1400,"c#, java, powershell, python",0.0,0.0,0.0,1
+1378,"c#, c++, java, vb",0.0,0.0,0.0,1
+1379,"c#, c++, html, java, sql",0.0,0.0,0.0,1
+1380,"c#, c++, java, javascript, php, sql, vb",0.0,0.0,0.0,1
+1382,"c#, c++, oop, sql",0.0,0.0,0.0,1
+1383,"c#, c++, python",3000.0,4000.0,3500.0,1
+1384,"c#, c++, vb",3800.0,5700.0,4750.0,1
+1385,"c#, c++",6000.0,8000.0,7000.0,1
+1386,"c#, oop",7000.0,8900.0,7950.0,1
+1387,"c#, html, javascript, sql, typescript",4000.0,6000.0,5000.0,1
+1388,"c#, html, sql, vb",5000.0,7000.0,6000.0,1
+1389,"c#, python",0.0,0.0,0.0,1
+1390,"c#, python",4500.0,6000.0,5250.0,1
+1391,"c#, html, sql, vb",0.0,0.0,0.0,1
+1392,"c#, vb",0.0,0.0,0.0,1
+1393,"c#, powershell, sql",8000.0,12000.0,10000.0,1
+1394,"c#, java, javascript, python, sql",0.0,0.0,0.0,1
+1395,"c#, java, python, sql",0.0,0.0,0.0,1
+1396,"c#, javascript, typescript",0.0,0.0,0.0,1
+1397,"c#, javascript, typescript",3800.0,5000.0,4400.0,1
+1398,"c#, javascript, typescript",5400.0,7000.0,6200.0,1
+1399,"c#, python, sql",0.0,0.0,0.0,1
+1537,"c++, java",0.0,0.0,0.0,1
+1538,"c++, python",0.0,0.0,0.0,1
+1539,"c, c#, c++",0.0,0.0,0.0,1
+1540,"c, c#, c++, python",0.0,0.0,0.0,1
+1704,powershell,4000.0,6000.0,5000.0,1
+1654,c,0.0,0.0,0.0,1
+1656,"c, xml",0.0,0.0,0.0,1
+1663,sql,0.0,0.0,0.0,1
+1665,java,211950.0,282600.0,247275.0,1
+1667,"css, html, php",3000.0,4200.0,3600.0,1
+1671,"html, javascript, jquery",5000.0,7000.0,6000.0,1
+1672,"html, java, sql",0.0,0.0,0.0,1
+1749,"java, sql",4500.0,6500.0,5500.0,1
+1751,python,0.0,0.0,0.0,1
+1753,"php, python",0.0,0.0,0.0,1
+1754,java,0.0,0.0,0.0,1
+1712,"perl, python",5500.0,7500.0,6500.0,1
+1714,"css, html, javascript, jquery, php",0.0,0.0,0.0,1
+1716,html,4500.0,5500.0,5000.0,1
+1720,sql,0.0,0.0,0.0,1
+1728,"powershell, python",0.0,0.0,0.0,1
+1731,sql,0.0,0.0,0.0,1
+1732,"powershell, python",0.0,0.0,0.0,1
+1653,c,0.0,0.0,0.0,1
+1652,c,0.0,0.0,0.0,1
+1650,c,0.0,0.0,0.0,1
+1565,"c, c++, cobol, java",0.0,0.0,0.0,1
+1567,"c, c++, java, php, sql",0.0,0.0,0.0,1
+1568,"c, c++, json, perl, python, xml",0.0,0.0,0.0,1
+1569,"c, c++, python",0.0,0.0,0.0,1
+1570,"c, c++, python",0.0,0.0,0.0,1
+1571,"c, c++",0.0,0.0,0.0,1
+1573,"c, c++",6000.0,8500.0,7250.0,1
+1574,"c, c++, python, sql",0.0,0.0,0.0,1
+1575,"c, c++",0.0,0.0,0.0,1
+1577,"c, c++, perl",0.0,0.0,0.0,1
+1578,"c, c++, python",11000.0,16000.0,13500.0,1
+1579,"c, c++",0.0,0.0,0.0,1
+1580,"c, c++, vb",0.0,0.0,0.0,1
+1581,"c, c++, java, sql",0.0,0.0,0.0,1
+1582,"c, c++",0.0,0.0,0.0,1
+1583,"c, c++",0.0,0.0,0.0,1
+1584,"c, c++, java",0.0,0.0,0.0,1
+1585,"c, c++, javascript",0.0,0.0,0.0,1
+1586,"c, c++, html, javascript, python, vb",3000.0,4500.0,3750.0,1
+1587,"c, c++, html, javascript, python, vb",0.0,0.0,0.0,1
+1588,"c, c++, java, javascript",0.0,0.0,0.0,1
+1589,"c, c++, python",0.0,0.0,0.0,1
+1566,"c, c++, python, sql",0.0,0.0,0.0,1
+1564,"c, c++, python",0.0,0.0,0.0,1
+1591,"c, c++, python",0.0,0.0,0.0,1
+1563,"c, c++, java, python",0.0,0.0,0.0,1
+1541,"c, c#, c++, html, java, javascript, php, python, sql, xml",0.0,0.0,0.0,1
+1542,"c, c#, c++, html, java, javascript, php, python, sql, xml",0.0,0.0,0.0,1
+1543,"c, c#, c++, html, java, javascript, php, python, sql, xml",0.0,0.0,0.0,1
+1544,"c, c#, c++, html, java, javascript, php, python, sql, xml",0.0,0.0,0.0,1
+1545,"c, c#, c++, sql",10000.0,15000.0,12500.0,1
+1546,"c, c#, c++, perl, python",0.0,0.0,0.0,1
+1547,"c, c#, c++, sql",0.0,0.0,0.0,1
+1548,"c, c#, c++, vb",0.0,0.0,0.0,1
+1549,"c, c#, c++, java, python",0.0,0.0,0.0,1
+1550,"c, c#, c++, java, vb",3200.0,4480.0,3840.0,1
+1551,"c, c#, c++, oop, python, vb",0.0,0.0,0.0,1
+1552,"c, c#, c++, python",0.0,0.0,0.0,1
+1553,"c, c#, c++, php, python",0.0,0.0,0.0,1
+1554,"c, c#, c++",0.0,0.0,0.0,1
+1555,"c, c#, c++, java",0.0,0.0,0.0,1
+1556,"c, c#, c++, java, javascript, python, sql, typescript",0.0,0.0,0.0,1
+1558,"c, c#, css, html, java, javascript, jquery, php",3500.0,5000.0,4250.0,1
+1559,"c, c#, css, html, java, jquery, json, php, python",0.0,0.0,0.0,1
+1560,"c, c#, css, html, java, javascript, sql, vb, xml",6000.0,9000.0,7500.0,1
+1561,"c, c#, python, reactjs, vuejs",0.0,0.0,0.0,1
+1562,"c, c#, java",0.0,0.0,0.0,1
+1590,"c, c++",3000.0,4500.0,3750.0,1
+1594,"c, c++",0.0,0.0,0.0,1
+1648,c,0.0,0.0,0.0,1
+1621,c,0.0,0.0,0.0,1
+1623,c,0.0,0.0,0.0,1
+1624,c,0.0,0.0,0.0,1
+1625,c,3000.0,4500.0,3750.0,1
+1626,c,0.0,0.0,0.0,1
+1627,"c, python",0.0,0.0,0.0,1
+1628,c,0.0,0.0,0.0,1
+1629,c,3300.0,4500.0,3900.0,1
+1630,"c, html, java, javascript, json",8000.0,11200.0,9600.0,1
+1632,"c, java, javascript",8000.0,12000.0,10000.0,1
+1633,"c, java, sql",600.0,900.0,750.0,1
+1634,"c, java, php",6000.0,8000.0,7000.0,1
+1636,c,0.0,0.0,0.0,1
+1637,c,0.0,0.0,0.0,1
+1638,c,0.0,0.0,0.0,1
+1639,"c, java, javascript, perl, vb",5000.0,6500.0,5750.0,1
+1640,"c, java, php",0.0,0.0,0.0,1
+1641,"c, javascript, php, sql",0.0,0.0,0.0,1
+1642,c,0.0,0.0,0.0,1
+1643,c,0.0,0.0,0.0,1
+1644,c,0.0,0.0,0.0,1
+1646,c,0.0,0.0,0.0,1
+1622,c,900.0,1100.0,1000.0,1
+1620,"c, java, python, sql",3000.0,4200.0,3600.0,1
+1595,c,0.0,0.0,0.0,1
+1619,c,0.0,0.0,0.0,1
+1596,"c, golang, java, python, sql",8000.0,11000.0,9500.0,1
+1597,c,0.0,0.0,0.0,1
+1598,c,0.0,0.0,0.0,1
+1599,c,0.0,0.0,0.0,1
+1600,c,5500.0,7500.0,6500.0,1
+1601,"c, cobol, java",0.0,0.0,0.0,1
+1602,c,0.0,0.0,0.0,1
+1603,c,0.0,0.0,0.0,1
+1604,c,0.0,0.0,0.0,1
+1605,"c, java, xml",0.0,0.0,0.0,1
+1606,"c, css, html, javascript",0.0,0.0,0.0,1
+1608,"c, css, html, java, javascript",4500.0,6500.0,5500.0,1
+1610,"c, powershell, python",0.0,0.0,0.0,1
+1611,"c, java, python, sql",0.0,0.0,0.0,1
+1612,"c, java, json, sql, xml",0.0,0.0,0.0,1
+1613,"c, java, sql",0.0,0.0,0.0,1
+1614,"c, java, python, sql",0.0,0.0,0.0,1
+1615,c,47100.0,56520.0,51810.0,1
+1616,c,0.0,0.0,0.0,1
+1617,c,0.0,0.0,0.0,1
+1618,c,0.0,0.0,0.0,1
+1318,"python, sql",5000.0,7000.0,6000.0,1
+1316,"python, sql",0.0,0.0,0.0,1
+878,"bash, powershell, python",0.0,0.0,0.0,1
+1026,typescript,0.0,0.0,0.0,1
+1016,"php, python",12000.0,18000.0,15000.0,1
+1019,"powershell, python",7000.0,10500.0,8750.0,1
+1020,"java, python, sql",0.0,0.0,0.0,1
+1021,java,0.0,0.0,0.0,1
+1022,java,0.0,0.0,0.0,1
+1023,"javascript, typescript",0.0,0.0,0.0,1
+1024,"javascript, typescript",0.0,0.0,0.0,1
+1027,"java, sql",0.0,0.0,0.0,1
+985,"css, html, java, javascript",8000.0,12000.0,10000.0,1
+1029,python,0.0,0.0,0.0,1
+1030,sql,0.0,0.0,0.0,1
+1032,"javascript, powershell, python",0.0,0.0,0.0,1
+1033,sql,0.0,0.0,0.0,1
+1013,"java, sql",0.0,0.0,0.0,1
+1011,"javascript, php",3500.0,5000.0,4250.0,1
+987,"css, html, javascript, python, sql",800.0,1000.0,900.0,1
+988,"css, html, java, javascript",9000.0,13000.0,11000.0,1
+989,"powershell, python",0.0,0.0,0.0,1
+993,"java, python",0.0,0.0,0.0,1
+994,"python, sql",0.0,0.0,0.0,1
+995,"python, sql",6000.0,9000.0,7500.0,1
+997,sql,0.0,0.0,0.0,1
+998,"powershell, sql",0.0,0.0,0.0,1
+999,"golang, sql, typescript",0.0,0.0,0.0,1
+1000,"powershell, python, sql",0.0,0.0,0.0,1
+1002,python,0.0,0.0,0.0,1
+1004,"python, sql",0.0,0.0,0.0,1
+1005,"java, reactjs, sql",0.0,0.0,0.0,1
+1006,python,10000.0,15000.0,12500.0,1
+1008,sql,0.0,0.0,0.0,1
+1078,"c#, perl, sql, vb",0.0,0.0,0.0,1
+1079,"c#, css, html, java, javascript, sql, xml",3000.0,4500.0,3750.0,1
+1080,"c#, css, html, java, javascript, sql, xml",6000.0,8000.0,7000.0,1
+1081,"c, c++, java, python",0.0,0.0,0.0,1
+1082,"c, c++, python",0.0,0.0,0.0,1
+1087,"perl, python",0.0,0.0,0.0,1
+1090,"css, html, javascript, jquery, sql, vb",0.0,0.0,0.0,1
+1091,"css, html, php",0.0,0.0,0.0,1
+1068,sql,0.0,0.0,0.0,1
+1066,"python, sql",0.0,0.0,0.0,1
+1045,sql,9000.0,13000.0,11000.0,1
+1047,html,0.0,0.0,0.0,1
+1050,powershell,0.0,0.0,0.0,1
+1052,powershell,0.0,0.0,0.0,1
+1054,"jquery, php",5000.0,7000.0,6000.0,1
+1059,sql,0.0,0.0,0.0,1
+1061,powershell,3200.0,4500.0,3850.0,1
+1063,"php, python",6500.0,9000.0,7750.0,1
+1064,"powershell, python",0.0,0.0,0.0,1
+986,"css, html, java, javascript, reactjs",0.0,0.0,0.0,1
+984,"css, html, java, javascript",6000.0,9000.0,7500.0,1
+1315,"python, sql",0.0,0.0,0.0,1
+917,"c#, java, javascript, python, sql",0.0,0.0,0.0,1
+908,"c#, java, php, python, sql",5500.0,8000.0,6750.0,1
+910,"c#, c++, java, javascript, oop",4850.0,7250.0,6050.0,1
+912,"c#, sql",47100.0,84780.0,65940.0,1
+913,c#,0.0,0.0,0.0,1
+914,"c#, css, html, javascript, vb",7500.0,11000.0,9250.0,1
+915,"c#, css, html, javascript",5500.0,8000.0,6750.0,1
+916,"c#, css, html, javascript, sql",32970.0,56520.0,44745.0,1
+919,"c#, javascript, reactjs",84780.0,117750.0,101265.0,1
+983,"css, html, javascript",0.0,0.0,0.0,1
+920,"c#, sql",4500.0,6500.0,5500.0,1
+921,c#,0.0,0.0,0.0,1
+922,"c#, java, javascript, python, sql",0.0,0.0,0.0,1
+923,"c, c#, c++, javascript, sql",4350.0,6500.0,5425.0,1
+924,"c, c++, css, html, javascript, php",12000.0,15000.0,13500.0,1
+925,"c, c++, python",3000.0,3200.0,3100.0,1
+926,"c, html, javascript, python",0.0,0.0,0.0,1
+927,"c, xml",0.0,0.0,0.0,1
+928,"c, golang, java, javascript, sql, vuejs",0.0,0.0,0.0,1
+904,"c, java, javascript, php, python, rust, sql",11000.0,15000.0,13000.0,1
+903,"c#, sql",0.0,0.0,0.0,1
+902,"java, python, sql",9500.0,10700.0,10100.0,1
+879,"bash, powershell, python",0.0,0.0,0.0,1
+880,"bash, css, html, java, javascript, jquery, powershell, python, reactjs, sql",0.0,0.0,0.0,1
+881,"bash, powershell, python",0.0,0.0,0.0,1
+882,"bash, python, sql",0.0,0.0,0.0,1
+883,"bash, python",7000.0,8000.0,7500.0,1
+884,"bash, powershell, python",0.0,0.0,0.0,1
+885,"bash, python",0.0,0.0,0.0,1
+886,"bash, powershell",0.0,0.0,0.0,1
+887,"bash, sql",7550.0,11000.0,9275.0,1
+888,"bash, perl, php, python",0.0,0.0,0.0,1
+889,"bash, powershell, python",0.0,0.0,0.0,1
+890,"bash, powershell, python, sql",0.0,0.0,0.0,1
+891,sql,0.0,0.0,0.0,1
+893,"c, c#, c++, python, sql",0.0,0.0,0.0,1
+894,sql,0.0,0.0,0.0,1
+895,"python, sql",0.0,0.0,0.0,1
+896,"java, python, sql",0.0,0.0,0.0,1
+897,"java, python, sql",0.0,0.0,0.0,1
+898,powershell,6000.0,8000.0,7000.0,1
+899,"java, sql",0.0,0.0,0.0,1
+957,python,0.0,0.0,0.0,1
+960,"java, sql",0.0,0.0,0.0,1
+961,"python, sql",18000.0,25000.0,21500.0,1
+962,"java, python",0.0,0.0,0.0,1
+963,python,7500.0,10000.0,8750.0,1
+966,python,0.0,0.0,0.0,1
+967,powershell,0.0,0.0,0.0,1
+970,sql,0.0,0.0,0.0,1
+977,"python, sql",0.0,0.0,0.0,1
+979,"css, javascript, jquery",6000.0,9000.0,7500.0,1
+956,"javascript, oop, typescript",0.0,0.0,0.0,1
+955,"powershell, python",0.0,0.0,0.0,1
+936,"php, python",9000.0,13500.0,11250.0,1
+937,"css, html, javascript, jquery, php, python, sql",0.0,0.0,0.0,1
+938,"golang, javascript, sql",0.0,0.0,0.0,1
+941,sql,0.0,0.0,0.0,1
+945,"java, javascript, python, sql",0.0,0.0,0.0,1
+946,"css, html, javascript, jquery, php",0.0,0.0,0.0,1
+947,"css, html, sql",0.0,0.0,0.0,1
+948,"oop, php, python",5500.0,8000.0,6750.0,1
+949,"oop, php, python",800.0,1200.0,1000.0,1
+950,"python, sql",0.0,0.0,0.0,1
+951,"javascript, php",0.0,0.0,0.0,1
+952,"python, sql",0.0,0.0,0.0,1
+953,"java, sql",0.0,0.0,0.0,1
+954,sql,0.0,0.0,0.0,1
+1095,sql,0.0,0.0,0.0,1
+1245,"php, sql",0.0,0.0,0.0,1
+1235,sql,0.0,0.0,0.0,1
+1236,sql,3000.0,4500.0,3750.0,1
+1237,"powerbi, python, sql",3500.0,4500.0,4000.0,1
+1238,sql,0.0,0.0,0.0,1
+1239,sql,0.0,0.0,0.0,1
+1243,"python, sql",0.0,0.0,0.0,1
+1246,sql,0.0,0.0,0.0,1
+1247,sql,4000.0,6000.0,5000.0,1
+1248,sql,0.0,0.0,0.0,1
+1251,sql,0.0,0.0,0.0,1
+1253,"powershell, sql",6000.0,8000.0,7000.0,1
+1254,"python, sql",0.0,0.0,0.0,1
+1257,powerbi,0.0,0.0,0.0,1
+1234,"python, sql",0.0,0.0,0.0,1
+1231,"css, javascript",0.0,0.0,0.0,1
+1210,"c#, css, html, javascript",0.0,0.0,0.0,1
+1211,"c#, java, python, sql",0.0,0.0,0.0,1
+1212,c#,0.0,0.0,0.0,1
+1213,"c++, java, python",0.0,0.0,0.0,1
+1214,"c++, java, python",0.0,0.0,0.0,1
+1215,"c, sql",0.0,0.0,0.0,1
+1216,c,0.0,0.0,0.0,1
+1217,"c, java, sql",0.0,0.0,0.0,1
+1218,c,0.0,0.0,0.0,1
+1219,"c, sql",0.0,0.0,0.0,1
+1221,sql,6000.0,9000.0,7500.0,1
+1222,"java, python",84000.0,120000.0,102000.0,1
+1223,sql,0.0,0.0,0.0,1
+1224,sql,0.0,0.0,0.0,1
+1225,"jquery, php, sql",0.0,0.0,0.0,1
+1229,"css, html, javascript",0.0,0.0,0.0,1
+1230,"css, html",0.0,0.0,0.0,1
+1259,sql,0.0,0.0,0.0,1
+1260,sql,2500.0,3700.0,3100.0,1
+1261,sql,0.0,0.0,0.0,1
+1289,"javascript, sql",3500.0,5000.0,4250.0,1
+1291,sql,0.0,0.0,0.0,1
+1293,sql,0.0,0.0,0.0,1
+1298,sql,0.0,0.0,0.0,1
+1300,python,0.0,0.0,0.0,1
+1301,"python, sql",0.0,0.0,0.0,1
+1302,"python, sql",4500.0,5500.0,5000.0,1
+1303,sql,0.0,0.0,0.0,1
+1306,sql,0.0,0.0,0.0,1
+1309,powerbi,0.0,0.0,0.0,1
+1310,"powerbi, sql",0.0,0.0,0.0,1
+1311,"powerbi, sql",5000.0,7000.0,6000.0,1
+1314,python,0.0,0.0,0.0,1
+1290,sql,0.0,0.0,0.0,1
+1288,"sql, vb",6000.0,9000.0,7500.0,1
+1262,sql,3500.0,4500.0,4000.0,1
+1287,python,0.0,0.0,0.0,1
+1263,sql,0.0,0.0,0.0,1
+1265,"python, sql",6800.0,7000.0,6900.0,1
+1267,sql,0.0,0.0,0.0,1
+1269,"php, sql",0.0,0.0,0.0,1
+1271,sql,0.0,0.0,0.0,1
+1272,sql,4500.0,6500.0,5500.0,1
+1273,sql,2500.0,3100.0,2800.0,1
+1276,"python, sql",3000.0,4000.0,3500.0,1
+1278,"python, sql",0.0,0.0,0.0,1
+1279,sql,0.0,0.0,0.0,1
+1282,"java, python, sql",0.0,0.0,0.0,1
+1283,"python, sql",0.0,0.0,0.0,1
+1285,python,0.0,0.0,0.0,1
+1209,"python, sql",0.0,0.0,0.0,1
+1205,"c#, javascript, sql, vb, xml",0.0,0.0,0.0,1
+1124,"css, html, javascript, jquery, php",5500.0,7000.0,6250.0,1
+1126,"css, html, javascript",0.0,0.0,0.0,1
+1127,"css, java, json, typescript",9000.0,12600.0,10800.0,1
+1128,"css, html, javascript, jquery, php, reactjs",6000.0,9000.0,7500.0,1
+1129,"css, html, javascript, php, reactjs",3000.0,4500.0,3750.0,1
+1130,css,0.0,0.0,0.0,1
+1131,"css, html, javascript, sql",0.0,0.0,0.0,1
+1132,"css, html, javascript, reactjs, typescript",0.0,0.0,0.0,1
+1133,"css, html",11000.0,16000.0,13500.0,1
+1134,"css, html, java, javascript",0.0,0.0,0.0,1
+1135,"css, html, javascript, reactjs, vuejs",0.0,0.0,0.0,1
+1136,"css, html, javascript, php",3800.0,5500.0,4650.0,1
+1137,"css, html, java, javascript, python, sql",0.0,0.0,0.0,1
+1138,"css, html, javascript",0.0,0.0,0.0,1
+1139,"css, golang, html, sql",7000.0,8000.0,7500.0,1
+1140,"css, html, javascript",0.0,0.0,0.0,1
+1141,"css, html, javascript, php",0.0,0.0,0.0,1
+1142,"css, html, jquery, php, sql",4200.0,6200.0,5200.0,1
+1143,"css, html, php, sql",0.0,0.0,0.0,1
+1144,"javascript, sql, xml",0.0,0.0,0.0,1
+1145,"javascript, python, typescript",0.0,0.0,0.0,1
+1146,java,0.0,0.0,0.0,1
+1125,"css, html, javascript, php",7000.0,9500.0,8250.0,1
+1123,"java, javascript, python",0.0,0.0,0.0,1
+1148,"php, python",1962.5,3925.0,2943.75,1
+1122,"java, sql",0.0,0.0,0.0,1
+1101,sql,37680.0,47100.0,42390.0,1
+1103,sql,0.0,0.0,0.0,1
+1106,"bash, javascript, python",3700.0,5500.0,4600.0,1
+1107,"powerbi, python, sql",0.0,0.0,0.0,1
+1108,"c#, c++, css, html, java, python",0.0,0.0,0.0,1
+1111,"c#, css, html, java, javascript, php, python, sql",0.0,0.0,0.0,1
+1112,"c#, golang, java, python",12000.0,18000.0,15000.0,1
+1113,c#,0.0,0.0,0.0,1
+1114,"c#, sql, vb",0.0,0.0,0.0,1
+1115,c#,0.0,0.0,0.0,1
+1116,"c#, javascript, typescript",10000.0,15000.0,12500.0,1
+1117,"c#, python, sql",0.0,0.0,0.0,1
+1118,"css, html, javascript",6000.0,9000.0,7500.0,1
+1120,java,5000.0,7500.0,6250.0,1
+1121,java,0.0,0.0,0.0,1
+1147,html,0.0,0.0,0.0,1
+1150,golang,0.0,0.0,0.0,1
+1204,"bash, perl",0.0,0.0,0.0,1
+1179,"bash, powershell, sql",0.0,0.0,0.0,1
+1181,"bash, c++, powershell, python",0.0,0.0,0.0,1
+1183,"bash, c, c++, java, perl, python",0.0,0.0,0.0,1
+1184,"bash, c, c++, sql",0.0,0.0,0.0,1
+1185,"bash, c, python",4000.0,6000.0,5000.0,1
+1186,"bash, perl, php, python",0.0,0.0,0.0,1
+1187,"bash, python, sql",4000.0,5000.0,4500.0,1
+1188,"bash, perl, python",3300.0,4900.0,4100.0,1
+1189,"bash, python",0.0,0.0,0.0,1
+1190,bash,9000.0,12000.0,10500.0,1
+1191,"bash, python",0.0,0.0,0.0,1
+1192,"bash, powershell, python",0.0,0.0,0.0,1
+1193,"bash, css, html, javascript, json, perl, php, sql, vb, xml",5000.0,7500.0,6250.0,1
+1194,"bash, css, html, java, javascript, powershell, sql",0.0,0.0,0.0,1
+1195,"bash, python",0.0,0.0,0.0,1
+1196,"bash, python",0.0,0.0,0.0,1
+1197,"bash, python",0.0,0.0,0.0,1
+1198,"bash, powershell",0.0,0.0,0.0,1
+1199,bash,6000.0,9000.0,7500.0,1
+1201,"bash, php, powershell",2350.0,3500.0,2925.0,1
+1202,bash,4500.0,5000.0,4750.0,1
+1203,"bash, powershell",0.0,0.0,0.0,1
+1180,"bash, c#, c++, json, perl, sql, xml",3500.0,5000.0,4250.0,1
+1176,"php, sql",10000.0,15000.0,12500.0,1
+1154,"javascript, typescript",0.0,0.0,0.0,1
+1158,sql,0.0,0.0,0.0,1
+1160,"java, sql, xml",6000.0,9000.0,7500.0,1
+1161,typescript,6000.0,8000.0,7000.0,1
+1163,java,0.0,0.0,0.0,1
+1165,"javascript, json",5000.0,7000.0,6000.0,1
+1167,php,0.0,0.0,0.0,1
+1170,html,2800.0,3800.0,3300.0,1
+1171,typescript,61.23,37680.0,18870.615,1
+1174,"java, javascript",0.0,0.0,0.0,1

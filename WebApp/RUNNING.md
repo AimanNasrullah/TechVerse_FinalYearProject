@@ -1,6 +1,7 @@
 # Running TechVerse locally
 
-Requires Python 3.11 or 3.12 (the pinned numpy/pandas/scikit-learn versions have no wheels for 3.13+).
+Tested with Python 3.14 on Windows. Other recent Python versions (3.11+) should work, but you may need to
+adjust the versions in `requirements.txt` if a package has no wheel for your Python.
 
 ## PowerShell
 
@@ -46,6 +47,14 @@ python main.py
 ```
 
 Run each `populate-*` command once per database; running it twice inserts duplicate rows.
+To start over, delete `WebApp/instance/techverse.db` and repeat the steps.
+
+## Quick self-check
+
+```powershell
+python scripts\smoke_check.py            # uses a throwaway SQLite DB, loads all CSVs, exercises the routes
+python scripts\smoke_check.py --fast     # loads only a sample of the job data
+```
 
 ## Configuration
 
@@ -56,3 +65,10 @@ the defaults are a SQLite database in `WebApp/instance/`, CSVs from `<repo>/DATA
 - `/maps` and `/Cmaps` need `malaysia-with-regions_.geojson`. It is not in the repo; put it in `DATA/` or set `GEOJSON_PATH`. Without it those pages show a "map data missing" message.
 - `/chat` needs the legacy `GEMINI_API_KEY` and the `google-generativeai` package (not in `requirements.txt`); otherwise it returns 503.
 - NLTK stopwords are downloaded automatically the first time the dashboard needs them.
+
+## Locked-down Windows machines
+
+If Windows Application Control blocks a compiled package (e.g. `DLL load failed ... Application Control policy`):
+
+- SQLAlchemy: `$env:DISABLE_SQLALCHEMY_CEXT = "1"; pip install --force-reinstall --no-deps --no-binary sqlalchemy SQLAlchemy==2.1.10` (pure-Python build).
+- `regex`: an older release such as the pinned `2025.11.3` may be allowed when the newest one is blocked.

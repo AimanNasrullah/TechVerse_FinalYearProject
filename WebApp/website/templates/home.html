@@ -756,9 +756,8 @@ document.getElementById('graph').on('plotly_click', function(data) {
             size: 10,
             colorbar: {
                 thickness: 15,
-                title: 'Node Connections',
-                xanchor: 'left',
-                titleside: 'right'
+                title: {text: 'Node Connections', side: 'right'},
+                xanchor: 'left'
             },
             line_width: 2,
             color: []  // Initialize an empty array for node colors

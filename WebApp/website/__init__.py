@@ -23,12 +23,8 @@ def create_app(test_config=None):
     app.register_blueprint(views, url_prefix='/')
     app.register_blueprint(auth, url_prefix='/')
 
-    # database creation
+    # models must be imported so Alembic/SQLAlchemy know the tables; schema is created with `flask db upgrade`
     from .models import User,userDetails,JobDetail,dashboardProgLang,dashboard
-
-    
-    with app.app_context():
-        db.create_all()  # This will create the tables if they don't exist
 
     login_manager = LoginManager()
     login_manager.login_view = 'auth.login' # where we go if we're not login
@@ -37,7 +33,7 @@ def create_app(test_config=None):
     # telling flask, how we load a user
     @login_manager.user_loader
     def load_user(id):
-      return User.query.get(int(id))  # telling flask what user we're looking for using user id
+      return db.session.get(User, int(id))  # telling flask what user we're looking for using user id
 
     from .models import populate_database, csv_file_path, populateDashboardProgLang, dashboardProgLang_filePath, populateDashboard, dashboardFilePath, populateAssociationProgLang ,associationProgLangFilePath, populateAssociationRules,associationFilePath, frequentItemsetsFilePath,populateFrequentItemsets
     @app.cli.command("populate-db")   # only run if run in terminal
