@@ -379,6 +379,7 @@
                 <div class="map-container">
                     <iframe id="mapFrame" src="{{ map1_url }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;"></iframe>
                 </div>
+                {% include "_map_attribution.html" %}
                 {% else %}
                 <p id="map-missing">Map data missing: add <code>malaysia-with-regions_.geojson</code> to the <code>DATA</code> folder (or set <code>GEOJSON_PATH</code>) to show the state maps.</p>
                 {% endif %}

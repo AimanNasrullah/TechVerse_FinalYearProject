@@ -29,7 +29,9 @@ First release of the revived 2024 final-year project.
   scale, missing password field on login, password-reset pages, empty recommendation results.
 - Saving preferences twice created duplicate rows; blank "years of experience" stored invalid data;
   profile edits accepted empty names and invalid emails.
-- Dashboard map now works on a fresh checkout; maps are built in memory instead of written to `static/`.
+- State maps work out of the box: the missing boundary file is replaced by open data (OpenStreetMap via
+  geoBoundaries, ODbL, credited under each map); all 4,839 jobs are placed, the whole country is in view and
+  states without jobs are grey. Maps are built in memory and cached instead of written to `static/`.
 - Dashboard search for skills like `c#` (URL encoding); readable "no matching jobs" message.
 
 ### Performance
@@ -41,4 +43,4 @@ First release of the revived 2024 final-year project.
   unused imports and the unused `seaborn` and `mlxtend` dependencies.
 
 ### Testing
-- 522 pytest tests (99% coverage), plus smoke, live-HTTP and headless-browser check scripts.
+- 529 pytest tests (99% coverage), plus smoke, live-HTTP and headless-browser check scripts.

@@ -24,6 +24,8 @@
 !/DATA/newAssociationRules.csv
 !/DATA/new_associationRulesProgLang.csv
 !/DATA/newFrequentItemsets.csv
+!/DATA/malaysia-with-regions_.geojson
+!/DATA/malaysia-with-regions_.SOURCE.md
 
 # ---------------------------------------------------------------------------
 # Rules below apply everywhere (including inside WebApp/ and .github/)

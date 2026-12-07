@@ -1140,3 +1140,37 @@ def test_sign_up_page_does_not_log_form_data_to_console(client):
 
 def test_login_page_links_to_forgot_password(client):
     assert 'href="/forgot_password"' in _text(client.get("/login"))
+
+# --------------------------------------------------------------------------------------------------------------
+# Shipped state boundaries (DATA/malaysia-with-regions_.geojson, geoBoundaries / OpenStreetMap, ODbL)
+# --------------------------------------------------------------------------------------------------------------
+
+SHIPPED_GEOJSON = Path(__file__).resolve().parents[2] / "DATA" / "malaysia-with-regions_.geojson"
+
+
+def test_shipped_geojson_has_one_feature_per_state_with_app_names():
+    data = json.loads(SHIPPED_GEOJSON.read_text(encoding="utf-8"))
+    names = [f["properties"]["name"] for f in data["features"]]
+    assert len(names) == len(set(names)) == 16
+    # Every state name the job data can produce must exist on the map, otherwise its jobs are not drawn.
+    app_names = {views.STATE_NAME_MAPPING.get(k, k) for k in views.STATE_NAME_MAPPING}
+    assert app_names <= set(names)
+    assert "OpenStreetMap" in data["attribution"]
+
+
+def test_shipped_geojson_places_every_fixture_job_on_the_map(app, monkeypatch):
+    pytest.importorskip("geopandas")
+    app.config["GEOJSON_PATH"] = str(SHIPPED_GEOJSON)
+    with app.app_context():
+        states_df, merged = views._jobs_by_state(views.load_geojson())
+    assert int(merged["count"].fillna(0).sum()) == int(states_df["count"].sum()) > 0
+
+
+@pytest.mark.parametrize("path", ["/maps", "/Cmaps"])
+def test_map_pages_credit_openstreetmap(app, auth_client, tiny_geojson, path):
+    body = _text(auth_client.get(path))
+    assert "OpenStreetMap contributors" in body and "openstreetmap.org/copyright" in body
+
+
+def test_dashboard_map_credits_openstreetmap(auth_client, tiny_geojson):
+    assert "OpenStreetMap contributors" in _text(auth_client.get("/"))

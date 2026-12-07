@@ -588,6 +588,13 @@ STATE_NAME_MAPPING = {
 }
 
 MAP_KINDS = ('states', 'choropleth')
+NO_JOBS_FILL = '#d9d9d9'  # states without any job ads (e.g. Perlis)
+
+def _new_map(gdf):
+    m = folium.Map(location=[4.2105, 101.9758], zoom_start=6, tiles=None)  # No base tiles
+    minx, miny, maxx, maxy = gdf.total_bounds
+    m.fit_bounds([[miny, minx], [maxy, maxx]])  # show Peninsular Malaysia, Sabah and Sarawak
+    return m
 _map_cache = {}
 
 def _jobs_by_state(gdf):
@@ -599,11 +606,11 @@ def _jobs_by_state(gdf):
 
 def _build_choropleth_map(gdf):
     states_count_df, merged_gdf = _jobs_by_state(gdf)
-    m = folium.Map(location=[4.2105, 101.9758], zoom_start=6, tiles=None)  # No base tiles
+    m = _new_map(gdf)
 
     # bins must increase monotonically, so the max is merged in rather than always appended last
     max_count = int(states_count_df['count'].max()) if not states_count_df.empty else 1
-    threshold_scale = sorted({1, 100, 500, 1500, max_count})
+    threshold_scale = sorted({0, 100, 500, 1500, max_count})
 
     folium.Choropleth(
         geo_data=merged_gdf,
@@ -615,6 +622,7 @@ def _build_choropleth_map(gdf):
         fill_opacity=0.7,
         line_opacity=0.2,
         threshold_scale=threshold_scale,
+        nan_fill_color=NO_JOBS_FILL,
         legend_name='Job Count'
     ).add_to(m)
 
@@ -631,7 +639,7 @@ def _build_choropleth_map(gdf):
 
 def _build_states_map(gdf):
     _, merged_gdf = _jobs_by_state(gdf)
-    m = folium.Map(location=[4.2105, 101.9758], zoom_start=6, tiles=None)  # No base tiles
+    m = _new_map(gdf)
 
     for _, row in merged_gdf.iterrows():
         count = int(row['count']) if pd.notna(row['count']) else 0
@@ -647,7 +655,7 @@ def _build_states_map(gdf):
         geojson = folium.GeoJson(
             feature,
             style_function=lambda feature: {
-                'fillColor': 'blue' if feature['properties']['count'] > 0 else None,
+                'fillColor': 'blue' if feature['properties']['count'] > 0 else NO_JOBS_FILL,
                 'color': 'black',
                 'weight': 1,
                 'fillOpacity': 0.6,

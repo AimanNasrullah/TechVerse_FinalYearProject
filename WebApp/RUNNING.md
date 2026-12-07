@@ -78,7 +78,7 @@ Settings come from environment variables or `WebApp/.env` (see `.env.example`). 
 the defaults are a SQLite database in `WebApp/instance/`, CSVs from `<repo>/DATA`, and a random
 `SECRET_KEY` per start (set a fixed one to keep sessions across restarts).
 
-- `/maps` and `/Cmaps` need `malaysia-with-regions_.geojson`. It is not in the repo; put it in `DATA/` or set `GEOJSON_PATH`. Without it those pages show a "map data missing" message.
+- The state maps (`/maps`, `/Cmaps`, dashboard) use `DATA/malaysia-with-regions_.geojson` (OpenStreetMap / geoBoundaries, ODbL; see `DATA/malaysia-with-regions_.SOURCE.md`). Set `GEOJSON_PATH` to use another file; without one those pages show a "map data missing" message.
 - `/chat` needs the legacy `GEMINI_API_KEY` and the `google-generativeai` package (not in `requirements.txt`); otherwise it returns 503 and the chat widget is hidden.
 - NLTK stopwords are downloaded automatically the first time the dashboard needs them.
 - Password reset ("Forgot password?" on the login page) emails a 6-digit code valid for 15 minutes. Set the

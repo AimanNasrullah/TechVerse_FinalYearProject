@@ -4,7 +4,8 @@
 > review) are done; see `CHANGELOG.md`. Deviations: Python 3.14 instead of 3.11/3.12 (only version available;
 > pins updated), the old migrations were replaced by one baseline. Remaining: Job 4 (push; needs the repo URL
 > and a decision on the recruiter emails/phone numbers inside `DATA/DataAfterCleanAndPreprocess.csv`),
-> Job 5 (Anthropic API key readiness), Job 6 (Claude chat). The notes below describe the state *before* the work.
+> Job 5 (Anthropic API key readiness), Job 6 (Claude chat). Open question 4 is resolved: the state maps use
+> open OpenStreetMap boundaries from geoBoundaries (`DATA/malaysia-with-regions_.SOURCE.md`). The notes below describe the state *before* the work.
 
 Written 2026-12-07 by a read-only scoping session. Nothing in the repo was changed, installed, or run;
 only this file was created. Every later session should read this file first, then work one job at a time.
