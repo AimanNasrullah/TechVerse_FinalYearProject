@@ -181,6 +181,12 @@ def test_login_success_redirects_home_and_keeps_session(client, user_id):
 
 
 LOGIN_FAILED = "Incorrect email or password."
+# CSRF tokens embed a per-second timestamp, so two otherwise identical pages can differ in them.
+CSRF_TOKEN_RE = re.compile(rb'(name="csrf_token" value="|name="csrf-token" content=")[^"]*"')
+
+
+def without_csrf_tokens(page):
+    return CSRF_TOKEN_RE.sub(rb'\1"', page)
 
 
 def test_login_wrong_password_stays_on_login_with_flash(client, user_id):
@@ -200,7 +206,7 @@ def test_login_unknown_email_shows_same_flash_as_wrong_password(client, user_id)
 
     assert unknown.status_code == wrong_password.status_code == 200
     assert LOGIN_FAILED.encode() in unknown.data
-    assert unknown.data == wrong_password.data
+    assert without_csrf_tokens(unknown.data) == without_csrf_tokens(wrong_password.data)
     for old_message in (b"Email does not exist", b"Incorrect password, try again."):
         assert old_message not in unknown.data + wrong_password.data
     with client.session_transaction() as sess:
