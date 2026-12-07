@@ -16,6 +16,9 @@
 !/WebApp/
 !/DATA/
 
+# Private working notes for new sessions (never tracked; already covered by /* but listed explicitly)
+/HANDOVER.md
+
 # DATA/: only the CSVs the app loads (see WebApp/website/models.py)
 /DATA/*
 !/DATA/DataAfterCleanAndPreprocess.csv
