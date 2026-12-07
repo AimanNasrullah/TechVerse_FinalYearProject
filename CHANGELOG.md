@@ -16,6 +16,13 @@
 - The "No job data loaded yet" page shows the single `seed` command; the command text was nearly invisible
   (dark on dark) and is now readable.
 
+### Documentation
+- README rewritten: overview with screenshots, features, tech stack, prerequisites, uv quick start,
+  configuration, database (SQLite, PostgreSQL, migrations, seeding), testing, project structure,
+  troubleshooting, data sources and licences, acknowledgements. `WebApp/RUNNING.md` is now the detailed guide
+  and no longer repeats the README.
+- `scripts/readme_screenshots.py` captures the README screenshots (`docs/screenshots/`) from a running server.
+
 ### Testing
 - Tests for `flask seed` (100% coverage of `website/seed.py`).
 - Fixed a flaky login test that compared whole pages including the per-second CSRF token timestamp.

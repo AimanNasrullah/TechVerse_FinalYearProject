@@ -1,27 +1,16 @@
-# Running TechVerse locally
+# TechVerse: detailed setup and maintenance guide
 
-Tested with Python 3.14 on Windows. The project is managed with [uv](https://docs.astral.sh/uv/):
-`WebApp/pyproject.toml` lists the dependencies, `WebApp/uv.lock` pins every package, and
-`WebApp/.python-version` selects Python 3.14 (uv downloads it if it is not installed).
+The overview, quick start and configuration table are in the [README](../README.md). This guide covers the
+details. All commands run from `WebApp/`. Tested with Python 3.14 on Windows.
 
 ## With uv (recommended)
 
-Install uv once ([instructions](https://docs.astral.sh/uv/getting-started/installation/)), then from the repo root
-(same commands in PowerShell and bash):
+The project is managed with [uv](https://docs.astral.sh/uv/): `pyproject.toml` lists the dependencies,
+`uv.lock` pins every package, and `.python-version` selects Python 3.14 (uv downloads it if it is not installed).
 
-```bash
-cd WebApp
-uv sync                          # creates .venv with the app and dev tools from uv.lock
-cp .env.example .env             # optional; defaults work without it (PowerShell: Copy-Item)
-
-uv run flask --app website db upgrade   # create the database schema
-uv run flask --app website seed         # load the job data from DATA/ (a few seconds)
-
-uv run python main.py            # http://127.0.0.1:5000
-```
-
-`uv run` keeps `.venv` in sync with `uv.lock` before running the command, so there is no need to activate it.
-`uv sync --no-dev` installs only what the app needs at runtime.
+- `uv sync` creates `.venv` with the app and the dev tools; `uv sync --no-dev` installs only the runtime packages.
+- `uv run <command>` keeps `.venv` in sync with `uv.lock` before running, so there is no need to activate it.
+- Optional settings: copy `.env.example` to `.env` (PowerShell: `Copy-Item .env.example .env`) and edit it.
 
 ## With pip
 
@@ -81,6 +70,17 @@ CSRF protection is switched off in most tests and exercised end to end in `tests
 The live and browser checks create a throwaway user and delete it again when `--db` is given.
 Run the browser check after any template, CSS or JavaScript change: the pytest suite only sees HTML text.
 
+## README screenshots
+
+`docs/screenshots/*.png` are captured from a running server with the full data loaded (`db upgrade` + `seed`):
+
+```bash
+uv run python scripts/readme_screenshots.py --db instance/techverse.db
+```
+
+It signs up a temporary "Demo User", saves example preferences, captures one region per page with headless
+Edge/Chrome and deletes the user again. Re-run it after visible UI changes and commit the updated images.
+
 ## Changing dependencies
 
 Edit `pyproject.toml` (or use `uv add` / `uv remove`), then refresh the lock file and the pip files, which are
@@ -96,7 +96,8 @@ Commit `pyproject.toml`, `uv.lock` and both requirements files together.
 
 ## Configuration
 
-Settings come from environment variables or `WebApp/.env` (see `.env.example`). Nothing is required:
+Settings come from environment variables or `WebApp/.env` (all variables: see the
+[README table](../README.md#configuration) and `.env.example`). Nothing is required:
 the defaults are a SQLite database in `WebApp/instance/`, CSVs from `<repo>/DATA`, and a random
 `SECRET_KEY` per start (set a fixed one to keep sessions across restarts).
 
